@@ -1,0 +1,81 @@
+<ion-app>
+  <ion-router-outlet></ion-router-outlet>
+  
+  <ion-menu content-id="main-content">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Patocell Group</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeMenu()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    
+    <ion-content [fullscreen]="true" class="ion-safe-area-top ion-padding-bottom header-padding">
+      
+      <ion-list>
+        <ion-item routerLink="/dashboard" routerLinkActive="selected" (click)="closeMenu()">
+          <ion-icon name="home" slot="start"></ion-icon>
+          <ion-label>Dashboard</ion-label>
+        </ion-item>
+        
+        <ion-item routerLink="/ingreso-repuestos" routerLinkActive="selected" (click)="closeMenu()">
+          <ion-icon name="construct" slot="start"></ion-icon>
+          <ion-label>Agregar Tipo de Repuesto</ion-label>
+        </ion-item>
+        
+        <ion-item routerLink="/equipos" routerLinkActive="selected" (click)="closeMenu()">
+          <ion-icon name="hardware-chip" slot="start"></ion-icon>
+          <ion-label>Equipos</ion-label>
+        </ion-item>
+        
+        @if (authService.canManageInventory()) {
+          <ion-item routerLink="/inventario" routerLinkActive="selected" (click)="closeMenu()">
+            <ion-icon name="cube" slot="start"></ion-icon>
+            <ion-label>Inventario</ion-label>
+          </ion-item>
+        }
+        
+        <ion-item routerLink="/ventas/nueva" routerLinkActive="selected" (click)="closeMenu()">
+          <ion-icon name="cart" slot="start"></ion-icon>
+          <ion-label>Nueva Venta</ion-label>
+        </ion-item>
+        
+        <ion-item routerLink="/ventas/historial" routerLinkActive="selected" (click)="closeMenu()">
+          <ion-icon name="list" slot="start"></ion-icon>
+          <ion-label>Historial Ventas</ion-label>
+        </ion-item>
+        
+        @if (authService.canViewReports()) {
+          <ion-item routerLink="/reportes/ventas" routerLinkActive="selected" (click)="closeMenu()">
+            <ion-icon name="bar-chart" slot="start"></ion-icon>
+            <ion-label>Reportes</ion-label>
+          </ion-item>
+        }
+        
+        @if (authService.canManageUsers()) {
+          <ion-item routerLink="/usuarios" routerLinkActive="selected" (click)="closeMenu()">
+            <ion-icon name="people-circle" slot="start"></ion-icon>
+            <ion-label>Usuarios</ion-label>
+          </ion-item>
+        }
+        
+        <ion-item-divider></ion-item-divider>
+        
+        <ion-item (click)="authService.logout()">
+          <ion-icon name="log-out" slot="start"></ion-icon>
+          <ion-label>Cerrar Sesión</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+  
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+  
+  <!-- Menú Footer - Solo se muestra cuando el usuario está autenticado -->
+  @if (authService.isAuthenticated()) {
+    <app-footer-menu></app-footer-menu>
+  }
+</ion-app>

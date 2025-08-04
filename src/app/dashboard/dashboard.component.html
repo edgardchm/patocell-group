@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true" class="ion-safe-area-top ion-padding-bottom header-padding">
+  <app-header title="Dashboard"></app-header>
+  <div class="dashboard-container">
+    @if (currentUser$ | async; as user) {
+    <div class="user-info">
+      <ion-row class="row-user-info">
+        <ion-col size="8.5"><ion-label class="user-info-label"
+            >Bienvenido, {{ user.nombre }}</ion-label
+          ></ion-col>
+        <ion-col size="3">
+          <ion-chip color="primary">
+            <ion-icon name="person"></ion-icon>
+            <ion-label>{{ user.rol | titlecase }}</ion-label>
+          </ion-chip>
+        </ion-col>
+      </ion-row>
+    </div>
+    }
+
+    <div class="stats-grid">
+      <div class="stat-card stat-card-ventas">
+        <div class="stat-icon">
+          <ion-icon name="cash"></ion-icon>
+        </div>
+        <div class="stat-number">${{ stats.ventasHoy | number }}</div>
+        <div class="stat-label">Ventas Hoy</div>
+      </div>
+
+      <div class="stat-card stat-card-clientes">
+        <div class="stat-icon">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="stat-number">{{ stats.clientesActivos }}</div>
+        <div class="stat-label">Clientes Activos</div>
+      </div>
+
+      <div class="stat-card stat-card-equipos">
+        <div class="stat-icon">
+          <ion-icon name="hardware-chip"></ion-icon>
+        </div>
+        <div class="stat-number">{{ stats.equiposEnReparacion }}</div>
+        <div class="stat-label">Equipos en Reparación</div>
+      </div>
+
+      <div class="stat-card stat-card-productos">
+        <div class="stat-icon">
+          <ion-icon name="cube"></ion-icon>
+        </div>
+        <div class="stat-number">{{ stats.productosStock }}</div>
+        <div class="stat-label">Productos en Stock</div>
+      </div>
+    </div>
+  </div>
+</ion-content>

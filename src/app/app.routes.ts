@@ -1,0 +1,115 @@
+import { Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
+import { AdminGuard } from './guards/admin.guard';
+
+export const routes: Routes = [
+  // Rutas de autenticación
+  {
+    path: 'login',
+    loadComponent: () => import('./auth/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./auth/register/register.component').then((m) => m.RegisterComponent),
+  },
+  
+  // Dashboard
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./dashboard/dashboard.component').then((m) => m.DashboardComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Clientes
+  {
+    path: 'clientes',
+    loadComponent: () => import('./clientes/cliente-list/cliente-list.component').then((m) => m.ClienteListComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'clientes/nuevo',
+    loadComponent: () => import('./clientes/cliente-form/cliente-form.component').then((m) => m.ClienteFormComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'clientes/editar/:id',
+    loadComponent: () => import('./clientes/cliente-form/cliente-form.component').then((m) => m.ClienteFormComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Equipos
+  {
+    path: 'equipos',
+    loadComponent: () => import('./equipos/equipo-list/equipo-list.component').then((m) => m.EquipoListComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'equipos/nuevo',
+    loadComponent: () => import('./equipos/equipo-form/equipo-form.component').then((m) => m.EquipoFormComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'equipos/editar/:id',
+    loadComponent: () => import('./equipos/equipo-form/equipo-form.component').then((m) => m.EquipoFormComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Inventario (solo admin)
+  {
+    path: 'inventario',
+    loadComponent: () => import('./inventario/inventario-list/inventario-list.component').then((m) => m.InventarioListComponent),
+    canActivate: [AuthGuard, AdminGuard],
+  },
+  
+  // Ingreso de Repuestos
+  {
+    path: 'ingreso-repuestos',
+    loadComponent: () => import('./ingreso-repuestos/ingreso-repuestos.component').then((m) => m.IngresoRepuestosComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Ventas
+  {
+    path: 'ventas/nueva',
+    loadComponent: () => import('./ventas/venta-nueva/venta-nueva.component').then((m) => m.VentaNuevaComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'ventas/historial',
+    loadComponent: () => import('./ventas/venta-historial/venta-historial.component').then((m) => m.VentaHistorialComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Boletas
+  {
+    path: 'boletas/preview',
+    loadComponent: () => import('./boletas/boleta-preview/boleta-preview.component').then((m) => m.BoletaPreviewComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Reportes
+  {
+    path: 'reportes/ventas',
+    loadComponent: () => import('./reportes/reporte-ventas/reporte-ventas.component').then((m) => m.ReporteVentasComponent),
+    canActivate: [AuthGuard],
+  },
+  
+  // Usuarios (solo admin)
+  {
+    path: 'usuarios',
+    loadComponent: () => import('./usuarios/usuario-admin/usuario-admin.component').then((m) => m.UsuarioAdminComponent),
+    canActivate: [AuthGuard, AdminGuard],
+  },
+  
+  // Ruta por defecto
+  {
+    path: 'home',
+    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full',
+  },
+];

@@ -1,0 +1,7 @@
+{
+  "name": "Patocell Group",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

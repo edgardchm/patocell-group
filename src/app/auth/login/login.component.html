@@ -1,0 +1,64 @@
+<ion-content class="login-background" fullscreen="true">
+  <div class="login-container">
+    <img src="assets/logo/logo.svg" alt="Patocell Group" class="logo" />
+
+    <h2 class="title">Bienvenido</h2>
+    <p class="subtitle">Servicio Técnico de Celulares y PC</p>
+
+    <ion-item lines="none" class="input-item">
+      <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+      <ion-input 
+        placeholder="Correo electrónico" 
+        type="email"
+        [(ngModel)]="credentials.email"
+        [disabled]="isLoading">
+      </ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="input-item">
+      <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+      <ion-input 
+        placeholder="Contraseña" 
+        [type]="showPassword ? 'text' : 'password'"
+        [(ngModel)]="credentials.password"
+        [disabled]="isLoading">
+      </ion-input>
+      <ion-button 
+        fill="clear" 
+        slot="end" 
+        class="password-toggle"
+        (click)="togglePasswordVisibility()"
+        [disabled]="isLoading">
+        <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-button 
+      expand="block" 
+      class="login-button" 
+      (click)="onLogin()"
+      [disabled]="isLoading">
+      @if (isLoading) {
+        <ion-spinner name="crescent"></ion-spinner>
+      }
+      @if (!isLoading) {
+        <span>Iniciar sesión</span>
+      }
+      @if (isLoading) {
+        <span>Iniciando sesión...</span>
+      }
+    </ion-button>
+
+    <div class="footer-links">
+      <a href="#">¿Olvidaste tu contraseña?</a>
+      <!-- <a href="#">Crear cuenta</a> -->
+    </div>
+  </div>
+</ion-content>
+
+<ion-toast
+  [isOpen]="showError"
+  [message]="errorMessage"
+  duration="3000"
+  (didDismiss)="showError = false">
+</ion-toast>

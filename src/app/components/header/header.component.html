@@ -1,0 +1,21 @@
+<div class="header-container">
+  <ion-header>
+    <ion-toolbar>
+      @if (showMenu) {
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+      }
+      
+      <ion-title>{{ title }}</ion-title>
+      
+      @if (showLogout) {
+        <ion-buttons slot="end">
+          <ion-button (click)="onLogout()">
+            <ion-icon name="exit-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      }
+    </ion-toolbar>
+  </ion-header>
+</div> 

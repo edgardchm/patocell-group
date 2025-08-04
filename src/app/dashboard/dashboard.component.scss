@@ -1,0 +1,146 @@
+.dashboard-container {
+  padding: 12px;
+  padding-bottom: 100px; // Aumentado el espacio para el footer (era 80px)
+  max-height: calc(100vh - 120px); // Limitar altura para mostrar header y footer
+  overflow-y: auto;
+}
+
+.row-user-info {
+  align-items: center;
+}
+
+.user-info-label {
+  color: #000000;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.user-info {
+  margin-bottom: 16px;
+  
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+  
+  ion-chip {
+    margin: 0;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+  
+  .stat-card {
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    .stat-icon {
+      margin-bottom: 8px;
+      
+      ion-icon {
+        font-size: 24px;
+        color: white;
+      }
+    }
+    
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: white;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: white;
+      opacity: 0.9;
+    }
+  }
+  
+  .stat-card-ventas {
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+  }
+  
+  .stat-card-clientes {
+    background: linear-gradient(135deg, #6f42c1, #8e44ad);
+  }
+  
+  .stat-card-equipos {
+    background: linear-gradient(135deg, #e83e8c, #fd7e14);
+  }
+  
+  .stat-card-productos {
+    background: linear-gradient(135deg, #007bff, #17a2b8);
+  }
+}
+
+ion-list {
+  margin: 0;
+  
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 48px;
+    
+    ion-icon {
+      font-size: 18px;
+      margin-right: 10px;
+    }
+    
+    ion-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}
+
+// Responsive para pantallas pequeñas
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 12px;
+    padding-bottom: 90px; // Aumentado el espacio para el footer en pantallas pequeñas (era 75px)
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    
+    .stat-card {
+      padding: 12px;
+      
+      .stat-icon {
+        margin-bottom: 4px;
+        
+        ion-icon {
+          font-size: 16px;
+        }
+      }
+      
+      .stat-number {
+        font-size: 18px;
+        margin-bottom: 2px;
+      }
+      
+      .stat-label {
+        font-size: 9px;
+      }
+    }
+  }
+  
+  .user-info h1 {
+    font-size: 20px;
+  }
+}

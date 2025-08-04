@@ -1,0 +1,2 @@
+import{Ma as i,Na as r,X as o,ab as a,hb as c}from"./chunk-3BLQPDTX.js";import"./chunk-JHI3MBHO.js";var f=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=o({type:e,selectors:[["app-cliente-form"]],standalone:!0,features:[c],decls:2,vars:0,template:function(n,m){n&1&&(i(0,"p"),a(1,` cliente-form works!
+`),r())}});let t=e;return t})();export{f as ClienteFormComponent};

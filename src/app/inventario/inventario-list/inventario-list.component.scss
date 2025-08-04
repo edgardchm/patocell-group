@@ -1,0 +1,437 @@
+// Banner de advertencia
+.warning-banner {
+  background-color: #ff9500;
+  color: white;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.close-icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+// Sección de ubicación y búsqueda
+.location-section {
+  padding: 16px;
+  background-color: white;
+}
+
+.location-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.location {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: #333;
+}
+
+.reset-btn {
+  color: #007aff;
+  font-size: 14px;
+  --padding-start: 0;
+  --padding-end: 0;
+  height: auto;
+}
+
+.search-container {
+  margin-bottom: 16px;
+}
+
+.search-bar {
+  --background: #f5f5f5;
+  --border-radius: 8px;
+  --placeholder-color: #999;
+}
+
+// Sección de filtros
+.filters-section {
+  padding: 0 16px 16px;
+  background-color: white;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 12px 0;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  --border-radius: 6px;
+  --border-width: 1px;
+  --border-color: #007aff;
+  --color: #007aff;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  height: 32px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.filter-btn.active {
+  --background: #007aff;
+  --color: white;
+}
+
+.repuesto-select {
+  --background: white;
+  --border-radius: 0;
+  --placeholder-color: #999;
+  --color: #333;
+  --border-width: 0;
+  --border-style: none;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --icon-color: #333;
+  --icon-opacity: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+// Estilos específicos para el texto del select
+::ng-deep ion-select.repuesto-select {
+  --color: #333 !important;
+}
+
+::ng-deep ion-select.repuesto-select .select-text {
+  color: #333 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+::ng-deep ion-select.repuesto-select .select-placeholder {
+  color: #999 !important;
+}
+
+// Estilo para el action sheet con fondo negro
+::ng-deep .action-sheet-wrapper {
+  --background: #000000 !important;
+}
+
+::ng-deep .action-sheet-group {
+  --background: #000000 !important;
+}
+
+::ng-deep .action-sheet-button {
+  --background: #000000 !important;
+  --color: white !important;
+  --border-color: transparent !important;
+  --highlight-color: transparent !important;
+}
+
+::ng-deep .action-sheet-cancel {
+  --background: #000000 !important;
+  --color: white !important;
+  --border-color: transparent !important;
+  --highlight-color: transparent !important;
+}
+
+::ng-deep .action-sheet-button.sc-ion-action-sheet-ios {
+  --color: white !important;
+  --background: #000000 !important;
+  --border-color: transparent !important;
+  --highlight-color: transparent !important;
+}
+
+::ng-deep .action-sheet-cancel.sc-ion-action-sheet-ios {
+  --color: white !important;
+  --background: #000000 !important;
+  --border-color: transparent !important;
+  --highlight-color: transparent !important;
+}
+
+::ng-deep .action-sheet-button-inner {
+  --color: white !important;
+}
+
+::ng-deep .action-sheet-cancel-inner {
+  --color: white !important;
+}
+
+::ng-deep .action-sheet-selected {
+  --color: white !important;
+  --background: #000000 !important;
+}
+
+// Sección de marcas
+.brands-section {
+  padding: 16px;
+  background-color: white;
+  margin-bottom: 16px;
+}
+
+.brands-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.brands-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.brand-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.brand-item.active {
+  border-color: #007aff;
+  background-color: #f0f8ff;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 10px;
+  color: #666;
+  text-align: center;
+  margin-top: 4px;
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Sección de productos
+.products-section {
+  padding: 0 16px 16px;
+  background-color: white;
+}
+
+.product-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.product-card:last-child {
+  border-bottom: none;
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.product-brand-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  margin-right: 12px;
+}
+
+.product-details {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.product-type {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 4px 0;
+}
+
+.product-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.available-btn {
+  --border-radius: 6px;
+  --border-width: 1px;
+  --border-color: #34c759;
+  --color: #34c759;
+  font-size: 12px;
+  font-weight: 500;
+  height: 28px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.available-btn.available {
+  --background: #34c759;
+  --color: white;
+}
+
+// Estilos generales
+ion-content {
+  --background: #f8f8f8;
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .location {
+    font-size: 20px;
+  }
+  
+  .brands-container {
+    gap: 12px;
+  }
+  
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// Contenedor de carga
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: white;
+  margin: 16px;
+  border-radius: 8px;
+  
+  ion-spinner {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+// Contenedor de error
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: white;
+  margin: 16px;
+  border-radius: 8px;
+  text-align: center;
+  
+  ion-icon {
+    font-size: 48px;
+    color: #ff3b30;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 16px 0;
+  }
+  
+  ion-button {
+    --border-radius: 6px;
+    --border-width: 1px;
+    --border-color: #007aff;
+    --color: #007aff;
+    font-size: 14px;
+    font-weight: 500;
+    height: 36px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+// Contenedor de no productos
+.no-products {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: white;
+  margin: 16px;
+  border-radius: 8px;
+  text-align: center;
+  
+  ion-icon {
+    font-size: 48px;
+    color: #999;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.native-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: white;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 16px;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.native-select:focus {
+  outline: none;
+}
+
+.native-select option {
+  padding: 8px;
+  font-size: 14px;
+  color: #333;
+}

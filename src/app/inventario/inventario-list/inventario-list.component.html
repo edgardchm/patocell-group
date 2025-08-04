@@ -1,0 +1,101 @@
+<ion-content [fullscreen]="true" class="ion-safe-area-top ion-padding-bottom header-padding">
+  <app-header title="Inventario"></app-header>
+
+  <!-- Sección de ubicación y búsqueda -->
+  <div class="location-section">
+    
+    <div class="search-container">
+      <ion-searchbar 
+        placeholder="Buscar productos..." 
+        class="search-bar">
+      </ion-searchbar>
+    </div>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando tipos de repuestos...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-icon name="alert-circle"></ion-icon>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="loadRepuestosTypes()">Reintentar</ion-button>
+  </div>
+
+  <!-- Tipos de repuestos -->
+  <div class="filters-section" *ngIf="!loading && !error">
+    <h3 class="section-title">Tipos de repuestos</h3>
+    <select 
+      [(ngModel)]="selectedRepuestoType"
+      class="native-select"
+      (change)="onRepuestoTypeChange($event)">
+      <option value="" disabled selected>Selecciona repuesto</option>
+      <option 
+        *ngFor="let type of repuestosTypes" 
+        [value]="type.nombre">
+        {{ type.nombre }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Indicador de carga para marcas -->
+  <div class="loading-container" *ngIf="loadingMarcas">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando marcas disponibles...</p>
+  </div>
+
+  <!-- Marcas -->
+  <div class="brands-section" *ngIf="!loading && !error && !loadingMarcas && marcas.length > 0">
+    <h3 class="section-title">Marcas</h3>
+    <div class="brands-container">
+      <div 
+        class="brand-item" 
+        [class.active]="selectedBrand === marca.marca.toLowerCase()" 
+        (click)="selectBrand(marca)"
+        *ngFor="let marca of marcas">
+        <img 
+          [src]="brandLogos[marca.marca.toLowerCase()] || 'assets/marcas/default.svg'" 
+          [alt]="marca.marca" 
+          class="brand-logo"
+          (error)="onImageError($event)"
+          (load)="onImageLoad(marca.marca)">
+        <span class="brand-name">{{ marca.marca }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de carga para repuestos -->
+  <div class="loading-container" *ngIf="loadingRepuestos">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando repuestos...</p>
+  </div>
+
+  <!-- Lista de productos -->
+  <div class="products-section" *ngIf="!loading && !error && !loadingRepuestos && productos.length > 0">
+    <div class="product-card" *ngFor="let product of productos">
+      <div class="product-info">
+        <img [src]="product.brandLogo" [alt]="product.brand" class="product-brand-logo" (error)="onImageError($event)">
+        <div class="product-details">
+          <h4 class="product-name">{{ product.name }}</h4>
+          <p class="product-type">{{ product.type }}</p>
+          <p class="product-price">{{ product.price | currency:'CLP':'symbol':'1.0-0' }}</p>
+        </div>
+      </div>
+      <ion-button 
+        fill="outline" 
+        class="available-btn"
+        [class.available]="product.available">
+        {{ product.available ? 'Disponible' : 'No disponible' }}
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Mensaje cuando no hay productos -->
+  <div class="no-products" *ngIf="!loading && !error && !loadingRepuestos && !loadingMarcas && selectedBrand && productos.length === 0">
+    <ion-icon name="alert-circle"></ion-icon>
+    <p>No hay repuestos disponibles para la marca seleccionada.</p>
+  </div>
+</ion-content>

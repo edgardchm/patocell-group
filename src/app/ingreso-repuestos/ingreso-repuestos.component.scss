@@ -1,0 +1,153 @@
+ion-card {
+  margin: 16px;
+}
+
+ion-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin-bottom: 8px;
+}
+
+ion-note {
+  font-size: 12px;
+  margin-left: 16px;
+  margin-top: 4px;
+}
+
+ion-button {
+  margin-top: 16px;
+}
+
+ion-card-header {
+  background: var(--ion-color-primary);
+  color: white;
+}
+
+ion-card-title {
+  color: white;
+  font-weight: bold;
+}
+
+ion-card-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.item-container {
+  padding-top: 10px;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 16px;
+  margin-top: 8px;
+  box-sizing: border-box;
+  outline: none;
+  color: #000;
+  caret-color: #000;
+}
+
+.custom-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.custom-input::placeholder {
+  color: #666;
+}
+
+.add-button {
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+::ng-deep .toast-above-footer {
+  --ion-safe-area-bottom: 80px !important;
+  bottom: 80px !important;
+}
+
+// Estilos para la lista personalizada
+.list-container {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.custom-list {
+  background: #FFFFFF;
+  border-radius: 12px;
+  margin: 16px;
+  width: 100%;
+  height: 400px;
+  margin-top: 0; // Altura fija para el contenedor
+  
+  ion-list-header {
+    background: transparent;
+    padding: 16px 16px 8px 16px;
+    
+    ion-label {
+      font-weight: 600;
+      font-size: 16px;
+      color: #333;
+    }
+  }
+  
+  .scroll-container {
+    height: calc(100% - 60px); // Altura total menos el header
+    overflow-y: auto;
+    padding: 0 8px 8px 8px;
+    
+    // Estilos para el scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 3px;
+    }
+    
+    &::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.custom-item {
+  --background: white;
+  --border-radius: 8px;
+  margin: 4px 8px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 60px;
+  --border-color: transparent;
+  
+  &::part(native) {
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .item-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .delete-button {
+    --color: #dc3545;
+    --background: transparent;
+    margin: 0;
+    padding: 8px;
+    
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+}
