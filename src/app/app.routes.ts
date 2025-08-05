@@ -61,6 +61,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard, AdminGuard],
   },
   
+  // Gestión de Inventario de Repuestos (solo admin)
+  {
+    path: 'gestionar-inventario-repuestos',
+    loadComponent: () => import('./gestionar-inventario-repuestos/gestionar-inventario-repuestos.component').then((m) => m.GestionarInventarioRepuestosComponent),
+    canActivate: [AuthGuard, AdminGuard],
+  },
+  
   // Ingreso de Repuestos
   {
     path: 'ingreso-repuestos',

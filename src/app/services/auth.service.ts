@@ -79,7 +79,32 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    return this.currentUserSubject.value !== null;
+    const user = this.currentUserSubject.value;
+    const hasUser = user !== null;
+    const hasLocalStorage = localStorage.getItem('currentUser') !== null;
+    
+    console.log('Auth check:', { user, hasUser, hasLocalStorage });
+    
+    // Si hay usuario en el subject, está autenticado
+    if (hasUser) {
+      return true;
+    }
+    
+    // Si no hay usuario en el subject pero hay en localStorage, restaurar
+    if (!hasUser && hasLocalStorage) {
+      try {
+        const savedUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        if (savedUser) {
+          this.currentUserSubject.next(savedUser);
+          return true;
+        }
+      } catch (error) {
+        console.error('Error parsing saved user:', error);
+        localStorage.removeItem('currentUser');
+      }
+    }
+    
+    return false;
   }
 
   getCurrentUser(): User | null {

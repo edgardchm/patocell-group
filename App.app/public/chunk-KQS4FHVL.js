@@ -1,0 +1,2 @@
+import{Ma as o,Na as i,X as r,ab as a,hb as s}from"./chunk-3BLQPDTX.js";import"./chunk-JHI3MBHO.js";var d=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=r({type:e,selectors:[["app-register"]],standalone:!0,features:[s],decls:2,vars:0,template:function(n,p){n&1&&(o(0,"p"),a(1,` register works!
+`),i())}});let t=e;return t})();export{d as RegisterComponent};

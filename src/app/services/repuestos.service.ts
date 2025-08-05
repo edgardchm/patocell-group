@@ -64,11 +64,11 @@ export class RepuestosService {
   }
 
   /**
-   * Obtiene los tipos de repuestos usando el endpoint GET /tipos-repuestos
+   * Obtiene los tipos de repuestos usando el endpoint GET /repuestos
    * @returns Observable con la lista de tipos de repuestos
    */
   getTiposRepuestos(): Observable<RepuestoType[]> {
-    return this.httpService.get<RepuestoType[]>('https://backend-login-production-8683.up.railway.app/tipos-repuestos');
+    return this.httpService.get<RepuestoType[]>('https://backend-login-production-8683.up.railway.app/repuestos');
   }
 
   getMarcasPorTipo(tipoId: number): Observable<Marca[]> {
@@ -95,7 +95,7 @@ export class RepuestosService {
    * @returns Observable con la lista de repuestos
    */
   getRepuestosPorTipoMarca(tipoRepuestoId: number, marcaId: number): Observable<RepuestoDetalle[]> {
-    return this.httpService.get<RepuestoDetalle[]>(`${environment.URLs.REPUESTOS}/${tipoRepuestoId}/${marcaId}`);
+    return this.httpService.get<RepuestoDetalle[]>(`https://backend-login-production-8683.up.railway.app/repuestos/${tipoRepuestoId}/${marcaId}`);
   }
 
   createRepuesto(nombre: string): Observable<any> {

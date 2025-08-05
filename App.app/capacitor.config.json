@@ -1,0 +1,12 @@
+{
+	"appId": "io.ionic.starter",
+	"appName": "Patocell Group",
+	"webDir": "dist/patocell-group",
+	"packageClassList": [
+		"HttpPlugin",
+		"AppPlugin",
+		"HapticsPlugin",
+		"KeyboardPlugin",
+		"StatusBarPlugin"
+	]
+}

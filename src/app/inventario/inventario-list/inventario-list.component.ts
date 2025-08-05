@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
-import { IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular/standalone';
+import { IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular/standalone';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RepuestosService, RepuestoType, Marca, RepuestoDetalle, LoginCredentials } from '../../services/repuestos.service';
@@ -10,9 +10,12 @@ interface Producto {
   name: string;
   type: string;
   price: number;
+  priceMayor: number;
+  priceCliente: number;
   available: boolean;
   brand: string;
   brandLogo: string;
+  stock: number;
 }
 
 @Component({
@@ -20,7 +23,7 @@ interface Producto {
   templateUrl: './inventario-list.component.html',
   styleUrls: ['./inventario-list.component.scss'],
   standalone: true,
-  imports: [HeaderComponent, IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, CommonModule, FormsModule]
+  imports: [HeaderComponent, IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, IonSegment, IonSegmentButton, IonLabel, CommonModule, FormsModule]
 })
 export class InventarioListComponent implements OnInit {
 
@@ -31,6 +34,7 @@ export class InventarioListComponent implements OnInit {
   loadingMarcas: boolean = false;
   loadingRepuestos: boolean = false;
   error: string = '';
+  selectedPriceType: string = 'cliente';
 
   // Mapeo de marcas a logos
   brandLogos: { [key: string]: string } = {
@@ -85,13 +89,14 @@ export class InventarioListComponent implements OnInit {
     this.selectedRepuestoTypeId = 0;
     this.selectedBrand = '';
     this.selectedBrandId = 0;
+    this.selectedPriceType = 'cliente';
   }
 
   loadRepuestosTypes() {
     this.loading = true;
     this.error = '';
 
-    this.repuestosService.getRepuestosTypes().subscribe({
+    this.repuestosService.getTiposRepuestos().subscribe({
       next: (repuestosTypes: RepuestoType[]) => {
         this.repuestosTypes = repuestosTypes;
         
@@ -128,7 +133,7 @@ export class InventarioListComponent implements OnInit {
     this.selectedBrand = '';
     this.selectedBrandId = 0;
 
-    this.repuestosService.getMarcasPorTipo(tipoId).subscribe({
+    this.repuestosService.getMarcasPorTipoRepuesto(tipoId).subscribe({
       next: (marcas: Marca[]) => {
         this.marcas = marcas;
         this.loadingMarcas = false;
@@ -153,7 +158,7 @@ export class InventarioListComponent implements OnInit {
     this.loadingRepuestos = true;
     this.productos = [];
 
-    this.repuestosService.getRepuestosPorMarcaTipo(marcaId, tipoId).subscribe({
+    this.repuestosService.getRepuestosPorTipoMarca(tipoId, marcaId).subscribe({
       next: (repuestos: RepuestoDetalle[]) => {
         // Convertir los repuestos al formato de productos
         this.productos = repuestos.map(repuesto => ({
@@ -161,9 +166,12 @@ export class InventarioListComponent implements OnInit {
           name: repuesto.nombre,
           type: this.selectedRepuestoType,
           price: parseFloat(repuesto.precio_cliente),
-          available: true, // Asumimos que todos están disponibles
+          priceMayor: parseFloat(repuesto.precio_mayor),
+          priceCliente: parseFloat(repuesto.precio_cliente),
+          available: repuesto.stock > 0, // Disponible si hay stock
           brand: this.selectedBrand,
-          brandLogo: this.brandLogos[this.selectedBrand] || 'assets/marcas/default.svg'
+          brandLogo: this.brandLogos[this.selectedBrand] || 'assets/marcas/default.svg',
+          stock: repuesto.stock
         }));
         
         this.loadingRepuestos = false;
@@ -174,6 +182,14 @@ export class InventarioListComponent implements OnInit {
         this.error = 'Error al cargar los repuestos. Por favor, inténtalo de nuevo.';
       }
     });
+  }
+
+  onPriceTypeChange(event: any) {
+    this.selectedPriceType = event.detail.value;
+  }
+
+  getDisplayPrice(product: Producto): number {
+    return this.selectedPriceType === 'mayorista' ? product.priceMayor : product.priceCliente;
   }
 
   dismissWarning() {
@@ -191,6 +207,7 @@ export class InventarioListComponent implements OnInit {
     this.selectedBrandId = 0;
     this.marcas = [];
     this.productos = [];
+    this.selectedPriceType = 'cliente';
   }
 
   onImageError(event: Event) {

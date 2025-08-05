@@ -63,7 +63,7 @@
   font-size: 16px;
   font-weight: 600;
   color: #333;
-  margin: 0;
+  margin: 0 0 12px 0;
 }
 
 .filter-buttons {
@@ -183,7 +183,8 @@
 .brands-section {
   padding: 16px;
   background-color: white;
-  box-shadow: 0px 1px 4px 0px #00000040;
+  margin-bottom: 16px;
+  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
   border-radius: 26px;
   margin-right: 13px;
   margin-left: 10px;
@@ -274,6 +275,11 @@
 .products-section {
   padding: 0 16px 16px;
   background-color: white;
+  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
+  border-radius: 26px;
+  margin-right: 13px;
+  margin-left: 10px;
+  margin-top: 10px;
 }
 
 .product-card {
@@ -328,8 +334,22 @@
 .product-status {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
+}
+
+.stock-text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.stock-text ion-icon {
+  font-size: 14px;
+  color: #666;
 }
 
 .available-btn {
@@ -464,6 +484,7 @@ ion-content {
   font-size: 14px;
   font-weight: 400;
   color: #333;
+  margin-bottom: 16px;
   border-radius: 0;
   outline: none;
   cursor: pointer;
@@ -500,16 +521,16 @@ ion-content {
   height: 16px;
   border-radius: 50%;
   background-color: #34c759;
-  
+
   ion-icon {
     font-size: 10px;
     color: white;
   }
-  
+
   &.low-stock {
     background-color: #ff9500;
   }
-  
+
   &.no-stock {
     background-color: #ff3b30;
   }

@@ -67,6 +67,21 @@
     </div>
   </div>
 
+  <!-- Segment para tipo de precio -->
+  <div class="price-segment-section" *ngIf="!loading && !error && !loadingMarcas && !loadingRepuestos && productos.length > 0">
+    <ion-segment 
+      [(ngModel)]="selectedPriceType" 
+      (ionChange)="onPriceTypeChange($event)"
+      class="price-segment">
+      <ion-segment-button value="cliente">
+        <ion-label>Precio Cliente</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="mayorista">
+        <ion-label>Precio Mayorista</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
   <!-- Indicador de carga para repuestos -->
   <div class="loading-container" *ngIf="loadingRepuestos">
     <ion-spinner name="crescent"></ion-spinner>
@@ -81,15 +96,21 @@
         <div class="product-details">
           <h4 class="product-name">{{ product.name }}</h4>
           <p class="product-type">{{ product.type }}</p>
-          <p class="product-price">{{ product.price | currency:'CLP':'symbol':'1.0-0' }}</p>
+          <p class="product-price">{{ getDisplayPrice(product) | currency:'CLP':'symbol':'1.0-0' }}</p>
         </div>
       </div>
-      <ion-button 
-        fill="outline" 
-        class="available-btn"
-        [class.available]="product.available">
-        {{ product.available ? 'Disponible' : 'No disponible' }}
-      </ion-button>
+      <div class="product-status">
+        <ion-button 
+          fill="outline" 
+          class="available-btn"
+          [class.available]="product.available">
+          {{ product.available ? 'Disponible' : 'Sin stock' }}
+        </ion-button>
+        <div class="stock-text">
+          <ion-icon name="cube-outline"></ion-icon>
+          <span>Stock: {{ product.stock }}</span>
+        </div>
+      </div>
     </div>
   </div>
 
