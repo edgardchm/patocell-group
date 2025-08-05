@@ -3,38 +3,72 @@ ion-menu {
   --background: #f5f5f5; // Fondo gris claro como en la imagen
 }
 
-// Header del menú - RESTAURADO AL ORIGINAL
-ion-menu ion-header {
-  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+// Nueva sección de header con perfil y gradiente - ARREGLADO BIEN
+.menu-header {
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  padding: 20px 16px 40px 16px;
+  position: relative;
+  border-radius: 0 0 0 20px;
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 0 100%);
 }
 
-ion-menu ion-header ion-toolbar {
-  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+.profile-section {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
 }
 
-ion-menu ion-header ion-title {
-  --color: white;
+.profile-avatar {
+  margin-right: 12px;
+}
+
+.profile-avatar ion-avatar {
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h3 {
+  color: white;
+  margin: 0;
+  font-size: 18px;
   font-weight: 600;
 }
 
-// Botón de cierre - RESTAURADO AL ORIGINAL
-ion-menu ion-header ion-button {
-  --color: white !important;
+.profile-info p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 4px 0 0 0;
+  font-size: 14px;
 }
 
-ion-menu ion-header ion-icon {
-  color: white !important;
+.close-btn {
+  --color: white;
+  --background: transparent;
+  margin: 0;
+  padding: 8px;
+}
+
+.close-btn ion-icon {
+  font-size: 20px;
 }
 
 // Contenido del menú
 ion-menu ion-content {
   --background: #f5f5f5;
+  margin-top: 40px;
+  padding-top: 20px;
 }
 
 // Lista del menú
 ion-menu ion-list {
   background: #f5f5f5;
   padding: 0;
+  margin-top: 10px;
 }
 
 // Elementos del menú
@@ -44,17 +78,17 @@ ion-menu ion-item {
   --border-color: transparent;
   --padding-start: 16px;
   --padding-end: 16px;
-  --padding-top: 12px;
-  --padding-bottom: 12px;
-  margin: 4px 8px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  margin: 2px 8px;
   border-radius: 8px;
-  --min-height: 48px;
+  --min-height: 40px;
 }
 
 // Iconos de los elementos no seleccionados
 ion-menu ion-item ion-icon {
   color: #333;
-  font-size: 20px;
+  font-size: 18px;
   margin-right: 12px;
 }
 
@@ -63,7 +97,7 @@ ion-menu ion-item.selected {
   --background: #e3f2fd !important; // Azul claro como en la imagen
   --color: #1976d2 !important; // Azul para el texto
   border-radius: 8px;
-  margin: 4px 8px;
+  margin: 2px 8px;
 }
 
 // Icono del elemento seleccionado - ARREGLADO
@@ -107,9 +141,4 @@ ion-menu ion-item::part(native) {
 // Hover effect sutil
 ion-menu ion-item:hover {
   --background: rgba(0, 0, 0, 0.05);
-}
-
-// Estilos globales para asegurar que se apliquen - RESTAURADO
-:host ion-menu ion-header {
-  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
 }

@@ -1,0 +1,296 @@
+// Estilos generales
+ion-content {
+  --background: #f8f8f8;
+}
+
+ion-label {
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  color: #000000 !important;
+  font-family: monospace !important;
+}
+
+// Contenedor del formulario
+.form-container {
+  padding: 16px;
+}
+
+.form-card {
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+ion-card-header {
+  padding: 20px 20px 0;
+}
+
+ion-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+ion-card-content {
+  padding: 20px;
+}
+
+// Elementos del formulario
+.form-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-start: 0;
+  --inner-padding-end: 0;
+  --border-width: 0;
+  --background: transparent;
+  margin-bottom: 20px;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+ion-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  --background: #f5f5f5;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --placeholder-color: #999;
+  --color: #333;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  --border-color: #007aff;
+  border-color: #007aff;
+}
+
+.form-textarea {
+  --min-height: 80px;
+}
+
+.form-select {
+  --placeholder-color: #000000;
+  color: #333;
+}
+
+// Estilos específicos para ion-select
+::ng-deep ion-select.form-select {
+  --placeholder-color: #999 !important;
+  --color: #333 !important;
+}
+
+::ng-deep ion-select.form-select .select-text {
+  color: #333 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+::ng-deep ion-select.form-select .select-placeholder {
+  color: #999 !important;
+}
+
+// Botones de acción
+.action-buttons {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.save-button {
+  --background: #007aff;
+  --color: white;
+  --border-radius: 8px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  height: 48px;
+  margin: 0;
+}
+
+.save-button:disabled {
+  --background: #ccc;
+  --color: #666;
+}
+
+.reset-button {
+  --border-color: #007aff;
+  --color: #007aff;
+  --border-radius: 8px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  height: 48px;
+  margin: 0;
+}
+
+.reset-button:disabled {
+  --border-color: #ccc;
+  --color: #ccc;
+}
+
+// Contenedor de carga
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: white;
+  margin: 16px;
+  border-radius: 8px;
+
+  ion-spinner {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+// Contenedor de error
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: white;
+  margin: 16px;
+  border-radius: 8px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 48px;
+    color: #ff3b30;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 16px 0;
+  }
+
+  ion-button {
+    --border-radius: 6px;
+    --border-width: 1px;
+    --border-color: #007aff;
+    --color: #007aff;
+    font-size: 14px;
+    font-weight: 500;
+    height: 36px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .form-container {
+    padding: 12px;
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+
+  .action-buttons {
+    margin-top: 24px;
+  }
+}
+
+// Estilos para campos requeridos
+.form-item ion-label::after {
+  content: " *";
+  color: #ff3b30;
+  font-weight: 600;
+}
+
+// Estilos para el toast
+::ng-deep ion-toast {
+  --background: #333;
+  --color: white;
+  --border-radius: 8px;
+  --min-height: 48px;
+  --min-width: 250px;
+  --max-width: 90%;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+::ng-deep ion-toast.toast-success {
+  --background: #34c759;
+}
+
+::ng-deep ion-toast.toast-danger {
+  --background: #ff3b30;
+}
+
+// Animaciones
+.form-card {
+  animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Estilos para el spinner en el botón
+.save-button ion-spinner {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+// Estilos para campos de precio
+.form-item ion-input[type="number"] {
+  --padding-end: 8px;
+}
+
+// Estilos para el textarea
+.form-textarea {
+  resize: none;
+}
+
+// Estilos para el placeholder
+::ng-deep .form-input::placeholder,
+::ng-deep .form-textarea::placeholder {
+  color: #999 !important;
+  opacity: 1 !important;
+}

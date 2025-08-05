@@ -1,4 +1,4 @@
-<ion-tab-bar class="footer-menu">
+<ion-tab-bar class="footer-menu" *ngIf="isAuthenticated()">
   <ion-tab-button 
     tab="inicio" 
     routerLink="/dashboard" 

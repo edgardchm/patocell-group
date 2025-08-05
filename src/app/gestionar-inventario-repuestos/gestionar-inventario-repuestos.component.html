@@ -1,0 +1,174 @@
+<app-header title="Registrar Repuesto"></app-header>
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
+
+  <!-- Indicador de carga inicial -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando tipos de repuestos...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-icon name="alert-circle"></ion-icon>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="loadRepuestosTypes()">Reintentar</ion-button>
+  </div>
+
+  <!-- Formulario de registro -->
+  <div class="form-container" *ngIf="!loading && !error">
+    
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>Información del Repuesto</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        
+        <!-- Tipo de Repuesto -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Tipo de Repuesto</ion-label>
+          <ion-select 
+            [(ngModel)]="selectedTipoRepuesto"
+            placeholder="Selecciona el tipo de repuesto"
+            (ionChange)="onTipoRepuestoChange($event)"
+            class="form-select">
+            <ion-select-option 
+              *ngFor="let type of repuestosTypes" 
+              [value]="type.nombre">
+              {{ type.nombre }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Indicador de carga para marcas -->
+        <div class="loading-container" *ngIf="loadingMarcas">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Cargando marcas disponibles...</p>
+        </div>
+
+        <!-- Marca -->
+        <ion-item class="form-item" *ngIf="!loadingMarcas && marcas.length > 0">
+          <ion-label position="stacked">Marca</ion-label>
+          <ion-select 
+            [(ngModel)]="selectedMarca"
+            placeholder="Selecciona la marca"
+            (ionChange)="onMarcaChange($event)"
+            class="form-select">
+            <ion-select-option 
+              *ngFor="let marca of marcas" 
+              [value]="marca.marca">
+              {{ marca.marca }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Nombre del Repuesto -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Nombre del Repuesto</ion-label>
+          <ion-input 
+            [(ngModel)]="repuestoData.nombre"
+            placeholder="Ingresa el nombre del repuesto"
+            type="text"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+
+        <!-- Descripción -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Descripción</ion-label>
+          <ion-textarea 
+            [(ngModel)]="repuestoData.descripcion"
+            placeholder="Ingresa la descripción del repuesto"
+            rows="3"
+            class="form-textarea">
+          </ion-textarea>
+        </ion-item>
+
+        <!-- Precio -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Precio</ion-label>
+          <ion-input 
+            [(ngModel)]="repuestoData.precio"
+            placeholder="0"
+            type="number"
+            min="0"
+            step="0.01"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+
+        <!-- Precio Mayor -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Precio Mayor</ion-label>
+          <ion-input 
+            [(ngModel)]="repuestoData.precio_mayor"
+            placeholder="0"
+            type="number"
+            min="0"
+            step="0.01"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+
+        <!-- Precio Cliente -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Precio Cliente</ion-label>
+          <ion-input 
+            [(ngModel)]="repuestoData.precio_cliente"
+            placeholder="0"
+            type="number"
+            min="0"
+            step="0.01"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+
+        <!-- Stock -->
+        <ion-item class="form-item">
+          <ion-label position="stacked">Stock</ion-label>
+          <ion-input 
+            [(ngModel)]="repuestoData.stock"
+            placeholder="0"
+            type="number"
+            min="0"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+
+        <!-- Botones de acción -->
+        <div class="action-buttons">
+          <ion-button 
+            expand="block" 
+            (click)="saveRepuesto()"
+            [disabled]="saving"
+            class="save-button">
+            <ion-spinner name="crescent" *ngIf="saving"></ion-spinner>
+            <span *ngIf="!saving">Guardar Repuesto</span>
+            <span *ngIf="saving">Guardando...</span>
+          </ion-button>
+
+          <ion-button 
+            expand="block" 
+            fill="outline"
+            (click)="resetForm()"
+            [disabled]="saving"
+            class="reset-button">
+            Limpiar Formulario
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <!-- Toast para mensajes -->
+  <ion-toast 
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="3000"
+    (didDismiss)="onToastDidDismiss()">
+  </ion-toast>
+
+</ion-content>

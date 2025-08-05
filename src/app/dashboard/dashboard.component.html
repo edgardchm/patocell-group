@@ -1,5 +1,5 @@
-<ion-content [fullscreen]="true" class="ion-safe-area-top ion-padding-bottom header-padding">
-  <app-header title="Dashboard"></app-header>
+<app-header title="Dashboard"></app-header>
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
   <div class="dashboard-container">
     @if (currentUser$ | async; as user) {
     <div class="user-info">

@@ -1,20 +1,36 @@
 .header-container {
   ion-header {
+    --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    padding-top: 0;
+    margin-top: 0;
+    height: auto;
+    min-height: auto;
+    
     ion-toolbar {
       --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
       --color: white;
       --border: none;
-      padding: 10px;
+      --padding-top: 0px;
+      --padding-bottom: 0px;
+      --min-height: 0px;
+      --height: auto;
       
       ion-title {
         font-weight: 600;
-        font-size: 18px;
+        font-size: 14px;
         color: white;
         font-family: sans-serif;
+        padding: 4px 0;
+        margin: 0;
+        line-height: 1.2;
       }
       
       ion-button {
         --color: white;
+        --padding-start: 4px;
+        --padding-end: 4px;
+        --height: 24px;
+        --width: 24px;
         
         &:hover {
           --color: rgba(255, 255, 255, 0.8);
@@ -23,6 +39,10 @@
       
       ion-menu-button {
         --color: white;
+        --padding-start: 4px;
+        --padding-end: 4px;
+        --height: 24px;
+        --width: 24px;
       }
     }
   }
@@ -30,8 +50,15 @@
 
 // Responsive para pantallas pequeñas
 @media (max-width: 480px) {
-  .header-container ion-header ion-toolbar ion-title {
-    font-size: 16px;
-    font-family: sans-serif;
+  .header-container ion-header ion-toolbar {
+    --min-height: 0px;
+    --padding-top: 0px;
+    --padding-bottom: 0px;
+    
+    ion-title {
+      font-size: 12px;
+      font-family: sans-serif;
+      padding: 2px 0;
+    }
   }
 } 

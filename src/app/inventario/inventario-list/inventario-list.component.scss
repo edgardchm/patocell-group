@@ -63,7 +63,7 @@
   font-size: 16px;
   font-weight: 600;
   color: #333;
-  margin: 0 0 12px 0;
+  margin: 0;
 }
 
 .filter-buttons {
@@ -183,7 +183,10 @@
 .brands-section {
   padding: 16px;
   background-color: white;
-  margin-bottom: 16px;
+  box-shadow: 0px 1px 4px 0px #00000040;
+  border-radius: 26px;
+  margin-right: 13px;
+  margin-left: 10px;
 }
 
 .brands-container {
@@ -233,6 +236,40 @@
   white-space: nowrap;
 }
 
+// Sección de segment para tipo de precio
+.price-segment-section {
+  padding: 16px;
+  background-color: white;
+  margin-top: 10px;
+  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
+  border-radius: 26px;
+  margin-right: 13px;
+  margin-left: 10px;
+}
+
+.price-segment {
+  --background: #f5f5f5;
+  --border-radius: 8px;
+  --color: #666;
+  --color-checked: #007aff;
+  --indicator-color: #007aff;
+  --indicator-box-shadow: none;
+}
+
+::ng-deep .price-segment ion-segment-button {
+  --background-checked: #007aff;
+  --color-checked: white;
+  --color: #666;
+  --indicator-color: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 36px;
+}
+
+::ng-deep .price-segment ion-segment-button::part(indicator) {
+  display: none;
+}
+
 // Sección de productos
 .products-section {
   padding: 0 16px 16px;
@@ -242,7 +279,7 @@
 .product-card {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   padding: 16px 0;
   border-bottom: 1px solid #f0f0f0;
 }
@@ -286,6 +323,13 @@
   font-weight: 600;
   color: #333;
   margin: 0;
+}
+
+.product-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 
 .available-btn {
@@ -420,7 +464,6 @@ ion-content {
   font-size: 14px;
   font-weight: 400;
   color: #333;
-  margin-bottom: 16px;
   border-radius: 0;
   outline: none;
   cursor: pointer;
@@ -434,4 +477,40 @@ ion-content {
   padding: 8px;
   font-size: 14px;
   color: #333;
+}
+
+// Estilos para la información del stock
+.stock-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stock-label {
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+}
+
+.stock-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #34c759;
+  
+  ion-icon {
+    font-size: 10px;
+    color: white;
+  }
+  
+  &.low-stock {
+    background-color: #ff9500;
+  }
+  
+  &.no-stock {
+    background-color: #ff3b30;
+  }
 }
