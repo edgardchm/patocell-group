@@ -4,12 +4,6 @@
   <!-- Sección de ubicación y búsqueda -->
   <div class="location-section">
     
-    <div class="search-container">
-      <ion-searchbar 
-        placeholder="Buscar productos..." 
-        class="search-bar">
-      </ion-searchbar>
-    </div>
   </div>
 
   <!-- Indicador de carga -->
@@ -67,51 +61,56 @@
     </div>
   </div>
 
-  <!-- Segment para tipo de precio -->
-  <div class="price-segment-section" *ngIf="!loading && !error && !loadingMarcas && !loadingRepuestos && productos.length > 0">
-    <ion-segment 
-      [(ngModel)]="selectedPriceType" 
-      (ionChange)="onPriceTypeChange($event)"
-      class="price-segment">
-      <ion-segment-button value="cliente">
-        <ion-label>Precio Cliente</ion-label>
-      </ion-segment-button>
-      <ion-segment-button value="mayorista">
-        <ion-label>Precio Mayorista</ion-label>
-      </ion-segment-button>
-    </ion-segment>
+  <!-- Contenedor principal para segment y productos -->
+  <div class="products-container" *ngIf="!loading && !error && !loadingMarcas && !loadingRepuestos && productos.length > 0">
+    
+    <!-- Segment para tipo de precio -->
+    <div class="price-segment-section">
+      <ion-segment 
+        [(ngModel)]="selectedPriceType" 
+        (ionChange)="onPriceTypeChange($event)"
+        class="price-segment">
+        <ion-segment-button value="cliente">
+          <ion-label>Precio Cliente</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="mayorista">
+          <ion-label>Precio Mayorista</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- Lista de productos -->
+    <div class="products-section">
+      <div class="product-card" *ngFor="let product of productos">
+        <div class="product-info">
+          <img [src]="product.brandLogo" [alt]="product.brand" class="product-brand-logo" (error)="onImageError($event)">
+          <div class="product-details">
+            <h4 class="product-name">{{ product.name }}</h4>
+            <p class="product-type">{{ product.type }}</p>
+            <p class="product-price">{{ getDisplayPrice(product) | currency:'CLP':'symbol':'1.0-0' }}</p>
+          </div>
+        </div>
+        <div class="product-status">
+          <ion-button 
+            fill="outline" 
+            class="available-btn"
+            [class.available]="product.available">
+            {{ product.available ? 'Disponible' : 'Sin stock' }}
+          </ion-button>
+          <div class="stock-text">
+            <ion-icon name="cube-outline"></ion-icon>
+            <span>Stock: {{ product.stock }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
   </div>
 
   <!-- Indicador de carga para repuestos -->
   <div class="loading-container" *ngIf="loadingRepuestos">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Cargando repuestos...</p>
-  </div>
-
-  <!-- Lista de productos -->
-  <div class="products-section" *ngIf="!loading && !error && !loadingRepuestos && productos.length > 0">
-    <div class="product-card" *ngFor="let product of productos">
-      <div class="product-info">
-        <img [src]="product.brandLogo" [alt]="product.brand" class="product-brand-logo" (error)="onImageError($event)">
-        <div class="product-details">
-          <h4 class="product-name">{{ product.name }}</h4>
-          <p class="product-type">{{ product.type }}</p>
-          <p class="product-price">{{ getDisplayPrice(product) | currency:'CLP':'symbol':'1.0-0' }}</p>
-        </div>
-      </div>
-      <div class="product-status">
-        <ion-button 
-          fill="outline" 
-          class="available-btn"
-          [class.available]="product.available">
-          {{ product.available ? 'Disponible' : 'Sin stock' }}
-        </ion-button>
-        <div class="stock-text">
-          <ion-icon name="cube-outline"></ion-icon>
-          <span>Stock: {{ product.stock }}</span>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Mensaje cuando no hay productos -->

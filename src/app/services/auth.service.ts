@@ -5,6 +5,9 @@ import { map, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { HttpService } from './http.service';
+import { TokenService } from './token.service';
+import { ApiService } from './api.service';
+import { buildApiUrl, API_CONFIG } from '../config/api.config';
 
 export interface User {
   id: number;
@@ -18,6 +21,7 @@ export interface LoginResponse {
   email: string;
   nombre: string;
   rol: string;
+  token: string; // Agregamos el token JWT
 }
 
 @Injectable({
@@ -29,12 +33,17 @@ export class AuthService {
 
   constructor(
     private router: Router,
-    private httpService: HttpService
+    private httpService: HttpService,
+    private tokenService: TokenService,
+    private apiService: ApiService
   ) {
-    // Verificar si hay un usuario guardado en localStorage
+    // Verificar si hay un usuario guardado en localStorage y token válido
     const savedUser = localStorage.getItem('currentUser');
-    if (savedUser) {
+    if (savedUser && this.tokenService.isTokenValid()) {
       this.currentUserSubject.next(JSON.parse(savedUser));
+    } else if (!this.tokenService.isTokenValid()) {
+      // Si no hay token válido, limpiar todo
+      this.logout();
     }
   }
 
@@ -44,10 +53,10 @@ export class AuthService {
       password: password
     };
 
-    return this.httpService.post<LoginResponse>(`${environment.URLs.LOGIN}/login`, loginData)
+    return this.apiService.post<LoginResponse>(API_CONFIG.AUTH.LOGIN, loginData)
       .pipe(
         map(response => {
-          if (response && response.id) {
+          if (response && response.id && response.token) {
             // Crear objeto usuario con la respuesta del backend
             const user: User = {
               id: response.id,
@@ -56,8 +65,9 @@ export class AuthService {
               rol: response.rol
             };
             
-            // Guardar información del usuario
+            // Guardar información del usuario y el token JWT
             localStorage.setItem('currentUser', JSON.stringify(user));
+            this.tokenService.setToken(response.token);
             this.currentUserSubject.next(user);
             return true;
           } else {
@@ -73,7 +83,7 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('currentUser');
-    localStorage.removeItem('authToken');
+    this.tokenService.removeToken();
     this.currentUserSubject.next(null);
     this.router.navigate(['/login']);
   }
@@ -82,16 +92,17 @@ export class AuthService {
     const user = this.currentUserSubject.value;
     const hasUser = user !== null;
     const hasLocalStorage = localStorage.getItem('currentUser') !== null;
+    const isTokenValid = this.tokenService.isTokenValid();
     
-    console.log('Auth check:', { user, hasUser, hasLocalStorage });
+    console.log('Auth check:', { user, hasUser, hasLocalStorage, isTokenValid });
     
-    // Si hay usuario en el subject, está autenticado
-    if (hasUser) {
+    // Verificar que haya tanto usuario como token válido
+    if (hasUser && isTokenValid) {
       return true;
     }
     
-    // Si no hay usuario en el subject pero hay en localStorage, restaurar
-    if (!hasUser && hasLocalStorage) {
+    // Si no hay usuario en el subject pero hay en localStorage y token válido, restaurar
+    if (!hasUser && hasLocalStorage && isTokenValid) {
       try {
         const savedUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
         if (savedUser) {
@@ -101,7 +112,13 @@ export class AuthService {
       } catch (error) {
         console.error('Error parsing saved user:', error);
         localStorage.removeItem('currentUser');
+        this.tokenService.removeToken();
       }
+    }
+    
+    // Si no hay token válido, limpiar todo
+    if (!isTokenValid) {
+      this.logout();
     }
     
     return false;
@@ -112,7 +129,7 @@ export class AuthService {
   }
 
   getAuthToken(): string | null {
-    return localStorage.getItem('authToken');
+    return this.tokenService.getToken();
   }
 
   // Métodos para verificar roles

@@ -54,47 +54,39 @@ export class HttpService {
   }
 
   get<T>(url: string, headers?: any): Observable<T> {
-    if (this.isMobile) {
-      return from(this.makeCapacitorRequest(url, 'GET', undefined, headers));
-    } else {
+    // Siempre usar HttpClient para que funcione con el interceptor
       const httpHeaders = new HttpHeaders({ ...this.getDefaultHeaders(), ...headers });
       return this.http.get<T>(url, { headers: httpHeaders });
-    }
   }
 
   post<T>(url: string, body: any, headers?: any): Observable<T> {
-    if (this.isMobile) {
-      return from(this.makeCapacitorRequest(url, 'POST', body, headers));
-    } else {
+    console.log('HttpService - URL:', url);
+    console.log('HttpService - Body a enviar:', body);
+    console.log('HttpService - Stock en body:', body?.stock, 'Tipo:', typeof body?.stock);
+    
+    // Siempre usar HttpClient para que funcione con el interceptor
       const httpHeaders = new HttpHeaders({ 
         ...this.getDefaultHeaders(), 
         'content-type': 'application/json',
         ...headers 
       });
       return this.http.post<T>(url, body, { headers: httpHeaders });
-    }
   }
 
   put<T>(url: string, body: any, headers?: any): Observable<T> {
-    if (this.isMobile) {
-      return from(this.makeCapacitorRequest(url, 'PUT', body, headers));
-    } else {
+    // Siempre usar HttpClient para que funcione con el interceptor
       const httpHeaders = new HttpHeaders({ 
         ...this.getDefaultHeaders(), 
         'content-type': 'application/json',
         ...headers 
       });
       return this.http.put<T>(url, body, { headers: httpHeaders });
-    }
   }
 
   delete<T>(url: string, headers?: any): Observable<T> {
-    if (this.isMobile) {
-      return from(this.makeCapacitorRequest(url, 'DELETE', undefined, headers));
-    } else {
+    // Siempre usar HttpClient para que funcione con el interceptor
       const httpHeaders = new HttpHeaders({ ...this.getDefaultHeaders(), ...headers });
       return this.http.delete<T>(url, { headers: httpHeaders });
-    }
   }
 
   // Método para verificar si estamos en móvil

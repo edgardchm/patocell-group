@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { TokenService } from '../services/token.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,13 +9,20 @@ import { AuthService } from '../services/auth.service';
 export class AuthGuard implements CanActivate {
   constructor(
     private authService: AuthService,
+    private tokenService: TokenService,
     private router: Router
   ) {}
 
   canActivate(): boolean {
-    if (this.authService.isAuthenticated()) {
+    // Verificar si hay token válido y usuario autenticado
+    const isTokenValid = this.tokenService.isTokenValid();
+    const isAuthenticated = this.authService.isAuthenticated();
+    
+    if (isTokenValid && isAuthenticated) {
       return true;
     } else {
+      // Limpiar datos de autenticación si no hay token válido
+      this.authService.logout();
       this.router.navigate(['/login']);
       return false;
     }

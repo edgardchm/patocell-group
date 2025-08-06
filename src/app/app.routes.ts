@@ -1,16 +1,19 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { AdminGuard } from './guards/admin.guard';
+import { NoAuthGuard } from './guards/no-auth.guard';
 
 export const routes: Routes = [
   // Rutas de autenticación
   {
     path: 'login',
     loadComponent: () => import('./auth/login/login.component').then((m) => m.LoginComponent),
+    canActivate: [NoAuthGuard],
   },
   {
     path: 'register',
     loadComponent: () => import('./auth/register/register.component').then((m) => m.RegisterComponent),
+    canActivate: [NoAuthGuard],
   },
   
   // Dashboard

@@ -79,7 +79,18 @@ export class LoginComponent {
         error: (error) => {
           this.isLoading = false;
           this.showError = true;
+          
+          // Manejar diferentes tipos de errores
+          if (error.status === 401) {
+            this.errorMessage = 'Credenciales incorrectas. Verifica tu email y contraseña';
+          } else if (error.status === 0 || error.status === 500) {
+            this.errorMessage = 'Error del servidor. Intenta más tarde';
+          } else if (error.status === 404) {
+            this.errorMessage = 'Servicio no disponible. Verifica tu conexión';
+          } else {
           this.errorMessage = 'Error de conexión. Verifica tu conexión a internet';
+          }
+          
           console.error('Error en login:', error);
         }
       });

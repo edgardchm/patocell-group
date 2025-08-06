@@ -55,7 +55,7 @@
 
 // Sección de filtros
 .filters-section {
-  padding: 0 16px 16px;
+  padding: 0 16px 0;
   background-color: white;
 }
 
@@ -237,15 +237,23 @@
   white-space: nowrap;
 }
 
+// Contenedor principal para segment y productos
+.products-container {
+  background-color: white;
+  margin: 10px 13px 10px 10px;
+  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
+  border-radius: 26px;
+  overflow: hidden;
+  max-height: 65vh; // Usar max-height en lugar de height fijo
+  display: flex;
+  flex-direction: column;
+}
+
 // Sección de segment para tipo de precio
 .price-segment-section {
   padding: 16px;
   background-color: white;
-  margin-top: 10px;
-  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
-  border-radius: 26px;
-  margin-right: 13px;
-  margin-left: 10px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .price-segment {
@@ -273,13 +281,30 @@
 
 // Sección de productos
 .products-section {
-  padding: 0 16px 16px;
+  padding: 0 16px 32px; // Aumentar padding bottom para más espacio
   background-color: white;
-  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
-  border-radius: 26px;
-  margin-right: 13px;
-  margin-left: 10px;
-  margin-top: 10px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0; // Importante: permite que el flex item se encoja
+  
+  // Estilos para el scroll personalizado
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
 }
 
 .product-card {
@@ -292,6 +317,7 @@
 
 .product-card:last-child {
   border-bottom: none;
+  margin-bottom: 8px; // Agregar margen al último elemento
 }
 
 .product-info {
@@ -372,6 +398,7 @@
 // Estilos generales
 ion-content {
   --background: #f8f8f8;
+  --overflow: hidden;
 }
 
 // Responsive

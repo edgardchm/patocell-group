@@ -141,6 +141,10 @@ export class GestionarInventarioRepuestosComponent implements OnInit {
       this.showErrorToast('Debe seleccionar una marca');
       return false;
     }
+    
+    // Debug: Verificar valores antes de enviar
+    console.log('Validación completada. Stock:', this.repuestoData.stock);
+    
     return true;
   }
 
@@ -163,8 +167,13 @@ export class GestionarInventarioRepuestosComponent implements OnInit {
       stock: this.repuestoData.stock
     };
 
+    // Debug: Verificar que el stock se está enviando
+    console.log('Datos a enviar:', repuestoData);
+    console.log('Stock a enviar:', repuestoData.stock);
+
     this.repuestosService.createRepuestoMarca(repuestoData).subscribe({
       next: (response) => {
+        console.log('Respuesta del servidor:', response);
         this.saving = false;
         this.showSuccessToast('Repuesto registrado exitosamente');
         this.resetForm();
