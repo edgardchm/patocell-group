@@ -22,11 +22,27 @@ export class AppComponent implements OnInit {
     private iconLoaderService: IconLoaderService
   ) {}
 
-  ngOnInit() {
-    // Asegurar que los iconos se carguen correctamente
+  async ngOnInit() {
+    // Cargar iconos de forma robusta
+    try {
+      await this.iconLoaderService.waitForIcons();
+      console.log('Iconos cargados correctamente');
+      
+      // Diagnosticar iconos
+      this.iconLoaderService.diagnoseIcons();
+    } catch (error) {
+      console.error('Error al cargar iconos:', error);
+    }
+    
+    // Forzar refresco de iconos después de un tiempo
     setTimeout(() => {
       this.iconLoaderService.forceRefreshIcons();
     }, 500);
+    
+    // Refrescar iconos nuevamente después de 2 segundos
+    setTimeout(() => {
+      this.iconLoaderService.forceRefreshIcons();
+    }, 2000);
   }
 
   closeMenu() {

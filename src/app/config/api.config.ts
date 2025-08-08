@@ -15,6 +15,7 @@ export const API_CONFIG = {
     REPUESTOS: '/repuestos',
     MARCAS_POR_TIPO: '/marcas-por-tipo',
     REPUESTOS_POR_MARCA_TIPO: '/repuestos',
+    PRODUCTOS_SKU: '/productos',
     CLIENTES: '/clientes',
     EQUIPOS: '/equipos',
     VENTAS: '/ventas',

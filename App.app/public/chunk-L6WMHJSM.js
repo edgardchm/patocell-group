@@ -1,2 +1,0 @@
-import{Ma as i,Na as r,X as o,ab as a,hb as p}from"./chunk-3BLQPDTX.js";import"./chunk-JHI3MBHO.js";var m=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=o({type:e,selectors:[["app-boleta-preview"]],standalone:!0,features:[p],decls:2,vars:0,template:function(n,c){n&1&&(i(0,"p"),a(1,` boleta-preview works!
-`),r())}});let t=e;return t})();export{m as BoletaPreviewComponent};

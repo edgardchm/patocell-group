@@ -1,0 +1,163 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">
+      <span *ngIf="!scanning">Scanner de Productos</span>
+      <span *ngIf="scanning">Tiempo restante - {{ scanTimer }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="stopScan()" *ngIf="scanning">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="scanner-content">
+  <!-- Estado inicial -->
+  <div class="welcome-section" *ngIf="!scanning && !producto && !loading">
+    <div class="welcome-content">
+      <ion-icon name="qr-code" class="welcome-icon"></ion-icon>
+      <h2>Scanner de Productos</h2>
+      <p>Escanea el código de barras para obtener información del producto</p>
+      
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        size="large"
+        (click)="startScan()"
+        class="scan-button">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        Iniciar Scanner
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Estado de escaneo - Diseño exacto de la imagen -->
+  <div class="scanning-section" *ngIf="scanning">
+    <div class="scanning-content">
+      <div class="scanning-header">
+        <h2>Iniciar Compra</h2>
+        <p>Escanea el código de barras del producto dentro del marco</p>
+      </div>
+      
+      <div class="scanner-frame">
+        <div class="frame-corner top-left"></div>
+        <div class="frame-corner top-right"></div>
+        <div class="frame-corner bottom-left"></div>
+        <div class="frame-corner bottom-right"></div>
+        <div class="scan-line"></div>
+      </div>
+      
+      <div class="scanning-instructions">
+        <p>Coloca el código de barras dentro del marco cuadrado</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado de carga -->
+  <div class="loading-section" *ngIf="loading">
+    <div class="loading-content">
+      <ion-spinner name="crescent"></ion-spinner>
+      <h3>Buscando producto...</h3>
+      <p>Consultando información del producto</p>
+    </div>
+  </div>
+
+  <!-- Estado de producto encontrado - Estilo exacto del inventario -->
+  <div class="product-section" *ngIf="producto && !scanning && !loading">
+    <div class="product-content">
+      <!-- Segment para tipo de precio -->
+      <div class="price-segment-section">
+        <ion-segment 
+          [(ngModel)]="selectedPriceType" 
+          (ionChange)="onPriceTypeChange($event)"
+          class="price-segment">
+          <ion-segment-button value="cliente">
+            <ion-label>Precio Cliente</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="mayorista">
+            <ion-label>Precio Mayorista</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <!-- Producto encontrado -->
+      <div class="products-section">
+        <div class="product-card">
+          <div class="product-info">
+            <img 
+              [src]="producto.brandLogo" 
+              [alt]="producto.brand" 
+              class="product-brand-logo" 
+              (error)="onImageError($event)">
+            <div class="product-details">
+              <h4 class="product-name">{{ producto.name }}</h4>
+              <p class="product-type">{{ producto.type }}</p>
+              <p class="product-price">{{ getDisplayPrice(producto) | currency:'CLP':'symbol':'1.0-0' }}</p>
+            </div>
+          </div>
+          <div class="product-status">
+            <ion-button 
+              fill="outline" 
+              class="available-btn"
+              [class.available]="producto.stock > 0">
+              {{ producto.stock > 0 ? 'Disponible' : 'Sin stock' }}
+            </ion-button>
+            <div class="stock-text">
+              <ion-icon name="cube-outline"></ion-icon>
+              <span>Stock: {{ producto.stock }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="action-buttons">
+        <ion-button 
+          expand="block" 
+          color="primary" 
+          (click)="startScan()">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Escanear Otro Producto
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado de error -->
+  <div class="error-section" *ngIf="error && !scanning && !loading">
+    <div class="error-content">
+      <ion-icon name="alert-circle" class="error-icon"></ion-icon>
+      <h3>Error</h3>
+      <p>{{ error }}</p>
+      
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        (click)="startScan()">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        Intentar de Nuevo
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Alertas y toasts -->
+<ion-alert 
+  [isOpen]="showAlert" 
+  header="Error" 
+  [message]="alertMessage"
+  [buttons]="['OK']"
+  (didDismiss)="dismissAlert()">
+</ion-alert>
+
+<ion-toast 
+  [isOpen]="showToast" 
+  [message]="toastMessage"
+  duration="3000"
+  (didDismiss)="dismissToast()">
+</ion-toast> 

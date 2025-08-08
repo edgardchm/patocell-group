@@ -51,7 +51,8 @@ export class InventarioListComponent implements OnInit {
     'huawei': 'assets/marcas/huawei.png',
     'vivo': 'assets/marcas/vivo.svg',
     'honor': 'assets/marcas/honor.png',
-    'lenovo': 'assets/marcas/lenovo.png'
+    'lenovo': 'assets/marcas/lenovo.png',
+    'hp': 'assets/marcas/hp.png',
   };
 
   selectedRepuestoType: string = '';

@@ -64,6 +64,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard, AdminGuard],
   },
   
+  // Scanner de códigos de barras
+  {
+    path: 'scanner',
+    loadComponent: () => import('./scanner/scanner.component').then((m) => m.ScannerComponent),
+    canActivate: [AuthGuard],
+  },
+  
   // Gestión de Inventario de Repuestos (solo admin)
   {
     path: 'gestionar-inventario-repuestos',

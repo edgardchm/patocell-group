@@ -17,12 +17,24 @@ export class ApiService {
   ) {}
 
   /**
+   * Verifica si hay conectividad a internet
+   */
+  private checkConnectivity(): boolean {
+    return navigator.onLine;
+  }
+
+  /**
    * Realiza una petición GET
    */
   get<T>(endpoint: string): Observable<T> {
     const url = buildApiUrl(endpoint);
     const headers = getAuthHeaders(this.tokenService.getToken() || undefined);
     const config = getConfig();
+    
+    // Verificar conectividad antes de hacer la petición
+    if (!this.checkConnectivity()) {
+      return throwError(() => new Error('Sin conexión a internet'));
+    }
     
     return this.http.get<T>(url, { headers })
       .pipe(
@@ -40,6 +52,11 @@ export class ApiService {
     const headers = getAuthHeaders(this.tokenService.getToken() || undefined);
     const config = getConfig();
     
+    // Verificar conectividad antes de hacer la petición
+    if (!this.checkConnectivity()) {
+      return throwError(() => new Error('Sin conexión a internet'));
+    }
+    
     return this.http.post<T>(url, data, { headers })
       .pipe(
         timeout(config.API_TIMEOUT),
@@ -56,6 +73,11 @@ export class ApiService {
     const headers = getAuthHeaders(this.tokenService.getToken() || undefined);
     const config = getConfig();
     
+    // Verificar conectividad antes de hacer la petición
+    if (!this.checkConnectivity()) {
+      return throwError(() => new Error('Sin conexión a internet'));
+    }
+    
     return this.http.put<T>(url, data, { headers })
       .pipe(
         timeout(config.API_TIMEOUT),
@@ -71,6 +93,11 @@ export class ApiService {
     const url = buildApiUrl(endpoint);
     const headers = getAuthHeaders(this.tokenService.getToken() || undefined);
     const config = getConfig();
+    
+    // Verificar conectividad antes de hacer la petición
+    if (!this.checkConnectivity()) {
+      return throwError(() => new Error('Sin conexión a internet'));
+    }
     
     return this.http.delete<T>(url, { headers })
       .pipe(
@@ -108,7 +135,15 @@ export class ApiService {
         case 404:
           errorMessage = 'Recurso no encontrado';
           break;
+        case 408:
+          errorMessage = config.ERRORS.NETWORK_TIMEOUT;
+          break;
         case 500:
+          errorMessage = config.ERRORS.SERVER_ERROR;
+          break;
+        case 502:
+        case 503:
+        case 504:
           errorMessage = config.ERRORS.SERVER_ERROR;
           break;
         default:
@@ -116,7 +151,11 @@ export class ApiService {
       }
     }
     
-    console.error('API Error:', error);
+    // Si es un error de timeout o red, no reintentar
+    if (error.status === 0 || error.status === 408) {
+      console.warn('Error de red detectado, no se reintentará');
+    }
+    
     return throwError(() => new Error(errorMessage));
   }
 } 

@@ -28,10 +28,15 @@ export function authInterceptor(
 
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
-      // Si el error es 401 (Unauthorized), redirigir al login
+      // Si el error es 401 (Unauthorized), limpiar autenticación y redirigir al login
       if (error.status === 401) {
-        authService.logout();
-        router.navigate(['/login']);
+        // Limpiar datos de autenticación sin llamar a logout() para evitar bucles
+        authService.clearAuth();
+        
+        // Solo navegar si no estamos ya en la página de login
+        if (router.url !== '/login') {
+          router.navigate(['/login']);
+        }
       }
       return throwError(() => error);
     })

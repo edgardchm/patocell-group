@@ -95,6 +95,34 @@
 						<string>Apple Development</string>
 					</dict>
 					<key>name</key>
+					<string>CapacitorCamera.framework</string>
+					<key>team</key>
+					<dict>
+						<key>id</key>
+						<string>A9AN27XSMA</string>
+						<key>name</key>
+						<string>Edgard Chavez</string>
+					</dict>
+					<key>versionNumber</key>
+					<string>7.0.2</string>
+				</dict>
+				<dict>
+					<key>architectures</key>
+					<array>
+						<string>arm64</string>
+					</array>
+					<key>buildNumber</key>
+					<string>1</string>
+					<key>certificate</key>
+					<dict>
+						<key>SHA1</key>
+						<string>7410A3CD3139C1284B4EEDE39C0ED15449A4A873</string>
+						<key>dateExpires</key>
+						<string>03-08-26</string>
+						<key>type</key>
+						<string>Apple Development</string>
+					</dict>
+					<key>name</key>
 					<string>CapacitorCommunityHttp.framework</string>
 					<key>team</key>
 					<dict>

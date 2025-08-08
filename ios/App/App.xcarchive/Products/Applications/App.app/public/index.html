@@ -14,13 +14,72 @@
 
   <link rel="icon" type="image/png" href="assets/icon/favicon.png">
   
-  <!-- Precargar Ionicons para disponibilidad inmediata -->
-  <link rel="preload" href="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js" as="script" crossorigin="anonymous">
-  <link rel="preload" href="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js" as="script" crossorigin="anonymous">
-  
-  <!-- Ionicons -->
+  <!-- Ionicons - Carga directa y robusta -->
+  <link rel="stylesheet" href="https://unpkg.com/ionicons@7.1.0/dist/css/ionicons.min.css">
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+  <!-- Carga inmediata de iconos básicos -->
+  <script>
+    // Cargar iconos básicos inmediatamente
+    window.Ionicons = {
+      home: 'home', person: 'person', settings: 'settings', search: 'search',
+      close: 'close', menu: 'menu', arrowBack: 'arrow-back', arrowForward: 'arrow-forward',
+      qrCode: 'qr-code', cart: 'cart', list: 'list', addCircle: 'add-circle',
+      removeCircle: 'remove-circle', checkmark: 'checkmark', alert: 'alert',
+      warning: 'warning', information: 'information-circle', trash: 'trash',
+      edit: 'create', save: 'save', download: 'download', upload: 'upload',
+      refresh: 'refresh', sync: 'sync', wifi: 'wifi', cellular: 'cellular',
+      batteryFull: 'battery-full', batteryHalf: 'battery-half', batteryDead: 'battery-dead',
+      camera: 'camera', image: 'image', document: 'document', folder: 'folder',
+      mail: 'mail', call: 'call', location: 'location', time: 'time',
+      calendar: 'calendar', heart: 'heart', star: 'star', thumbsUp: 'thumbs-up',
+      thumbsDown: 'thumbs-down', share: 'share', link: 'link', copy: 'copy',
+      cut: 'cut', paste: 'clipboard', print: 'print', scan: 'scan',
+      barcode: 'barcode', qrCodeOutline: 'qr-code-outline', qrCodeSharp: 'qr-code-sharp',
+      scanOutline: 'scan-outline', scanSharp: 'scan-sharp', cameraOutline: 'camera-outline',
+      cameraSharp: 'camera-sharp', imageOutline: 'image-outline', imageSharp: 'image-sharp',
+      documentOutline: 'document-outline', documentSharp: 'document-sharp',
+      folderOutline: 'folder-outline', folderSharp: 'folder-sharp',
+      mailOutline: 'mail-outline', mailSharp: 'mail-sharp',
+      callOutline: 'call-outline', callSharp: 'call-sharp',
+      locationOutline: 'location-outline', locationSharp: 'location-sharp',
+      timeOutline: 'time-outline', timeSharp: 'time-sharp',
+      calendarOutline: 'calendar-outline', calendarSharp: 'calendar-sharp',
+      heartOutline: 'heart-outline', heartSharp: 'heart-sharp',
+      starOutline: 'star-outline', starSharp: 'star-sharp',
+      thumbsUpOutline: 'thumbs-up-outline', thumbsUpSharp: 'thumbs-up-sharp',
+      thumbsDownOutline: 'thumbs-down-outline', thumbsDownSharp: 'thumbs-down-sharp',
+      shareOutline: 'share-outline', shareSharp: 'share-sharp',
+      linkOutline: 'link-outline', linkSharp: 'link-sharp',
+      copyOutline: 'copy-outline', copySharp: 'copy-sharp',
+      cutOutline: 'cut-outline', cutSharp: 'cut-sharp',
+      pasteOutline: 'clipboard-outline', pasteSharp: 'clipboard-sharp',
+      printOutline: 'print-outline', printSharp: 'print-sharp',
+      barcodeOutline: 'barcode-outline', barcodeSharp: 'barcode-sharp'
+    };
+    
+    // Forzar la actualización de iconos después de que el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(() => {
+        const icons = document.querySelectorAll('ion-icon');
+        icons.forEach(icon => {
+          const name = icon.getAttribute('name');
+          if (name) {
+            icon.setAttribute('name', name);
+          }
+        });
+      }, 100);
+    });
+    
+    // Verificar si Ionicons se cargó correctamente
+    setTimeout(() => {
+      if (typeof window.Ionicons === 'undefined') {
+        console.log('Ionicons no se cargó desde CDN, usando fallback local');
+        // El servicio IconLoaderService manejará la carga local
+      }
+    }, 1000);
+  </script>
 
   <!-- add to homescreen for ios -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -33,6 +92,6 @@
 
 <body>
   <app-root></app-root>
-<link rel="modulepreload" href="chunk-KZBDCAA2.js"><link rel="modulepreload" href="chunk-UDQ57QRK.js"><link rel="modulepreload" href="chunk-3BLQPDTX.js"><link rel="modulepreload" href="chunk-ICPHWJ3E.js"><link rel="modulepreload" href="chunk-3MJOCNFD.js"><link rel="modulepreload" href="chunk-FVBYFQZ5.js"><link rel="modulepreload" href="chunk-MERVWNAJ.js"><link rel="modulepreload" href="chunk-QTODPYGS.js"><link rel="modulepreload" href="chunk-4WFVMWDK.js"><link rel="modulepreload" href="chunk-M2X7KQLB.js"><script src="polyfills-6WTIRN2T.js" type="module"></script><script src="main-XXO2J7MN.js" type="module"></script></body>
+<link rel="modulepreload" href="chunk-65YQYJF5.js"><link rel="modulepreload" href="chunk-P7RQ4GJS.js"><link rel="modulepreload" href="chunk-2LX74WGC.js"><link rel="modulepreload" href="chunk-PD2VSIGV.js"><link rel="modulepreload" href="chunk-RQKUGVQA.js"><link rel="modulepreload" href="chunk-SXVAMIEY.js"><link rel="modulepreload" href="chunk-BGAGFCIV.js"><link rel="modulepreload" href="chunk-MERVWNAJ.js"><link rel="modulepreload" href="chunk-QTODPYGS.js"><link rel="modulepreload" href="chunk-4WFVMWDK.js"><script src="polyfills-6WTIRN2T.js" type="module"></script><script src="main-ASYLBYEG.js" type="module"></script></body>
 
 </html>

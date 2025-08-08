@@ -63,36 +63,36 @@ export class LoginComponent {
     this.isLoading = true;
     this.showError = false;
 
-    this.authService.login(this.credentials.email, this.credentials.password)
-      .subscribe({
-        next: (success) => {
-          this.isLoading = false;
-          if (success) {
-            // Login exitoso
-            this.router.navigate(['/dashboard']);
-          } else {
-            // Login fallido
-            this.showError = true;
-            this.errorMessage = 'Credenciales incorrectas. Verifica tu email y contraseña';
-          }
-        },
-        error: (error) => {
-          this.isLoading = false;
+    // Usar fetch directamente ya que Angular HTTP tiene problemas de CORS
+    this.authService.testLoginWithFetch(this.credentials.email, this.credentials.password)
+      .then(response => {
+        this.isLoading = false;
+        
+        // Procesar la respuesta exitosa
+        if (response && response.token && response.user) {
+          // Crear objeto usuario
+          const user = {
+            id: response.user.id,
+            email: response.user.email,
+            nombre: response.user.nombre,
+            rol: response.user.rol
+          };
+          
+          // Guardar en localStorage y actualizar el estado
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          this.authService['tokenService'].setToken(response.token);
+          this.authService['currentUserSubject'].next(user);
+          
+          this.router.navigate(['/dashboard']);
+        } else {
           this.showError = true;
-          
-          // Manejar diferentes tipos de errores
-          if (error.status === 401) {
-            this.errorMessage = 'Credenciales incorrectas. Verifica tu email y contraseña';
-          } else if (error.status === 0 || error.status === 500) {
-            this.errorMessage = 'Error del servidor. Intenta más tarde';
-          } else if (error.status === 404) {
-            this.errorMessage = 'Servicio no disponible. Verifica tu conexión';
-          } else {
-          this.errorMessage = 'Error de conexión. Verifica tu conexión a internet';
-          }
-          
-          console.error('Error en login:', error);
+          this.errorMessage = 'Error en la respuesta del servidor';
         }
+      })
+      .catch(error => {
+        this.isLoading = false;
+        this.showError = true;
+        this.errorMessage = 'Error de conexión. Verifica tu conexión a internet';
       });
   }
 }

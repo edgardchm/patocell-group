@@ -22,8 +22,12 @@ export class AuthGuard implements CanActivate {
       return true;
     } else {
       // Limpiar datos de autenticación si no hay token válido
-      this.authService.logout();
-      this.router.navigate(['/login']);
+      this.authService.clearAuth();
+      
+      // Solo navegar si no estamos ya en la página de login
+      if (this.router.url !== '/login') {
+        this.router.navigate(['/login']);
+      }
       return false;
     }
   }

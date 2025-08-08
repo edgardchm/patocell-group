@@ -38,7 +38,7 @@
 		</data>
 		<key>Frameworks/Capacitor.framework/Capacitor</key>
 		<data>
-		CfWKoDvXN4DedUs1ShoMlRdMejo=
+		9GjWJn8EPZEZ7FzOeshWZepLF3A=
 		</data>
 		<key>Frameworks/Capacitor.framework/Info.plist</key>
 		<data>
@@ -58,7 +58,7 @@
 		</data>
 		<key>Frameworks/CapacitorApp.framework/CapacitorApp</key>
 		<data>
-		zE+W+smhZlGGZZSj1w6DO2PnpJs=
+		Za7wxTWhxNQfbPIuw8XJN/Tb1iY=
 		</data>
 		<key>Frameworks/CapacitorApp.framework/Info.plist</key>
 		<data>
@@ -68,9 +68,21 @@
 		<data>
 		xBcs0IKGWhyRjr0TZZuCcHtCWI0=
 		</data>
+		<key>Frameworks/CapacitorCamera.framework/CapacitorCamera</key>
+		<data>
+		0YQ9Iz66NUtOwnQL1ePIhzeN9/Q=
+		</data>
+		<key>Frameworks/CapacitorCamera.framework/Info.plist</key>
+		<data>
+		mMezwj991LZOonhV0gzRSHK8Pqg=
+		</data>
+		<key>Frameworks/CapacitorCamera.framework/_CodeSignature/CodeResources</key>
+		<data>
+		AxDNwhaE8NkvJZeMD466k4401pA=
+		</data>
 		<key>Frameworks/CapacitorCommunityHttp.framework/CapacitorCommunityHttp</key>
 		<data>
-		PLqt4r2Ixxm1VJ/6bSesKFoq8ck=
+		nVOX8R1/F+vjTAa0ecZhEhJNooY=
 		</data>
 		<key>Frameworks/CapacitorCommunityHttp.framework/Info.plist</key>
 		<data>
@@ -82,7 +94,7 @@
 		</data>
 		<key>Frameworks/CapacitorHaptics.framework/CapacitorHaptics</key>
 		<data>
-		BWARrkUx+fPDIuINlF+4UiH6sIo=
+		Uzms2qOW/3KYPqLYsxQE8xNdBt0=
 		</data>
 		<key>Frameworks/CapacitorHaptics.framework/Info.plist</key>
 		<data>
@@ -94,7 +106,7 @@
 		</data>
 		<key>Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard</key>
 		<data>
-		YxC50IsFKy2sIC31+jDnIAyw2Rc=
+		OLUHR1SFnY76MR5WqJnXwyhECVc=
 		</data>
 		<key>Frameworks/CapacitorKeyboard.framework/Info.plist</key>
 		<data>
@@ -106,7 +118,7 @@
 		</data>
 		<key>Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar</key>
 		<data>
-		WRq/QDLLchGQTKhuXdkX6swm6PA=
+		8vwq79muG2MVp+2YDzh2cBw4Btc=
 		</data>
 		<key>Frameworks/CapacitorStatusBar.framework/Info.plist</key>
 		<data>
@@ -118,7 +130,7 @@
 		</data>
 		<key>Frameworks/Cordova.framework/Cordova</key>
 		<data>
-		d9BEAo5jhmeryoIEx1bLnfPIXso=
+		jXMsUdCBz+HHxFHd4KESIXzUNCo=
 		</data>
 		<key>Frameworks/Cordova.framework/Info.plist</key>
 		<data>
@@ -138,7 +150,7 @@
 		</data>
 		<key>Frameworks/Pods_App.framework/Pods_App</key>
 		<data>
-		9lA1GuCFCVHoNtGbEyxmU8zjAhM=
+		ohiXdL5+aRx7kGbdyFmhVRBue4g=
 		</data>
 		<key>Frameworks/Pods_App.framework/_CodeSignature/CodeResources</key>
 		<data>
@@ -154,7 +166,7 @@
 		</data>
 		<key>capacitor.config.json</key>
 		<data>
-		CbDHgzwBqD6OhBPU6FbO92GVz0g=
+		cqYhLCDMKdoOA4ng99SZpOv9FnI=
 		</data>
 		<key>config.xml</key>
 		<data>
@@ -166,7 +178,7 @@
 		</data>
 		<key>public/3rdpartylicenses.txt</key>
 		<data>
-		kqwwl0tK+pXiWXXHXRTpZPgypLI=
+		huWfc7xoDBkpi+7+ESIKHC/+aVM=
 		</data>
 		<key>public/assets/icon/favicon.png</key>
 		<data>
@@ -191,6 +203,10 @@
 		<key>public/assets/marcas/honor.png</key>
 		<data>
 		mCeYbZPYE6H34D9QnMjEdlreyXs=
+		</data>
+		<key>public/assets/marcas/hp.png</key>
+		<data>
+		ThDo2Lp67nYrJJvVpHbgWUNkwaM=
 		</data>
 		<key>public/assets/marcas/huawei.png</key>
 		<data>
@@ -248,17 +264,21 @@
 		<data>
 		VBPpWtq8sstjmXAFH1Xg3bZKzlM=
 		</data>
+		<key>public/chunk-2LSUWKNB.js</key>
+		<data>
+		1za2M1s2LLdYa6xV4blFG0pud2I=
+		</data>
+		<key>public/chunk-2LX74WGC.js</key>
+		<data>
+		QvmKEf1AVQ2CWhLmGOQfTnSoXOg=
+		</data>
 		<key>public/chunk-2YSZFPCQ.js</key>
 		<data>
 		JAWaMDJX7ksbJwn4HnZAYn/aptk=
 		</data>
-		<key>public/chunk-3BLQPDTX.js</key>
+		<key>public/chunk-3VJUNEQY.js</key>
 		<data>
-		Jm+GAG76SfGeWjZ5g+p1PrU0b7E=
-		</data>
-		<key>public/chunk-3MJOCNFD.js</key>
-		<data>
-		5s+3vFIwOWOK0pSjvoEg68YjsiY=
+		LVgQyqKsjhsrqTtam66pu6WjFRs=
 		</data>
 		<key>public/chunk-42C7ZIID.js</key>
 		<data>
@@ -272,113 +292,105 @@
 		<data>
 		dkbegyfJvNENnld05yA6kz42vhE=
 		</data>
-		<key>public/chunk-5JQ6NDXS.js</key>
+		<key>public/chunk-5AWJZPMF.js</key>
 		<data>
-		Yv25CYQ2RcXShinQzZbzVpCbJu4=
+		nRe/9dRk04hFtYUT4rE3Cm13TPM=
 		</data>
-		<key>public/chunk-5L2JVO2H.js</key>
+		<key>public/chunk-65YQYJF5.js</key>
 		<data>
-		9zCjKTNLlZ7Smv+F5DnmOw/KvqY=
+		nO3tFiC9NByiCmfaOQTbERtDyEk=
 		</data>
-		<key>public/chunk-6NOIVZE4.js</key>
+		<key>public/chunk-6YTDPLAV.js</key>
 		<data>
-		aQvqwzeVoD/Po1mO0TgH4ivi2C8=
+		GX69YWDfuMwkKzBKf+HyW4eoz4g=
 		</data>
-		<key>public/chunk-6RVIKITS.js</key>
+		<key>public/chunk-74XUJOGT.js</key>
 		<data>
-		oEp9nYsN9kGir0+VUXzJvHY1AgM=
+		GkpDUps5+IdV0YuxMEqnb3Qhljs=
 		</data>
-		<key>public/chunk-7SEE7ZEQ.js</key>
+		<key>public/chunk-7L23NVSC.js</key>
 		<data>
-		0lRJYN/qMmbZyfr8XHAKLmMTgwU=
+		vJLsL1BSZyDpFV5R4GJkOkhnDq4=
 		</data>
-		<key>public/chunk-AUMFWN4S.js</key>
+		<key>public/chunk-AFXJILKM.js</key>
 		<data>
-		FNd1p7UC6TNCALFnl2rk+sZtWvU=
+		lW1UTlQCFQ7O/7pqBJ583U2io5o=
 		</data>
-		<key>public/chunk-BY76NY7O.js</key>
+		<key>public/chunk-BC776NAC.js</key>
 		<data>
-		t7mSasYVr1dxKGFxlqEjqO7EJHE=
+		/BKHkC4pjq9upqiHYMuxrPjThWo=
+		</data>
+		<key>public/chunk-BGAGFCIV.js</key>
+		<data>
+		Do27m1EwQjERvF1V4ek61LTA7sM=
 		</data>
 		<key>public/chunk-C5RQ2IC2.js</key>
 		<data>
 		4EN1znM0Tr9gV6gUttO+GFLH1cc=
 		</data>
-		<key>public/chunk-CDMTCSRW.js</key>
+		<key>public/chunk-CJ5MWBSK.js</key>
 		<data>
-		6RxSns5AUMLhxpR1+RDE1igLEak=
-		</data>
-		<key>public/chunk-DMMI2NXT.js</key>
-		<data>
-		Ixvn9Bos/Mp+DcywfClJO6bynsM=
-		</data>
-		<key>public/chunk-DRF6LNC2.js</key>
-		<data>
-		f53qmQN1P7qMblPotBAi5Mm8B8s=
+		pH18DibbE+ZPn1aW9ts6h87cv+s=
 		</data>
 		<key>public/chunk-FA25AEA4.js</key>
 		<data>
 		Z7GJ8pDKZ3DBMU5EKyHy/rT2TQc=
 		</data>
-		<key>public/chunk-FNGBRTWQ.js</key>
+		<key>public/chunk-GKJ4UDTM.js</key>
 		<data>
-		bXVog/BCehTBQHZeC/kLIbcKC1Y=
+		4e9gPDjqLLQFM8hSWRk3ltP7LZ0=
 		</data>
-		<key>public/chunk-FVBYFQZ5.js</key>
+		<key>public/chunk-IFN5CXOP.js</key>
 		<data>
-		mR6IL6+E2j50uMJyb98KCej9NtE=
-		</data>
-		<key>public/chunk-HD6ZPL24.js</key>
-		<data>
-		c3Fp3yTAZRovZWPmrHLHmvXz9pw=
-		</data>
-		<key>public/chunk-ICPHWJ3E.js</key>
-		<data>
-		o/R8aNZMA3F9ai1opvhYDIGMQMw=
-		</data>
-		<key>public/chunk-JAUDTCYE.js</key>
-		<data>
-		h1nR2+ZA4UlpBUxdS0KiRfrDgmA=
+		3gmKW4JU3jBOwEmScRuVR7oBVTs=
 		</data>
 		<key>public/chunk-JHI3MBHO.js</key>
 		<data>
 		o2syQoSNxRR3bhx/0sxdZPOnN7I=
 		</data>
-		<key>public/chunk-JLV7LSNW.js</key>
+		<key>public/chunk-LEMMPUSV.js</key>
 		<data>
-		Ip5PjzodP1zKIOQBx3Q0d4gYVhY=
-		</data>
-		<key>public/chunk-KQS4FHVL.js</key>
-		<data>
-		rkfZu41cWXnVzkagvgCM9TzhKJE=
-		</data>
-		<key>public/chunk-KV4Q4AVB.js</key>
-		<data>
-		GgdlZ14CASdRRXIotPz+K+pOFgc=
-		</data>
-		<key>public/chunk-KZBDCAA2.js</key>
-		<data>
-		VzbCwFV1OwXo0IoMuJy4ubWd8Yg=
-		</data>
-		<key>public/chunk-L6WMHJSM.js</key>
-		<data>
-		J3HtTOfNkN667Ifki0ZslPkC0B4=
+		zUMB2Oeqnt+ppYdIBsPZgoOwOA0=
 		</data>
 		<key>public/chunk-M2X7KQLB.js</key>
 		<data>
 		dhDQGLSkXTI1H22fZPtPpBuZ/p4=
 		</data>
+		<key>public/chunk-M3QSDOOQ.js</key>
+		<data>
+		zd/6G/sBhvWV+mwGVJBdviWNGF4=
+		</data>
 		<key>public/chunk-MERVWNAJ.js</key>
 		<data>
 		lTxkVQaVpP3R/yn+eJvl2OpE92w=
+		</data>
+		<key>public/chunk-OH4Q3WRF.js</key>
+		<data>
+		OpVUYqUTxw5hzzJGTCMFE+TQVdo=
+		</data>
+		<key>public/chunk-P3GV7RAC.js</key>
+		<data>
+		IFHeIdYMhZ2g0Jpm2Gzx/U/pJXY=
+		</data>
+		<key>public/chunk-P6RDDLEV.js</key>
+		<data>
+		XkTmg/m7MgTzPYJTSMtO5PLgWcI=
+		</data>
+		<key>public/chunk-P7RQ4GJS.js</key>
+		<data>
+		ZJf0CodIQFMXxaXK8RBKLEpEllY=
+		</data>
+		<key>public/chunk-PD2VSIGV.js</key>
+		<data>
+		VXuRroaC0NBhFtJOx5dHedhBETk=
 		</data>
 		<key>public/chunk-PH4O5324.js</key>
 		<data>
 		rpNK6EO6/J73ZYg4q7VnU/gusPw=
 		</data>
-		<key>public/chunk-PZ6DOQ6G.js</key>
+		<key>public/chunk-PLMTAJCV.js</key>
 		<data>
-		/PaSdla4lsF7Q6KkqswQjF5KJ9I=
+		kzmqU050856A2C2UXhlTLVESZ7Q=
 		</data>
 		<key>public/chunk-QTODPYGS.js</key>
 		<data>
@@ -388,37 +400,53 @@
 		<data>
 		oGQBtC/snRIwKhwp9hXQMcxzQjA=
 		</data>
-		<key>public/chunk-RKQMAQLU.js</key>
+		<key>public/chunk-RQKUGVQA.js</key>
 		<data>
-		FH2PnHgV9QqFja6hSKW1FPzMa6Q=
+		hraaHiInTfgft4HVg93Sdoxx/LI=
 		</data>
-		<key>public/chunk-SE6TZ7MM.js</key>
+		<key>public/chunk-SIKP6BAT.js</key>
 		<data>
-		0RkWsY1JE4Blt1NjsbSKEROxZaQ=
+		K1f+bDFfG2EPdZ0w3A3B1tP85R4=
 		</data>
-		<key>public/chunk-UDQ57QRK.js</key>
+		<key>public/chunk-SRUN7F6P.js</key>
 		<data>
-		PxJfv81WIkANk6Ml7AmmzrjLU7s=
+		qZD+rSM/aORz9AqQP2SwD+eTM3w=
+		</data>
+		<key>public/chunk-SXVAMIEY.js</key>
+		<data>
+		K8yEevYonUvo/Z58+h0YkEb3CDs=
 		</data>
 		<key>public/chunk-ULUBRAOE.js</key>
 		<data>
 		mht6cSTpjKmujPzesDEwff4WEbs=
 		</data>
-		<key>public/chunk-WEJZ66ED.js</key>
+		<key>public/chunk-UY45K566.js</key>
 		<data>
-		iCBTPNQ1ByoFDc0SISugoGU0dOw=
+		GBw1lCsxIsUTtEQhMOhrMT5E9e4=
 		</data>
-		<key>public/chunk-XEYIW4OO.js</key>
+		<key>public/chunk-WVKYRZPW.js</key>
 		<data>
-		u0ZK/VtqjZ7fKWpQk39CHzD6W/U=
+		5UIn9VII69S91p+d9XQLtswpoGI=
 		</data>
-		<key>public/chunk-XI5N6AYR.js</key>
+		<key>public/chunk-WWC6NJXB.js</key>
 		<data>
-		ARQ5cIrf3mznyPXbjJ0r0rIqMbk=
+		LRphYoUckOaSzYEIE5p00CO8z/A=
 		</data>
-		<key>public/chunk-ZOLPVYVG.js</key>
+		<key>public/chunk-X7MNY54Z.js</key>
 		<data>
-		ocS/9AgOD+yWixqPX+m0TyzIr58=
+		DyutAfmsACL5l1KKsMbRQWk+CJ8=
+		</data>
+		<key>public/chunk-XGPC73HY.js</key>
+		<data>
+		X5NmQDinyGvsuEz6M8TlZX/u/5g=
+		</data>
+		<key>public/chunk-XYUROLNW.js</key>
+		<data>
+		zOO3IyHwb+WaMx6x2aa+W6OTFTc=
+		</data>
+		<key>public/chunk-Y4DZX35E.js</key>
+		<data>
+		9LKLQYR44hVgDXUUKUw+8+OPjy0=
 		</data>
 		<key>public/cordova.js</key>
 		<data>
@@ -430,11 +458,11 @@
 		</data>
 		<key>public/index.html</key>
 		<data>
-		agj0q+MBLAlMTe+3ngVXf3royzo=
+		yCF01V93zwzNepdcxlzYtYU24Bs=
 		</data>
-		<key>public/main-XXO2J7MN.js</key>
+		<key>public/main-ASYLBYEG.js</key>
 		<data>
-		6wzqrk5iVslJSzjgxdoc1NdBQzQ=
+		P/dbVV+9r50vwGJ3vlAl9trPV00=
 		</data>
 		<key>public/polyfills-6WTIRN2T.js</key>
 		<data>
@@ -507,7 +535,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			P5skA5HNRjX9izgJJpc5qMyngrKJgf6erbbnCAYIeOk=
+			xl5a+NRenAINCyEdefoHYXbi+1w7z1HA3n8NvMyTHnU=
 			</data>
 		</dict>
 		<key>Frameworks/Capacitor.framework/Info.plist</key>
@@ -542,7 +570,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mqj1l509ayMPsdPmgytf188Y6PGJ6NfUwDSTTYs9Ov0=
+			y5AvC36py/YSnFEY2NjMm1XablLKdf6WaY1NcjL2U94=
 			</data>
 		</dict>
 		<key>Frameworks/CapacitorApp.framework/Info.plist</key>
@@ -559,11 +587,32 @@
 			H9cxGKrifGmz1vN4mtupsaot4sq0K1mazKVnuz/3ufc=
 			</data>
 		</dict>
+		<key>Frameworks/CapacitorCamera.framework/CapacitorCamera</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			s0ZvIJENTyt3fqytAm1m26f4KubYwQc/he2FdRtTHHQ=
+			</data>
+		</dict>
+		<key>Frameworks/CapacitorCamera.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qgl68ymu5PyQ8rIWJMNnZWGdJBWI3O/PS4kyvumSUk0=
+			</data>
+		</dict>
+		<key>Frameworks/CapacitorCamera.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			h5TaGV6Qj46bRd7tktXV3gqJ+Hf98L/ByGLp6S4sDpk=
+			</data>
+		</dict>
 		<key>Frameworks/CapacitorCommunityHttp.framework/CapacitorCommunityHttp</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AcRx2bA9MSolvtnk08D0bb5ZXOnq4RjABO556cqBHpk=
+			TIaTIzhM27mTS/A3gR21Ej3m02hTK/ItrgO5FUrt3oA=
 			</data>
 		</dict>
 		<key>Frameworks/CapacitorCommunityHttp.framework/Info.plist</key>
@@ -584,7 +633,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			46PLNiTcYOOSZNKXq0PDbXX9/l1rFClwTJ0MbmZcbs0=
+			bIg1iCuek6S9sq/5RgcmpMai3BhTpO2fSVzqoVMErAs=
 			</data>
 		</dict>
 		<key>Frameworks/CapacitorHaptics.framework/Info.plist</key>
@@ -605,7 +654,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jwfthI2j9g8b2tOeY+d4anF6uZqEpjznUX9DGAsHLak=
+			BjBp1R5GWYMq2WxmQI2WTU9W0CLAAFUGEaw2L6o5IXM=
 			</data>
 		</dict>
 		<key>Frameworks/CapacitorKeyboard.framework/Info.plist</key>
@@ -626,7 +675,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			fMpdqeRdXTXo4BRrRoiTf83zkS5RnRMRbcUUlLbAzD8=
+			FQPwGuq5IBAjLap4PGyr3Gs7UVw1njUcEwDWAeEUWko=
 			</data>
 		</dict>
 		<key>Frameworks/CapacitorStatusBar.framework/Info.plist</key>
@@ -647,7 +696,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			L/RwMsUtEz7WrYYIyIArSfWeXHVLiC0MtjTk95i4vQ0=
+			oLpS8o+yw111R5X0+asa0mzguJQmq+Bq+lsxur6I6P4=
 			</data>
 		</dict>
 		<key>Frameworks/Cordova.framework/Info.plist</key>
@@ -682,7 +731,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			NQNO4qsiJKUUOeEVFTzg583ZKPFEOOsP8G0u5TL0rzQ=
+			1SqXHeAySPSndYgxPc+WYFeSYOTGGJjYhk6pZACirE0=
 			</data>
 		</dict>
 		<key>Frameworks/Pods_App.framework/_CodeSignature/CodeResources</key>
@@ -696,7 +745,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dEMGJ7TCDxkkJ9gYvtAvVwIN4WyHYq8sXYNlQ/uNUM8=
+			6sEQcLxU67QUxKp0Z/PVIqDSdNhKkcp9NrImEOArKHE=
 			</data>
 		</dict>
 		<key>config.xml</key>
@@ -717,7 +766,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			IFHJTf6JKSJg3qZ2qCeX1qCYkRCCxgX2j7eM87yEsbo=
+			5UD3e5gvdDK+rpjL3iyMCMQMYIwnKdzUmeZTaSvLRoo=
 			</data>
 		</dict>
 		<key>public/assets/icon/favicon.png</key>
@@ -760,6 +809,13 @@
 			<key>hash2</key>
 			<data>
 			7kDbOl/p2vgm8Y7RZLZTr0NocE/g4oSwDAE/y+EqogM=
+			</data>
+		</dict>
+		<key>public/assets/marcas/hp.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			39dNfLlbRduS7pYpLYyFk8r8D58OT0PbqZi6UfZ//O0=
 			</data>
 		</dict>
 		<key>public/assets/marcas/huawei.png</key>
@@ -860,6 +916,20 @@
 			zxtoKBcW9FLdYg+B/THZi/733VIbgJhDNxC9p6MpGPI=
 			</data>
 		</dict>
+		<key>public/chunk-2LSUWKNB.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EwNLv6jX7NU/lMzENm4XpED+tYumPVOy+cri0zOkRPo=
+			</data>
+		</dict>
+		<key>public/chunk-2LX74WGC.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			emS7sONrgFJaUWAgHM+ZFHA9EP8RC+prYzyJR1QfcF4=
+			</data>
+		</dict>
 		<key>public/chunk-2YSZFPCQ.js</key>
 		<dict>
 			<key>hash2</key>
@@ -867,18 +937,11 @@
 			XMvrs8SZ00iHjd6X888NwYM7hdZRVin62q/LrTg/QFY=
 			</data>
 		</dict>
-		<key>public/chunk-3BLQPDTX.js</key>
+		<key>public/chunk-3VJUNEQY.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cx+9hzzKavmqc3TqfhkEvjEqpa6RkYN0rs2WniZLAhw=
-			</data>
-		</dict>
-		<key>public/chunk-3MJOCNFD.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			e+qwsQu2n+TJDSAHZ7BuQ7vItIATIdUrsEWOCJUoIKo=
+			nVc7tePr0NYXz/8l1kn+MlitUJ8+fJ23CTne2TgA5KI=
 			</data>
 		</dict>
 		<key>public/chunk-42C7ZIID.js</key>
@@ -902,53 +965,60 @@
 			XJDFEBF9DEtwFimcHLL++PYOuKjvB/ZKJ1armlei4BQ=
 			</data>
 		</dict>
-		<key>public/chunk-5JQ6NDXS.js</key>
+		<key>public/chunk-5AWJZPMF.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			EutfnEpvSktkYu/VwhTG49vzL6HX20zFrYU6zvf+jDo=
+			ZEl45mras+evHsaukVsRWLnPEzWZakm+OTL98xiP2tg=
 			</data>
 		</dict>
-		<key>public/chunk-5L2JVO2H.js</key>
+		<key>public/chunk-65YQYJF5.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vpzgx+nxwkFLnHwsutsdssaxsY6cHOughF75evzGF3c=
+			MrvQ07qWZmL/up8ig3nU+RWHlkzU0wWRbC7WIhWVeec=
 			</data>
 		</dict>
-		<key>public/chunk-6NOIVZE4.js</key>
+		<key>public/chunk-6YTDPLAV.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TnrOIg0VoIm+yznm1iamv3nX9SDyLZKXCBSQkC+s46s=
+			S4EdqTh7phfHsFSRZl0x1ju34DOZTd6Arq/wqKRXus8=
 			</data>
 		</dict>
-		<key>public/chunk-6RVIKITS.js</key>
+		<key>public/chunk-74XUJOGT.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			peeoDFazJN438RwSXGsKGdKeS+fMHUIq+s9q/IKNYLU=
+			rIhEEkUDeZqtQETfn9MJZNse9HSsO8N6w6M4brbKSjk=
 			</data>
 		</dict>
-		<key>public/chunk-7SEE7ZEQ.js</key>
+		<key>public/chunk-7L23NVSC.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			aPK+OB73ru4cEoVpdjPjcLjiM/u4sEL5LgLk/1lK1Xg=
+			drNhMGPt4kEwTsnS5s5eR6n68mzCvL4kcf/XgGTmtBA=
 			</data>
 		</dict>
-		<key>public/chunk-AUMFWN4S.js</key>
+		<key>public/chunk-AFXJILKM.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9fb6/TOFwqc/UXOy2VhEKH1jvI3c+vXhBbyu9R7INak=
+			S6hDFytbMgGuDQdMD0cCDD6sqrN6Bd9Lct7pe8zUkzk=
 			</data>
 		</dict>
-		<key>public/chunk-BY76NY7O.js</key>
+		<key>public/chunk-BC776NAC.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			rnPI7MiB/1l/5RzU4HqsDaymKbBLoCAGiWyGMrI81C0=
+			EeOHalxsBC9+5akBeOJu7r7TdEFtKgfdm7Iih8QVs8w=
+			</data>
+		</dict>
+		<key>public/chunk-BGAGFCIV.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mMVyy9/1mQ77vc4rJyrPyrbBL6Oi1YLnOUS43ws/UAY=
 			</data>
 		</dict>
 		<key>public/chunk-C5RQ2IC2.js</key>
@@ -958,25 +1028,11 @@
 			/EsqnSFIWAbQzUE2Kpk8JOSgDv5TjRHLMIMYLqoqYoc=
 			</data>
 		</dict>
-		<key>public/chunk-CDMTCSRW.js</key>
+		<key>public/chunk-CJ5MWBSK.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vnGKXl0Ku3EyFFXLXT4g5bJMSyJWO4rzBMpbBTfgHsE=
-			</data>
-		</dict>
-		<key>public/chunk-DMMI2NXT.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			x+USwvGwBlAZS6H46tYMkZ7KziqseDnhuJ/SKzUrQRI=
-			</data>
-		</dict>
-		<key>public/chunk-DRF6LNC2.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			wtWbd+bQHrVLaqHV6T4YaX2udpCFgSBqGGfcUWnQ9+g=
+			AVGLZW+KSRTZfuYOrwoGE0HGKxixeL0OmFjqKqfmsJY=
 			</data>
 		</dict>
 		<key>public/chunk-FA25AEA4.js</key>
@@ -986,39 +1042,18 @@
 			WkJxJKJ50l8F7/qr4AqTofRYKGs6GRT5RDucXmagxbc=
 			</data>
 		</dict>
-		<key>public/chunk-FNGBRTWQ.js</key>
+		<key>public/chunk-GKJ4UDTM.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4KIXCUjSPGL5+P7Hb0odF2F5IDM1ddT+sVHjaYokiYw=
+			9VAGKGEv2J3x5dVJJFs5AE3N8MPnM+w0s2JteOTI8bM=
 			</data>
 		</dict>
-		<key>public/chunk-FVBYFQZ5.js</key>
+		<key>public/chunk-IFN5CXOP.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			+vRLNNeKrRHlr2n0Wg0TbRw5XPYoXMQDLwi7ljOI7Hs=
-			</data>
-		</dict>
-		<key>public/chunk-HD6ZPL24.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			QBNyaMph8KPBrPJaSJMbqBEOIWaLOtSvSdFgsCDiYzE=
-			</data>
-		</dict>
-		<key>public/chunk-ICPHWJ3E.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			I5QMS0NOKJRpP2rJ7+eYaHpzzulhmM5t3Oa2sGI2R/M=
-			</data>
-		</dict>
-		<key>public/chunk-JAUDTCYE.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			gTyvfb5egiEZjNmgLSZnL6/wPXRuOjkC3oo4xxy2AXc=
+			kcM8tXsiiDGuWP26G8NNn3zZLcRAa+IzQGZCBq6vTfw=
 			</data>
 		</dict>
 		<key>public/chunk-JHI3MBHO.js</key>
@@ -1028,39 +1063,11 @@
 			5u1N0p3hHUSn8crvkU9Dk6Dd3aUPqM4zK7UM43Xg748=
 			</data>
 		</dict>
-		<key>public/chunk-JLV7LSNW.js</key>
+		<key>public/chunk-LEMMPUSV.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fR7N/2W7XXO4vmN55dOGFknBtHZm+RpQuYJc9MOtCeg=
-			</data>
-		</dict>
-		<key>public/chunk-KQS4FHVL.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			tqZr3/UIKukr0vsIYtc/tmHnGaJ59ojXdaZyfXu7lB8=
-			</data>
-		</dict>
-		<key>public/chunk-KV4Q4AVB.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			2vU/hNX142bI48bzcKoGIaQGXgfxuaZE5Uv5p0pAHb0=
-			</data>
-		</dict>
-		<key>public/chunk-KZBDCAA2.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			S2IStIbZt9105oHWnGda3Bh8419ho6D7pflyNBdaLVs=
-			</data>
-		</dict>
-		<key>public/chunk-L6WMHJSM.js</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			5tQetekWllMY8rnt341IUOzsGneNu5qXGwDX20sbnrA=
+			18AUkVPDRBRMsn/r/YZePLw+Nn37gOONh2eLA9fF2ng=
 			</data>
 		</dict>
 		<key>public/chunk-M2X7KQLB.js</key>
@@ -1070,11 +1077,53 @@
 			c5ktkETpEN7SEzPAwDAGa//3g57XCQFYZ9ARg2MkGv0=
 			</data>
 		</dict>
+		<key>public/chunk-M3QSDOOQ.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tTo4MjYkj1E3rdMH4v+YQbDC/UDGUERlOyRELXYP7yk=
+			</data>
+		</dict>
 		<key>public/chunk-MERVWNAJ.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			CtcTuJY3RKAaYyOgClkkF22jPNkUDW6ixqvlTSTgy4w=
+			</data>
+		</dict>
+		<key>public/chunk-OH4Q3WRF.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7/DaJm8j1FmWrZSCJ0/qeF8CcqsGtd1TFCIA0tGAVrI=
+			</data>
+		</dict>
+		<key>public/chunk-P3GV7RAC.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6sgEWsd1thPS4D0dF71y1oBSujKHKN0JJlomvmGXFCg=
+			</data>
+		</dict>
+		<key>public/chunk-P6RDDLEV.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bCagmYanq3t7PFDlZBOhYHZSywikPyKxk27VMez9VhQ=
+			</data>
+		</dict>
+		<key>public/chunk-P7RQ4GJS.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6yS56jTlcsCnb/wqa1XvTT/rr9PLWWu/jPOmwr4mK4o=
+			</data>
+		</dict>
+		<key>public/chunk-PD2VSIGV.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			usaokfyh/psrWuHke7IFQLzpmqmlopbitdib+X0lHDE=
 			</data>
 		</dict>
 		<key>public/chunk-PH4O5324.js</key>
@@ -1084,11 +1133,11 @@
 			akPDiKHeUjtBrXGIrutAStwoy9iqTlislpiKr52Ewts=
 			</data>
 		</dict>
-		<key>public/chunk-PZ6DOQ6G.js</key>
+		<key>public/chunk-PLMTAJCV.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ixg9r2pwqFC5v5KDsNIC421ju+C0Mnrv1D5GCaUJ+m8=
+			NPzz+qHps9Jmrdp1hKEWt6gXPg8xwzz7Ri9dX89hvS4=
 			</data>
 		</dict>
 		<key>public/chunk-QTODPYGS.js</key>
@@ -1105,25 +1154,32 @@
 			AIl6HsCr4WsMd8/g1e1WNJQCEbKOqVbuaEk4yO6S7BQ=
 			</data>
 		</dict>
-		<key>public/chunk-RKQMAQLU.js</key>
+		<key>public/chunk-RQKUGVQA.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bd/rdUJXTHsUJ/3y/ezqRSskXOgszikZnFyIuw+AkDc=
+			uFJh2ZmHgWCDYcu9cZuW8QO0u5Gxs2MpdPt3s62IPFk=
 			</data>
 		</dict>
-		<key>public/chunk-SE6TZ7MM.js</key>
+		<key>public/chunk-SIKP6BAT.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jc42GCjcE+AZEbl+OZYwcPbQjzWhuXbXGjwaO5T2xv4=
+			ZAiNLcmLESAr3OhTPG6MqhORic9u7x45jYn/ygwX3x4=
 			</data>
 		</dict>
-		<key>public/chunk-UDQ57QRK.js</key>
+		<key>public/chunk-SRUN7F6P.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y4O2I/wJw4iWIR4Poj1fCd8+ou7E1Rh3Fddzdc505u8=
+			B7KLNfz4rlKqD7W8Wfdk+ZYIpVn1txKOiA2lShsWugI=
+			</data>
+		</dict>
+		<key>public/chunk-SXVAMIEY.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0/DFIhAXMnGHg+9Fe9g/HgTiVfJWZ1xvXu41kCDPVbU=
 			</data>
 		</dict>
 		<key>public/chunk-ULUBRAOE.js</key>
@@ -1133,32 +1189,53 @@
 			c5PCSki0M1SxAc2sox/YVXMUDJIM5trFNddThkBx7Ww=
 			</data>
 		</dict>
-		<key>public/chunk-WEJZ66ED.js</key>
+		<key>public/chunk-UY45K566.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XgvZ6czSP4jz3PMNuYME0ItFxlEJPW3VE5Xg9cea5kk=
+			zQUM/4ysuwfZEShIUK8jtW9h8rPB06eSqbdtZsi8VUo=
 			</data>
 		</dict>
-		<key>public/chunk-XEYIW4OO.js</key>
+		<key>public/chunk-WVKYRZPW.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			F0a60c0hEhS+fYp9uJ400GugqnMN9g2GRAI1gXlXYEw=
+			60T1UPCkCQKKYbTcRs+KM2+wAsSJeo6hv5yzx573eHY=
 			</data>
 		</dict>
-		<key>public/chunk-XI5N6AYR.js</key>
+		<key>public/chunk-WWC6NJXB.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lk5ru8mwSQbl+AfnEFZs04nl0RjbdmtsrjjEoeiJJn8=
+			0jtuVnyV6qdiufROZwxEctiH0cevri4Sr6YxYyb0yng=
 			</data>
 		</dict>
-		<key>public/chunk-ZOLPVYVG.js</key>
+		<key>public/chunk-X7MNY54Z.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			89SM0Hyd2MZA0DPTh8mSi848mB/+WHHpq+jKao683MI=
+			5h4VPgtq9F406n2ZjPcBwLVsSs7eBW60isdzna6UT50=
+			</data>
+		</dict>
+		<key>public/chunk-XGPC73HY.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			54aQ8gAdNM40Vl71IlItMPZ8jmqlXDuT2oOJtxCk5Yw=
+			</data>
+		</dict>
+		<key>public/chunk-XYUROLNW.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LQ1HE5HMQ7AFuaEIO8WYvaELmIc5FbXtFJOgsfDg0qg=
+			</data>
+		</dict>
+		<key>public/chunk-Y4DZX35E.js</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FvZO/BSyenMfZtCZ/sy8L9RMK/vGm9Ube7dTDj7A84E=
 			</data>
 		</dict>
 		<key>public/cordova.js</key>
@@ -1179,14 +1256,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			hlfNXbSytdc8EF+Zc1Aui6dPD/uZpmtUmXh9JT24id8=
+			0dQJ8pLylGwMUVa/0itEmrOs8ybPdbImPqoKqgZcfcM=
 			</data>
 		</dict>
-		<key>public/main-XXO2J7MN.js</key>
+		<key>public/main-ASYLBYEG.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			l1SsIhyKtEECc19ymzfDGOads1YBNqsUHCqfdMryKcE=
+			cmcD7u3Npeb+21IwCU+W0G+Xw7AKpa70wrHXz4xGmUQ=
 			</data>
 		</dict>
 		<key>public/polyfills-6WTIRN2T.js</key>

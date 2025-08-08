@@ -45,14 +45,19 @@ export class TokenService {
     }
 
     try {
+      // Verificar que el token tenga el formato correcto de JWT (3 partes separadas por puntos)
+      const tokenParts = token.split('.');
+      if (tokenParts.length !== 3) {
+        return true;
+      }
+
       // Decodificar el JWT (solo la parte del payload)
-      const payload = JSON.parse(atob(token.split('.')[1]));
+      const payload = JSON.parse(atob(tokenParts[1]));
       const currentTime = Date.now() / 1000;
       
       // Verificar si el token ha expirado
       return payload.exp < currentTime;
     } catch (error) {
-      console.error('Error al decodificar token:', error);
       return true;
     }
   }
@@ -67,10 +72,15 @@ export class TokenService {
     }
 
     try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
+      // Verificar que el token tenga el formato correcto de JWT
+      const tokenParts = token.split('.');
+      if (tokenParts.length !== 3) {
+        return null;
+      }
+
+      const payload = JSON.parse(atob(tokenParts[1]));
       return payload;
     } catch (error) {
-      console.error('Error al decodificar token:', error);
       return null;
     }
   }

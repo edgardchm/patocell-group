@@ -1,0 +1,2 @@
+import{Oa as i,Pa as a,Z as o,cb as r,jb as s}from"./chunk-PD2VSIGV.js";import"./chunk-JHI3MBHO.js";var u=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=o({type:e,selectors:[["app-usuario-admin"]],standalone:!0,features:[s],decls:2,vars:0,template:function(n,m){n&1&&(i(0,"p"),r(1,` usuario-admin works!
+`),a())}});let t=e;return t})();export{u as UsuarioAdminComponent};

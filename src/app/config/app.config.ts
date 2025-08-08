@@ -5,14 +5,14 @@ export const APP_CONFIG = {
   
   // Configuración de desarrollo
   DEVELOPMENT: {
-    API_TIMEOUT: 30000, // 30 segundos
+    API_TIMEOUT: 60000, // 60 segundos
     RETRY_ATTEMPTS: 3,
     DEBUG_MODE: true,
   },
   
   // Configuración de producción
   PRODUCTION: {
-    API_TIMEOUT: 15000, // 15 segundos
+    API_TIMEOUT: 30000, // 30 segundos
     RETRY_ATTEMPTS: 2,
     DEBUG_MODE: false,
   },
