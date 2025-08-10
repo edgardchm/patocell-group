@@ -9,9 +9,6 @@ const config: CapacitorConfig = {
   },
   ios: {
     contentInset: 'never'
-  },
-  plugins: {
-    
   }
 };
 

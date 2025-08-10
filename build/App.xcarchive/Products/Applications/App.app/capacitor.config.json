@@ -1,0 +1,20 @@
+{
+	"appId": "com.patocellgroup.app",
+	"appName": "Patocell Group",
+	"webDir": "dist/patocell-group",
+	"server": {
+		"androidScheme": "https"
+	},
+	"ios": {
+		"contentInset": "never"
+	},
+	"plugins": {},
+	"packageClassList": [
+		"HttpPlugin",
+		"AppPlugin",
+		"CAPCameraPlugin",
+		"HapticsPlugin",
+		"KeyboardPlugin",
+		"StatusBarPlugin"
+	]
+}

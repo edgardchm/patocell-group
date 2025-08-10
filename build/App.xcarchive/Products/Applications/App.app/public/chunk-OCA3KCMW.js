@@ -1,0 +1,2 @@
+import{Pa as i,Qa as a,Z as o,eb as r,lb as s}from"./chunk-L4R6M2C2.js";import"./chunk-JHI3MBHO.js";var m=(()=>{let t=class t{constructor(){}ngOnInit(){}};t.\u0275fac=function(n){return new(n||t)},t.\u0275cmp=o({type:t,selectors:[["app-venta-historial"]],standalone:!0,features:[s],decls:2,vars:0,template:function(n,p){n&1&&(i(0,"p"),r(1,` venta-historial works!
+`),a())}});let e=t;return e})();export{m as VentaHistorialComponent};

@@ -2,10 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ScannerService, ProductoScanner } from '../../../assets/marcas/services/scanner.service';
+import { ScannerService } from '../../../assets/marcas/services/scanner.service';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { BarcodeScannerWebComponent } from '../../components/barcode-scanner-web/barcode-scanner-web.component';
-import { BrowserMultiFormatReader } from '@zxing/library';
+import { ZXingScannerModule } from '@zxing/ngx-scanner';
+import { BarcodeFormat } from '@zxing/library';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
 @Component({
   selector: 'app-venta-nueva',
@@ -16,7 +18,8 @@ import { BrowserMultiFormatReader } from '@zxing/library';
     HeaderComponent, 
     CommonModule, 
     FormsModule,
-    IonicModule
+    IonicModule,
+    ZXingScannerModule
   ]
 })
 export class VentaNuevaComponent implements OnInit {
@@ -25,7 +28,7 @@ export class VentaNuevaComponent implements OnInit {
   skuBusqueda: string = '';
   
   // Producto encontrado
-  productoEncontrado: ProductoScanner | null = null;
+  productoEncontrado: any | null = null; // Changed type to any as ProductoScanner is removed
   
   // Cantidad del producto
   cantidad: number = 1;
@@ -36,6 +39,19 @@ export class VentaNuevaComponent implements OnInit {
   showToast: boolean = false;
   toastMessage: string = '';
   toastColor: string = 'success';
+
+  // Propiedades para el scanner
+  scanning = false;
+  scannerEnabled = false;
+  supportedFormats: BarcodeFormat[] = [
+    BarcodeFormat.QR_CODE,
+    BarcodeFormat.EAN_13,
+    BarcodeFormat.EAN_8,
+    BarcodeFormat.CODE_128,
+    BarcodeFormat.CODE_39,
+    BarcodeFormat.UPC_A,
+    BarcodeFormat.UPC_E
+  ];
 
   constructor(
     private scannerService: ScannerService, 
@@ -65,7 +81,7 @@ export class VentaNuevaComponent implements OnInit {
     this.productoEncontrado = null;
 
     this.scannerService.buscarProductoPorSKU(skuLimpio).subscribe({
-      next: (producto: ProductoScanner) => {
+      next: (producto: any) => { // Changed type to any
         this.productoEncontrado = producto;
         this.loading = false;
         this.mostrarExito('Producto encontrado exitosamente');
@@ -162,17 +178,18 @@ export class VentaNuevaComponent implements OnInit {
    */
   async abrirScannerMobile() {
     try {
-      // Por ahora, simulamos el scanner móvil
-      // En una implementación real, usarías el plugin de Capacitor
-      const codigoBarras = prompt('Simulando scanner móvil. Ingresa el código de barras:');
+      console.log('Iniciando scanner móvil con ZXing...');
       
-      if (codigoBarras && codigoBarras.trim()) {
-        console.log('Código escaneado:', codigoBarras);
-        await this.buscarProductoPorCodigoBarras(codigoBarras);
-      }
-    } catch (error) {
-      console.error('Error en scanner móvil:', error);
-      this.mostrarError('Error al escanear el código de barras');
+      // Habilitar el scanner
+      this.scannerEnabled = true;
+      this.scanning = true;
+      
+      // El scanner se activará automáticamente
+      console.log('Scanner habilitado, esperando código...');
+      
+    } catch (error: any) {
+      console.error('Error al habilitar scanner:', error);
+      this.mostrarError('Error al abrir el scanner: ' + error.message);
     }
   }
 
@@ -232,6 +249,24 @@ export class VentaNuevaComponent implements OnInit {
     } finally {
       this.loading = false;
     }
+  }
+
+  // Método que se ejecuta cuando se detecta un código
+  onCodeResult(resultString: string) {
+    console.log('Código detectado:', resultString);
+    this.scanning = false;
+    this.scannerEnabled = false;
+    
+    if (resultString) {
+      this.buscarProductoPorCodigoBarras(resultString);
+    }
+  }
+
+  // Método para cancelar el scanner
+  cancelarScanner() {
+    this.scanning = false;
+    this.scannerEnabled = false;
+    console.log('Scanner cancelado');
   }
 
   /**

@@ -1,0 +1,2 @@
+import{Qa as r,Ra as a,Z as o,fb as i,mb as s}from"./chunk-XS5JSZWR.js";import"./chunk-JHI3MBHO.js";var d=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=o({type:e,selectors:[["app-reporte-ventas"]],standalone:!0,features:[s],decls:2,vars:0,template:function(n,c){n&1&&(r(0,"p"),i(1,` reporte-ventas works!
+`),a())}});let t=e;return t})();export{d as ReporteVentasComponent};

@@ -1,0 +1,2 @@
+import{Pa as i,Qa as r,Z as o,eb as a,lb as s}from"./chunk-L4R6M2C2.js";import"./chunk-JHI3MBHO.js";var m=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=o({type:e,selectors:[["app-equipo-list"]],standalone:!0,features:[s],decls:2,vars:0,template:function(n,c){n&1&&(i(0,"p"),a(1,` equipo-list works!
+`),r())}});let t=e;return t})();export{m as EquipoListComponent};

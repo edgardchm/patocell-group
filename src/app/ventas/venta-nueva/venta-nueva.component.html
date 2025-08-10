@@ -150,4 +150,32 @@
     </div>
   </div>
 
+  <!-- Scanner de ZXing -->
+  <div *ngIf="scannerEnabled" class="scanner-overlay">
+    <div class="scanner-container">
+      <div class="scanner-header">
+        <h3>Scanner de Código de Barras</h3>
+        <ion-button fill="clear" (click)="cancelarScanner()">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <div class="scanner-content">
+        <zxing-scanner
+          [enable]="scanning"
+          (scanSuccess)="onCodeResult($event)"
+          [formats]="supportedFormats"
+          class="scanner-video">
+        </zxing-scanner>
+        
+        <div class="scanner-instructions">
+          <p>Coloca el código de barras dentro del marco</p>
+          <ion-button fill="clear" (click)="cancelarScanner()">
+            Cancelar
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </ion-content>
