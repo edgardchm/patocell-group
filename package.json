@@ -21,6 +21,7 @@
     "@angular/platform-browser": "^18.0.0",
     "@angular/platform-browser-dynamic": "^18.0.0",
     "@angular/router": "^18.0.0",
+    "@awesome-cordova-plugins/barcode-scanner": "^8.0.2",
     "@capacitor-community/http": "^1.4.1",
     "@capacitor/app": "7.0.1",
     "@capacitor/camera": "^7.0.2",

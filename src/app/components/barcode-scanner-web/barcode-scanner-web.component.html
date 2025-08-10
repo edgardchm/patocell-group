@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Escanear Código de Barras</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="scanner-container">
+    <!-- Vista previa de la cámara -->
+    <div class="video-container">
+      <video id="video-preview" autoplay playsinline></video>
+      
+      <!-- Marco de escaneo -->
+      <div class="scan-frame">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+      </div>
+      
+      <!-- Indicador de escaneo -->
+      <div class="scan-line" *ngIf="scanning"></div>
+    </div>
+    
+    <!-- Instrucciones -->
+    <div class="instructions">
+      <ion-icon name="scan-outline" class="instruction-icon"></ion-icon>
+      <p>Coloca el código de barras dentro del marco</p>
+      <p class="sub-text">La cámara escaneará automáticamente el código</p>
+    </div>
+    
+    <!-- Mensaje de error -->
+    <div class="error-message" *ngIf="error">
+      <ion-icon name="alert-circle" color="danger"></ion-icon>
+      <p>{{ error }}</p>
+    </div>
+    
+    <!-- Botones de control -->
+    <div class="control-buttons">
+      <ion-button 
+        fill="outline" 
+        (click)="iniciarScanner()" 
+        [disabled]="scanning"
+        class="retry-btn">
+        <ion-icon name="refresh" slot="start"></ion-icon>
+        Reintentar
+      </ion-button>
+      
+      <ion-button 
+        (click)="cancelar()" 
+        fill="clear"
+        class="cancel-btn">
+        Cancelar
+      </ion-button>
+    </div>
+  </div>
+</ion-content> 

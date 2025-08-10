@@ -1,2 +1,0 @@
-import{Oa as i,Pa as r,Z as o,cb as a,jb as p}from"./chunk-PD2VSIGV.js";import"./chunk-JHI3MBHO.js";var f=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=o({type:e,selectors:[["app-equipo-form"]],standalone:!0,features:[p],decls:2,vars:0,template:function(n,c){n&1&&(i(0,"p"),a(1,` equipo-form works!
-`),r())}});let t=e;return t})();export{f as EquipoFormComponent};

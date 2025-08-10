@@ -1,15 +1,243 @@
 import { Component, OnInit } from '@angular/core';
+import { HeaderComponent } from '../../components/header/header.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ScannerService, ProductoScanner } from '../../../assets/marcas/services/scanner.service';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { BarcodeScannerWebComponent } from '../../components/barcode-scanner-web/barcode-scanner-web.component';
+import { BrowserMultiFormatReader } from '@zxing/library';
 
 @Component({
   selector: 'app-venta-nueva',
   templateUrl: './venta-nueva.component.html',
   styleUrls: ['./venta-nueva.component.scss'],
   standalone: true,
+  imports: [
+    HeaderComponent, 
+    CommonModule, 
+    FormsModule,
+    IonicModule
+  ]
 })
-export class VentaNuevaComponent  implements OnInit {
+export class VentaNuevaComponent implements OnInit {
 
-  constructor() { }
+  // Campo de búsqueda
+  skuBusqueda: string = '';
+  
+  // Producto encontrado
+  productoEncontrado: ProductoScanner | null = null;
+  
+  // Cantidad del producto
+  cantidad: number = 1;
+  
+  // Estados
+  loading: boolean = false;
+  error: string = '';
+  showToast: boolean = false;
+  toastMessage: string = '';
+  toastColor: string = 'success';
+
+  constructor(
+    private scannerService: ScannerService, 
+    private modalController: ModalController
+  ) { }
 
   ngOnInit() {}
 
+  /**
+   * Busca un producto por SKU
+   */
+  buscarProducto() {
+    if (!this.skuBusqueda.trim()) {
+      this.mostrarError('Por favor, ingresa un SKU para buscar');
+      return;
+    }
+
+    const skuLimpio = this.scannerService.limpiarSKU(this.skuBusqueda);
+    
+    if (!this.scannerService.validarFormatoSKU(skuLimpio)) {
+      this.mostrarError('Formato de SKU inválido');
+      return;
+    }
+
+    this.loading = true;
+    this.error = '';
+    this.productoEncontrado = null;
+
+    this.scannerService.buscarProductoPorSKU(skuLimpio).subscribe({
+      next: (producto: ProductoScanner) => {
+        this.productoEncontrado = producto;
+        this.loading = false;
+        this.mostrarExito('Producto encontrado exitosamente');
+      },
+      error: (error) => {
+        console.error('Error buscando producto:', error);
+        this.error = 'No se pudo encontrar el producto. Verifica el SKU e inténtalo de nuevo.';
+        this.loading = false;
+        this.productoEncontrado = null;
+      }
+    });
+  }
+
+  /**
+   * Limpia la búsqueda
+   */
+  limpiarBusqueda() {
+    this.skuBusqueda = '';
+    this.productoEncontrado = null;
+    this.error = '';
+    this.cantidad = 1;
+  }
+
+  /**
+   * Muestra un mensaje de éxito
+   */
+  mostrarExito(mensaje: string) {
+    this.toastMessage = mensaje;
+    this.toastColor = 'success';
+    this.showToast = true;
+    
+    // Cerrar automáticamente después de 3 segundos
+    setTimeout(() => {
+      this.showToast = false;
+    }, 3000);
+  }
+
+  /**
+   * Muestra un mensaje de error
+   */
+  mostrarError(mensaje: string) {
+    this.toastMessage = mensaje;
+    this.toastColor = 'danger';
+    this.showToast = true;
+    
+    // Cerrar automáticamente después de 3 segundos
+    setTimeout(() => {
+      this.showToast = false;
+    }, 3000);
+  }
+
+  /**
+   * Maneja el evento de cierre del toast
+   */
+  onToastDidDismiss() {
+    this.showToast = false;
+  }
+
+  /**
+   * Incrementa la cantidad del producto
+   */
+  incrementarCantidad() {
+    this.cantidad++;
+  }
+
+  /**
+   * Decrementa la cantidad del producto
+   */
+  decrementarCantidad() {
+    if (this.cantidad > 1) {
+      this.cantidad--;
+    }
+  }
+
+  /**
+   * Abre el scanner de código de barras
+   */
+  async abrirScanner() {
+    try {
+      // Verificar si estamos en dispositivo móvil o navegador
+      if (this.isMobileDevice()) {
+        await this.abrirScannerMobile();
+      } else {
+        await this.abrirScannerWeb();
+      }
+    } catch (error) {
+      console.error('Error al abrir scanner:', error);
+      this.mostrarError('Error al abrir el scanner de código de barras');
+    }
+  }
+
+  /**
+   * Abre el scanner en dispositivos móviles usando el plugin nativo
+   */
+  async abrirScannerMobile() {
+    try {
+      // Por ahora, simulamos el scanner móvil
+      // En una implementación real, usarías el plugin de Capacitor
+      const codigoBarras = prompt('Simulando scanner móvil. Ingresa el código de barras:');
+      
+      if (codigoBarras && codigoBarras.trim()) {
+        console.log('Código escaneado:', codigoBarras);
+        await this.buscarProductoPorCodigoBarras(codigoBarras);
+      }
+    } catch (error) {
+      console.error('Error en scanner móvil:', error);
+      this.mostrarError('Error al escanear el código de barras');
+    }
+  }
+
+  /**
+   * Abre el scanner en navegador web usando la cámara
+   */
+  async abrirScannerWeb() {
+    try {
+      // Crear un modal para mostrar la cámara
+      const modal = await this.modalController.create({
+        component: BarcodeScannerWebComponent,
+        componentProps: {},
+        backdropDismiss: false
+      });
+
+      await modal.present();
+
+      // Escuchar el resultado del scanner
+      const { data } = await modal.onWillDismiss();
+      if (data && data.result) {
+        console.log('Código escaneado en web:', data.result);
+        await this.buscarProductoPorCodigoBarras(data.result);
+      }
+    } catch (error) {
+      console.error('Error en scanner web:', error);
+      // Fallback a input manual
+      const codigoBarras = prompt('Ingresa el código de barras escaneado:');
+      if (codigoBarras && codigoBarras.trim()) {
+        await this.buscarProductoPorCodigoBarras(codigoBarras.trim());
+      }
+    }
+  }
+
+  /**
+   * Busca un producto por código de barras
+   */
+  async buscarProductoPorCodigoBarras(codigoBarras: string) {
+    try {
+      this.loading = true;
+      this.error = '';
+      
+      // Aquí implementarías la llamada a la API para buscar por código de barras
+      // Por ahora simulamos la búsqueda
+      console.log('Buscando producto por código de barras:', codigoBarras);
+      
+      // Simular delay de búsqueda
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Por ahora, asumimos que el código de barras es el SKU
+      // En una implementación real, harías una llamada a la API
+      this.skuBusqueda = codigoBarras;
+      await this.buscarProducto();
+      
+    } catch (error) {
+      console.error('Error al buscar por código de barras:', error);
+      this.mostrarError('Error al buscar el producto por código de barras');
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  /**
+   * Verifica si estamos en un dispositivo móvil
+   */
+  private isMobileDevice(): boolean {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  }
 }

@@ -8,16 +8,10 @@ const config: CapacitorConfig = {
     androidScheme: 'https'
   },
   ios: {
-    contentInset: 'automatic'
+    contentInset: 'never'
   },
   plugins: {
-    Camera: {
-      // Configuración para iOS
-      ios: {
-        // Permisos de cámara
-        NSCameraUsageDescription: 'Esta aplicación necesita acceso a la cámara para escanear códigos de barras y códigos QR.',
-      }
-    }
+    
   }
 };
 

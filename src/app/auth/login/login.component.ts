@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { IonContent, IonItem, IonLabel, IonInput, IonButton, IonIcon, IonToast, IonHeader, IonToolbar, IonTitle, IonSpinner } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../../assets/marcas/services/auth.service';
 
 @Component({
   selector: 'app-login',

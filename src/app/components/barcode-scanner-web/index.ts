@@ -1,0 +1,1 @@
+export { BarcodeScannerWebComponent } from './barcode-scanner-web.component'; 

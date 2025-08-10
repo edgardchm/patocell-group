@@ -73,19 +73,13 @@ ion-toolbar {
 ion-content {
   --padding-bottom: 0px;
   --background: #FFFFFF;
-  --padding-top: 0px; // Added
+  --padding-top: 0px;
 }
 
 /* Asegurar que el ion-content respete la zona segura */
 ion-content[fullscreen] {
-  --padding-top: env(safe-area-inset-top); // Added
-  --padding-bottom: env(safe-area-inset-bottom); // Added
-}
-
-/* Estilos para el header que se extiende hasta la zona segura */
-ion-header {
-  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
-  padding-top: env(safe-area-inset-top);
+  --padding-top: 0px;
+  --padding-bottom: 0px;
 }
 
 /* Estilos para el padding del header */
@@ -119,17 +113,7 @@ ion-header {
   padding-top: 0px; // Asegurar que no haya padding extra arriba
 }
 
-/* Asegurar que el ion-content respete la zona segura */
-ion-content {
-  --padding-top: 0px;
-  --padding-bottom: 0px;
-}
 
-/* Estilos para el header que se extiende hasta la zona segura */
-ion-header {
-  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
-  padding-top: env(safe-area-inset-top);
-}
 
 /* Estilos para el fondo de login */
 .login-background {

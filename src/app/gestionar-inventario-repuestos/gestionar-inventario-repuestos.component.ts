@@ -3,7 +3,7 @@ import { HeaderComponent } from '../components/header/header.component';
 import { IonContent, IonButton, IonIcon, IonSpinner, IonInput, IonItem, IonLabel, IonTextarea, IonSelect, IonSelectOption, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonToast } from '@ionic/angular/standalone';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RepuestosService, RepuestoType, Marca, CreateRepuestoMarcaRequest } from '../services/repuestos.service';
+import { RepuestosService, RepuestoType, Marca, CreateRepuestoMarcaRequest } from '../../assets/marcas/services/repuestos.service';
 
 @Component({
   selector: 'app-gestionar-inventario-repuestos',

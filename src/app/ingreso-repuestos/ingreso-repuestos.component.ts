@@ -21,7 +21,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ToastController } from '@ionic/angular/standalone';
 import { HeaderComponent } from '../components/header/header.component';
-import { RepuestosService, RepuestoType } from '../services/repuestos.service';
+import { RepuestosService, RepuestoType } from '../../assets/marcas/services/repuestos.service';
 
 @Component({
   selector: 'app-ingreso-repuestos',

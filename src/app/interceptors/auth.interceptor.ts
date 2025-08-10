@@ -3,8 +3,8 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
-import { TokenService } from '../services/token.service';
+import { AuthService } from '../../assets/marcas/services/auth.service';
+import { TokenService } from '../../assets/marcas/services/token.service';
 
 export function authInterceptor(
   request: HttpRequest<unknown>,

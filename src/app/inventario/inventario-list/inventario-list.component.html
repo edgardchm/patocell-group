@@ -1,9 +1,62 @@
 <app-header title="Inventario"></app-header>
 <ion-content [fullscreen]="false" class="ion-safe-area-top">
 
-  <!-- Sección de ubicación y búsqueda -->
-  <div class="location-section">
-    
+
+  <!-- Indicador de carga para búsqueda por SKU -->
+  <div class="loading-container" *ngIf="loadingSKU">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando producto...</p>
+  </div>
+
+  <!-- Mensaje de error para búsqueda por SKU -->
+  <div class="error-container" *ngIf="errorSKU && !loadingSKU">
+    <ion-card color="danger">
+      <ion-card-content>
+        <ion-icon name="alert-circle"></ion-icon>
+        <p>{{ errorSKU }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Producto encontrado por SKU -->
+  <div class="sku-product-container" *ngIf="productoEncontrado && !loadingSKU">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Producto Encontrado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="sku-product-info">
+          <div class="sku-product-header">
+            <h3>{{ productoEncontrado.nombre }}</h3>
+            <ion-chip color="primary">
+              <ion-label>{{ productoEncontrado.sku }}</ion-label>
+            </ion-chip>
+          </div>
+          
+          <div class="sku-product-details">
+            <div class="detail-item">
+              <ion-label position="stacked">Marca</ion-label>
+              <p>{{ productoEncontrado.marca_nombre }}</p>
+            </div>
+            
+            <div class="detail-item">
+              <ion-label position="stacked">Tipo</ion-label>
+              <p>{{ productoEncontrado.tipo_nombre }}</p>
+            </div>
+            
+            <div class="detail-item">
+              <ion-label position="stacked">Precio Cliente</ion-label>
+              <p class="price">{{ productoEncontrado.precio_cliente | currency:'CLP':'symbol':'1.0-0' }}</p>
+            </div>
+            
+            <div class="detail-item">
+              <ion-label position="stacked">Precio Mayorista</ion-label>
+              <p class="price">{{ productoEncontrado.precio_mayorista | currency:'CLP':'symbol':'1.0-0' }}</p>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
   </div>
 
   <!-- Indicador de carga -->

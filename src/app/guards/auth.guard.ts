@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
-import { TokenService } from '../services/token.service';
+import { AuthService } from '../../assets/marcas/services/auth.service';
+import { TokenService } from '../../assets/marcas/services/token.service';
 
 @Injectable({
   providedIn: 'root'

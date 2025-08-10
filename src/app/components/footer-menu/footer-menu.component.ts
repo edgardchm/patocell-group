@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular/standalone';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgIf } from '@angular/common';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../../assets/marcas/services/auth.service';
 
 @Component({
   selector: 'app-footer-menu',

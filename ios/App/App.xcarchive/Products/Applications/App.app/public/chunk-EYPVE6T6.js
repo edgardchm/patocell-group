@@ -1,0 +1,2 @@
+import{Pa as o,Qa as r,_ as i,db as a,kb as s}from"./chunk-HLQHETIW.js";import"./chunk-JHI3MBHO.js";var m=(()=>{let e=class e{constructor(){}ngOnInit(){}};e.\u0275fac=function(n){return new(n||e)},e.\u0275cmp=i({type:e,selectors:[["app-cliente-list"]],standalone:!0,features:[s],decls:2,vars:0,template:function(n,l){n&1&&(o(0,"p"),a(1,` cliente-list works!
+`),r())}});let t=e;return t})();export{m as ClienteListComponent};

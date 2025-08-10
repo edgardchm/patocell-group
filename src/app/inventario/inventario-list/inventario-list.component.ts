@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
-import { IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular/standalone';
+import { IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonChip, IonInput, IonItem, IonToast, IonAvatar, IonBadge } from '@ionic/angular/standalone';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RepuestosService, RepuestoType, Marca, RepuestoDetalle, LoginCredentials } from '../../services/repuestos.service';
+import { RepuestosService, RepuestoType, Marca, RepuestoDetalle, LoginCredentials } from '../../../assets/marcas/services/repuestos.service';
+import { ScannerService, ProductoScanner } from '../../../assets/marcas/services/scanner.service';
 
 interface Producto {
   id: number;
@@ -23,7 +24,7 @@ interface Producto {
   templateUrl: './inventario-list.component.html',
   styleUrls: ['./inventario-list.component.scss'],
   standalone: true,
-  imports: [HeaderComponent, IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, IonSegment, IonSegmentButton, IonLabel, CommonModule, FormsModule]
+  imports: [HeaderComponent, IonContent, IonSearchbar, IonButton, IonIcon, IonSelect, IonSelectOption, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonChip, IonInput, IonItem, IonToast, IonAvatar, IonBadge, CommonModule, FormsModule]
 })
 export class InventarioListComponent implements OnInit {
 
@@ -59,8 +60,17 @@ export class InventarioListComponent implements OnInit {
   selectedRepuestoTypeId: number = 0;
   selectedBrand: string = '';
   selectedBrandId: number = 0;
+  
+  // Búsqueda por SKU
+  skuBusqueda: string = '';
+  productoEncontrado: ProductoScanner | null = null;
+  loadingSKU: boolean = false;
+  errorSKU: string = '';
 
-  constructor(private repuestosService: RepuestosService) { }
+  constructor(
+    private repuestosService: RepuestosService,
+    private scannerService: ScannerService
+  ) { }
 
   ngOnInit() {
     this.loadRepuestosTypes();
@@ -91,6 +101,12 @@ export class InventarioListComponent implements OnInit {
     this.selectedBrand = '';
     this.selectedBrandId = 0;
     this.selectedPriceType = 'cliente';
+    
+    // Limpiar búsqueda por SKU
+    this.skuBusqueda = '';
+    this.productoEncontrado = null;
+    this.loadingSKU = false;
+    this.errorSKU = '';
   }
 
   loadRepuestosTypes() {
@@ -220,5 +236,48 @@ export class InventarioListComponent implements OnInit {
 
   onImageLoad(marca: string) {
     // Método para manejar la carga exitosa de imágenes si es necesario en el futuro
+  }
+
+  /**
+   * Busca un producto por SKU
+   */
+  buscarProductoPorSKU() {
+    if (!this.skuBusqueda.trim()) {
+      this.errorSKU = 'Por favor, ingresa un SKU para buscar';
+      return;
+    }
+
+    const skuLimpio = this.scannerService.limpiarSKU(this.skuBusqueda);
+    
+    if (!this.scannerService.validarFormatoSKU(skuLimpio)) {
+      this.errorSKU = 'Formato de SKU inválido';
+      return;
+    }
+
+    this.loadingSKU = true;
+    this.errorSKU = '';
+    this.productoEncontrado = null;
+
+    this.scannerService.buscarProductoPorSKU(skuLimpio).subscribe({
+      next: (producto: ProductoScanner) => {
+        this.productoEncontrado = producto;
+        this.loadingSKU = false;
+      },
+      error: (error) => {
+        console.error('Error buscando producto:', error);
+        this.errorSKU = 'No se pudo encontrar el producto. Verifica el SKU e inténtalo de nuevo.';
+        this.loadingSKU = false;
+        this.productoEncontrado = null;
+      }
+    });
+  }
+
+  /**
+   * Limpia la búsqueda por SKU
+   */
+  limpiarBusquedaSKU() {
+    this.skuBusqueda = '';
+    this.productoEncontrado = null;
+    this.errorSKU = '';
   }
 }

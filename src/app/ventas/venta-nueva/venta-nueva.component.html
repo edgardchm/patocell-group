@@ -1,3 +1,153 @@
-<p>
-  venta-nueva works!
-</p>
+<app-header title="Nueva Venta"></app-header>
+
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
+  
+  <!-- Sección de búsqueda por SKU -->
+  <div class="search-section">
+    <ion-card class="search-card">
+      <ion-card-content>
+        <div class="search-header">
+          <ion-icon name="search" class="search-icon"></ion-icon>
+          <h2>Buscar Producto por SKU</h2>
+          <!-- Botón de escaneo de código de barras -->
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            (click)="abrirScanner()"
+            class="barcode-scanner-btn">
+            <ion-icon name="barcode-outline"></ion-icon>
+          </ion-button>
+        </div>
+        
+        <div class="search-form">
+          <div class="input-group">
+            <ion-label>Código SKU</ion-label>
+            <ion-input 
+              [(ngModel)]="skuBusqueda" 
+              placeholder="Ingresa el código SKU del producto"
+              type="text"
+              class="sku-input"
+              (keyup.enter)="buscarProducto()">
+            </ion-input>
+          </div>
+          
+          <div class="search-buttons">
+            <ion-button 
+              (click)="buscarProducto()" 
+              [disabled]="loading || !skuBusqueda.trim()"
+              class="search-btn"
+              expand="block">
+              <ion-icon name="search" slot="start"></ion-icon>
+              Buscar Producto
+            </ion-button>
+            
+            <ion-button 
+              (click)="limpiarBusqueda()" 
+              fill="outline"
+              class="clear-btn"
+              expand="block">
+              <ion-icon name="refresh" slot="start"></ion-icon>
+              Limpiar
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando producto...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-card color="danger">
+      <ion-card-content>
+        <ion-icon name="alert-circle"></ion-icon>
+        <p>{{ error }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Producto encontrado -->
+  <div class="product-container" *ngIf="productoEncontrado && !loading">
+    <ion-card class="product-card">
+      <ion-card-content>
+        <div class="product-info">
+          <div class="product-title">
+            <h3>{{ productoEncontrado.nombre }}</h3>
+            <ion-chip color="primary">
+              <ion-label>{{ productoEncontrado.sku }}</ion-label>
+            </ion-chip>
+          </div>
+          
+          <div class="product-details">
+            <div class="detail-item" *ngIf="productoEncontrado.marca_nombre">
+              <ion-label position="stacked">Marca</ion-label>
+              <p>{{ productoEncontrado.marca_nombre }}</p>
+            </div>
+            
+            <div class="detail-item" *ngIf="productoEncontrado.tipo_nombre">
+              <ion-label position="stacked">Tipo</ion-label>
+              <p>{{ productoEncontrado.tipo_nombre }}</p>
+            </div>
+            
+            <!-- Precio y Cantidad en la misma línea -->
+            <div class="price-quantity-row">
+              <div class="detail-item price-item">
+                <ion-label position="stacked">Precio</ion-label>
+                <p class="price">{{ productoEncontrado.precio_cliente | currency:'CLP':'symbol':'1.0-0' }}</p>
+              </div>
+              
+              <div class="detail-item quantity-item">
+                <ion-label position="stacked">Cantidad</ion-label>
+                <div class="quantity-controls">
+                  <ion-button 
+                    fill="outline" 
+                    size="small" 
+                    (click)="decrementarCantidad()"
+                    [disabled]="cantidad <= 1"
+                    class="quantity-btn">
+                    <ion-icon name="remove"></ion-icon>
+                  </ion-button>
+                  
+                  <div class="quantity-display">
+                    <span>{{ cantidad }}</span>
+                  </div>
+                  
+                  <ion-button 
+                    fill="outline" 
+                    size="small" 
+                    (click)="incrementarCantidad()"
+                    class="quantity-btn">
+                    <ion-icon name="add"></ion-icon>
+                  </ion-button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Removido el selector de cantidad separado ya que ahora está integrado arriba -->
+          
+          <div class="product-actions">
+            <ion-button color="success" expand="block" class="add-to-cart-btn">
+              <ion-icon name="add-circle" slot="start"></ion-icon>
+              Agregar a la Venta ({{ cantidad }})
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Toast personalizado para mensajes -->
+  <div class="custom-toast" *ngIf="showToast" [class]="'toast-' + toastColor">
+    <div class="toast-content">
+      <ion-icon [name]="toastColor === 'success' ? 'checkmark-circle' : 'alert-circle'"></ion-icon>
+      <span>{{ toastMessage }}</span>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonMenuButton } from '@ionic/angular/standalone';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../../assets/marcas/services/auth.service';
 
 @Component({
   selector: 'app-header',

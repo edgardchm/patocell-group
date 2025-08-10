@@ -3,8 +3,8 @@ import { IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar, IonTitle, IonC
 import { AsyncPipe, TitleCasePipe } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Router } from '@angular/router';
-import { AuthService } from './services/auth.service';
-import { IconLoaderService } from './services/icon-loader.service';
+import { AuthService } from '../assets/marcas/services/auth.service';
+import { IconLoaderService } from '../assets/marcas/services/icon-loader.service';
 import { FooterMenuComponent } from './components/footer-menu/footer-menu.component';
 
 @Component({

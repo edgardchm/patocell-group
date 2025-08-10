@@ -55,7 +55,7 @@
 
 // Sección de filtros
 .filters-section {
-  padding: 0 16px 0;
+  padding: 16px;
   background-color: white;
 }
 
@@ -560,5 +560,142 @@ ion-content {
 
   &.no-stock {
     background-color: #ff3b30;
+  }
+}
+
+// Estilos para la búsqueda por SKU
+.sku-search-section {
+  padding: 16px;
+  
+  ion-card {
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    ion-card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px 12px 0 0;
+      
+      ion-card-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+    
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+}
+
+.sku-search-form {
+  .sku-search-buttons {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    
+    ion-button {
+      --border-radius: 6px;
+      --padding-top: 8px;
+      --padding-bottom: 8px;
+      font-weight: 500;
+      flex: 1;
+      
+      &:first-child {
+        --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+    }
+  }
+}
+
+.sku-product-container {
+  padding: 16px;
+  
+  ion-card {
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    ion-card-header {
+      background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+      color: white;
+      border-radius: 12px 12px 0 0;
+      
+      ion-card-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+    
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+}
+
+.sku-product-info {
+  .sku-product-header {
+    margin-bottom: 16px;
+    text-align: center;
+    
+    h3 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    ion-chip {
+      font-weight: 500;
+      font-size: 12px;
+    }
+  }
+  
+  .sku-product-details {
+    .detail-item {
+      margin-bottom: 12px;
+      
+      ion-label {
+        font-weight: 600;
+        color: #666;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 14px;
+        color: #333;
+        
+        &.price {
+          font-weight: 600;
+          color: #4CAF50;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+// Responsive para pantallas pequeñas
+@media (max-width: 480px) {
+  .sku-search-section,
+  .sku-product-container {
+    padding: 12px;
+  }
+  
+  .sku-search-form .sku-search-buttons {
+    gap: 6px;
+  }
+  
+  .sku-product-info .sku-product-header h3 {
+    font-size: 16px;
+  }
+  
+  .sku-product-info .sku-product-details .detail-item p.price {
+    font-size: 14px;
   }
 }
