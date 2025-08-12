@@ -8,6 +8,7 @@ import { BarcodeScannerWebComponent } from '../../components/barcode-scanner-web
 import { ZXingScannerModule } from '@zxing/ngx-scanner';
 import { BarcodeFormat } from '@zxing/library';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { VentasService, Venta, ItemVenta } from '../../services/ventas.service';
 
 interface ProductoCarrito {
   id: number;
@@ -73,7 +74,8 @@ export class VentaNuevaComponent implements OnInit {
 
   constructor(
     private scannerService: ScannerService,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private ventasService: VentasService
   ) {}
 
   ngOnInit() {
@@ -420,16 +422,68 @@ export class VentaNuevaComponent implements OnInit {
       vuelto: this.vuelto,
     };
 
-    // Guardar la boleta en localStorage para el historial
-    this.guardarBoletaEnHistorial(boleta);
+    // Preparar datos para enviar al backend
+    const ventaBackend: Venta = {
+      numero_boleta: numeroBoleta.toString(),
+      fecha: new Date().toISOString().slice(0, 19).replace('T', ' '),
+      vendedor: this.vendedor,
+      forma_pago: this.formaPago,
+      total: this.totalVenta,
+      monto_recibido: this.montoRecibido,
+      vuelto: this.vuelto,
+      items: this.carrito.map(producto => ({
+        sku: producto.sku,
+        descripcion: producto.nombre,
+        cantidad: producto.cantidad,
+        precio_unitario: producto.precio_cliente
+      }))
+    };
 
-    // Generar e imprimir la boleta
-    this.imprimirBoleta(boleta);
+    // Registrar la venta en el backend
+    this.registrarVentaEnBackend(ventaBackend, boleta);
+  }
 
-    // Limpiar el carrito después de la venta
-    this.limpiarCarrito();
+  /**
+   * Registra la venta en el backend y maneja el flujo completo
+   */
+  registrarVentaEnBackend(venta: Venta, boleta: any) {
+    this.loading = true;
+    
+    this.ventasService.registrarVenta(venta).subscribe({
+      next: (response) => {
+        console.log('Venta registrada en backend:', response);
+        this.loading = false;
+        
+        // Guardar la boleta en localStorage para el historial
+        this.guardarBoletaEnHistorial(boleta);
 
-    this.mostrarMensaje('Venta realizada exitosamente', 'success');
+        // Generar e imprimir la boleta
+        this.imprimirBoleta(boleta);
+
+        // Limpiar el carrito después de la venta
+        this.limpiarCarrito();
+
+        this.mostrarMensaje('Venta registrada exitosamente en el sistema y boleta generada', 'success');
+      },
+      error: (error) => {
+        console.error('Error al registrar venta en backend:', error);
+        this.loading = false;
+        
+        // Aunque falle el backend, seguimos con el flujo local
+        this.mostrarMensaje('Error al registrar la venta en el sistema, pero se generará la boleta localmente', 'warning');
+        
+        // Guardar la boleta en localStorage para el historial
+        this.guardarBoletaEnHistorial(boleta);
+
+        // Generar e imprimir la boleta
+        this.imprimirBoleta(boleta);
+
+        // Limpiar el carrito después de la venta
+        this.limpiarCarrito();
+
+        this.mostrarMensaje('Venta realizada localmente', 'success');
+      }
+    });
   }
 
   guardarBoletaEnHistorial(boleta: any) {
@@ -488,8 +542,6 @@ export class VentaNuevaComponent implements OnInit {
           .header {
             text-align: center;
             border-bottom: 1px solid #000;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
           }
           .logo {
             font-size: 18px;
