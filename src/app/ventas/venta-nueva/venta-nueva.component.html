@@ -129,12 +129,164 @@
             </div>
           </div>
           
-          <!-- Removido el selector de cantidad separado ya que ahora está integrado arriba -->
-          
           <div class="product-actions">
-            <ion-button color="success" expand="block" class="add-to-cart-btn">
+            <ion-button 
+              color="success" 
+              expand="block" 
+              class="add-to-cart-btn"
+              (click)="agregarAlCarrito()">
               <ion-icon name="add-circle" slot="start"></ion-icon>
               Agregar a la Venta ({{ cantidad }})
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Carrito de Compras -->
+  <div class="cart-section" *ngIf="carrito.length > 0">
+    <ion-card class="cart-card">
+      <ion-card-header>
+        <ion-card-title class="cart-title">
+          <ion-icon name="cart" class="cart-icon"></ion-icon>
+          Carrito de Venta
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <!-- Lista de productos en el carrito -->
+        <div class="cart-items">
+          <div class="cart-item" *ngFor="let producto of carrito">
+            <div class="item-info">
+              <div class="item-header">
+                <h4>{{ producto.nombre }}</h4>
+                <ion-button 
+                  fill="clear" 
+                  size="small" 
+                  color="danger"
+                  (click)="removerDelCarrito(producto.id)"
+                  class="remove-btn">
+                  <ion-icon name="trash"></ion-icon>
+                </ion-button>
+              </div>
+              
+              <div class="item-details">
+                <span class="sku">SKU: {{ producto.sku }}</span>
+                <span class="price">${{ producto.precio_cliente.toLocaleString('es-CL') }}</span>
+              </div>
+              
+              <div class="item-quantity">
+                <ion-label>Cantidad:</ion-label>
+                <div class="quantity-controls">
+                  <ion-button 
+                    fill="outline" 
+                    size="small" 
+                    (click)="actualizarCantidadCarrito(producto, producto.cantidad - 1)"
+                    [disabled]="producto.cantidad <= 1"
+                    class="quantity-btn">
+                    <ion-icon name="remove"></ion-icon>
+                  </ion-button>
+                  
+                  <div class="quantity-display">
+                    <span>{{ producto.cantidad }}</span>
+                  </div>
+                  
+                  <ion-button 
+                    fill="outline" 
+                    size="small" 
+                    (click)="actualizarCantidadCarrito(producto, producto.cantidad + 1)"
+                    class="quantity-btn">
+                    <ion-icon name="add"></ion-icon>
+                  </ion-button>
+                </div>
+                <span class="subtotal">Subtotal: ${{ producto.subtotal.toLocaleString('es-CL') }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Total del carrito -->
+        <div class="cart-total">
+          <div class="total-row">
+            <span class="total-label">Total de la Venta:</span>
+            <span class="total-amount">${{ totalVenta.toLocaleString('es-CL') }}</span>
+          </div>
+        </div>
+        
+        <!-- Acciones del carrito -->
+        <div class="cart-actions">
+          <ion-button 
+            fill="outline" 
+            color="warning"
+            (click)="limpiarCarrito()"
+            class="clear-cart-btn">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Limpiar Carrito
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sección de Venta -->
+  <div class="sale-section" *ngIf="carrito.length > 0">
+    <ion-card class="sale-card">
+      <ion-card-header>
+        <ion-card-title class="sale-title">
+          <ion-icon name="card" class="sale-icon"></ion-icon>
+          Completar Venta
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="sale-form">
+          <div class="form-group">
+            <ion-label position="stacked">Vendedor</ion-label>
+            <ion-input 
+              [(ngModel)]="vendedor" 
+              placeholder="Nombre del vendedor"
+              class="sale-input">
+            </ion-input>
+          </div>
+          
+          <div class="form-group">
+            <ion-label position="stacked">Forma de Pago</ion-label>
+            <ion-select [(ngModel)]="formaPago" class="sale-input">
+              <ion-select-option value="EFECTIVO">Efectivo</ion-select-option>
+              <ion-select-option value="DEBITO">Débito</ion-select-option>
+              <ion-select-option value="CREDITO">Crédito</ion-select-option>
+              <ion-select-option value="TRANSFERENCIA">Transferencia</ion-select-option>
+            </ion-select>
+          </div>
+          
+          <div class="form-group">
+            <ion-label position="stacked">Monto Recibido</ion-label>
+            <ion-input 
+              [(ngModel)]="montoRecibido" 
+              type="number"
+              placeholder="0"
+              (ionInput)="calcularVuelto()"
+              class="sale-input">
+            </ion-input>
+          </div>
+          
+          <div class="vuelto-display" *ngIf="montoRecibido > 0">
+            <span class="vuelto-label">Vuelto:</span>
+            <span class="vuelto-amount" [class.negative]="vuelto < 0">
+              ${{ vuelto.toLocaleString('es-CL') }}
+            </span>
+          </div>
+          
+          <div class="sale-actions">
+            <ion-button 
+              color="success" 
+              expand="block"
+              [disabled]="montoRecibido < totalVenta || carrito.length === 0"
+              (click)="generarBoleta()"
+              class="complete-sale-btn">
+              <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+              Completar Venta y Generar Boleta
             </ion-button>
           </div>
         </div>
