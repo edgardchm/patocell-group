@@ -18,20 +18,18 @@
     }
 
     <div class="stats-grid">
-      <div class="stat-card stat-card-ventas">
+      <div class="stat-card stat-card-ventas stat-card-full-width">
         <div class="stat-icon">
           <ion-icon name="cash"></ion-icon>
         </div>
-        <div class="stat-number">${{ formatearNumero(stats.ventasHoy) }}</div>
-        <div class="stat-label">Ventas Hoy</div>
-      </div>
-
-      <div class="stat-card stat-card-clientes">
-        <div class="stat-icon">
-          <ion-icon name="people"></ion-icon>
+        <div class="stat-number">
+          @if (loading) {
+            <ion-icon name="refresh" class="loading-icon"></ion-icon>
+          } @else {
+            ${{ formatearNumero(stats.ventasHoy) }}
+          }
         </div>
-        <div class="stat-number">{{ stats.clientesActivos }}</div>
-        <div class="stat-label">Clientes Activos</div>
+        <div class="stat-label">Ventas Hoy</div>
       </div>
 
       <div class="stat-card stat-card-equipos">
@@ -46,7 +44,13 @@
         <div class="stat-icon">
           <ion-icon name="cube"></ion-icon>
         </div>
-        <div class="stat-number">{{ stats.productosStock }}</div>
+        <div class="stat-number">
+          @if (loadingProductos) {
+            <ion-icon name="refresh" class="loading-icon"></ion-icon>
+          } @else {
+            {{ stats.productosStock }}
+          }
+        </div>
         <div class="stat-label">Productos en Stock</div>
       </div>
     </div>

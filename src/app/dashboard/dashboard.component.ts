@@ -4,6 +4,7 @@ import { DecimalPipe, CommonModule } from '@angular/common';
 import { AuthService } from '../../assets/marcas/services/auth.service';
 import { HeaderComponent } from '../components/header/header.component';
 import { VentasService } from '../services/ventas.service';
+import { ProductosService } from '../services/productos.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,19 +19,31 @@ export class DashboardComponent implements OnInit {
     ventasHoy: 0,
     clientesActivos: 45,
     equiposEnReparacion: 12,
-    productosStock: 89
+    productosStock: 0
   };
 
   currentUser$ = this.authService.currentUser$;
   loading = false;
+  loadingProductos = false;
 
   constructor(
     public authService: AuthService,
-    private ventasService: VentasService
+    private ventasService: VentasService,
+    private productosService: ProductosService
   ) {}
 
   ngOnInit() {
     this.cargarVentasDelDia();
+    this.cargarTotalProductos();
+  }
+
+  /**
+   * Hook de Ionic que se ejecuta cada vez que la vista está a punto de entrar
+   * Esto asegura que los datos se recarguen cada vez que se regrese al dashboard
+   */
+  ionViewWillEnter() {
+    this.cargarVentasDelDia();
+    this.cargarTotalProductos();
   }
 
   /**
@@ -48,6 +61,25 @@ export class DashboardComponent implements OnInit {
         console.error('Error al cargar ventas del día:', error);
         this.stats.ventasHoy = 0;
         this.loading = false;
+      }
+    });
+  }
+
+  /**
+   * Carga el total de productos en stock desde el backend
+   */
+  cargarTotalProductos() {
+    this.loadingProductos = true;
+    
+    this.productosService.obtenerTotalProductos().subscribe({
+      next: (total) => {
+        this.stats.productosStock = total;
+        this.loadingProductos = false;
+      },
+      error: (error) => {
+        console.error('Error al cargar total de productos:', error);
+        this.stats.productosStock = 0;
+        this.loadingProductos = false;
       }
     });
   }

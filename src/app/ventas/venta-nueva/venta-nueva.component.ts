@@ -4,11 +4,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ScannerService } from '../../../assets/marcas/services/scanner.service';
 import { IonicModule, ModalController } from '@ionic/angular';
+import { Router } from '@angular/router';
 import { BarcodeScannerWebComponent } from '../../components/barcode-scanner-web/barcode-scanner-web.component';
 import { ZXingScannerModule } from '@zxing/ngx-scanner';
 import { BarcodeFormat } from '@zxing/library';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { VentasService, Venta, ItemVenta } from '../../services/ventas.service';
+import { AuthService, User } from '../../../assets/marcas/services/auth.service';
 
 interface ProductoCarrito {
   id: number;
@@ -19,6 +21,13 @@ interface ProductoCarrito {
   precio_cliente: number;
   cantidad: number;
   subtotal: number;
+}
+
+interface Usuario {
+  id: number;
+  nombre: string;
+  rol: string;
+  email: string;
 }
 
 @Component({
@@ -67,20 +76,52 @@ export class VentaNuevaComponent implements OnInit {
   // Propiedades para el carrito
   carrito: ProductoCarrito[] = [];
   totalVenta: number = 0;
-  vendedor: string = 'DEBORA PIZARRO'; // Por defecto, se puede hacer configurable
+  vendedor: string = ''; // Se llenará automáticamente con el usuario logueado
   formaPago: string = 'EFECTIVO';
   vuelto: number = 0;
   montoRecibido: number = 0;
+  
+  // Lista de usuarios disponibles para selección
+  usuariosDisponibles: Usuario[] = [];
 
   constructor(
     private scannerService: ScannerService,
     private modalController: ModalController,
-    private ventasService: VentasService
+    private ventasService: VentasService,
+    private router: Router,
+    private authService: AuthService
   ) {}
 
   ngOnInit() {
     // Inicializar el carrito desde localStorage si existe
     this.cargarCarrito();
+    
+    // Cargar usuarios disponibles y seleccionar el usuario logueado
+    this.cargarUsuariosYSeleccionarVendedor();
+  }
+
+  /**
+   * Carga los usuarios disponibles y selecciona automáticamente el usuario logueado
+   */
+  cargarUsuariosYSeleccionarVendedor() {
+    // Obtener el usuario actual del AuthService
+    this.authService.currentUser$.subscribe(usuario => {
+      if (usuario) {
+        // Crear lista de usuarios disponibles (por ahora solo el usuario logueado)
+        // En el futuro esto podría venir de una API
+        this.usuariosDisponibles = [
+          {
+            id: usuario.id || 1,
+            nombre: usuario.nombre,
+            rol: usuario.rol,
+            email: usuario.email
+          }
+        ];
+        
+        // Seleccionar automáticamente el usuario logueado
+        this.vendedor = usuario.nombre;
+      }
+    });
   }
 
   /**
@@ -464,6 +505,11 @@ export class VentaNuevaComponent implements OnInit {
         this.limpiarCarrito();
 
         this.mostrarMensaje('Venta registrada exitosamente en el sistema y boleta generada', 'success');
+        
+        // Redirigir al dashboard después de un breve delay para que se vea el mensaje
+        setTimeout(() => {
+          this.router.navigate(['/dashboard']);
+        }, 2000);
       },
       error: (error) => {
         console.error('Error al registrar venta en backend:', error);
@@ -482,6 +528,11 @@ export class VentaNuevaComponent implements OnInit {
         this.limpiarCarrito();
 
         this.mostrarMensaje('Venta realizada localmente', 'success');
+        
+        // Redirigir al dashboard después de un breve delay para que se vea el mensaje
+        setTimeout(() => {
+          this.router.navigate(['/dashboard']);
+        }, 2000);
       }
     });
   }

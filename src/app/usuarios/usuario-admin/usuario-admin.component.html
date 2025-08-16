@@ -1,3 +1,306 @@
-<p>
-  usuario-admin works!
-</p>
+<app-header title="Administración de Usuarios" [showMenu]="true" [showLogout]="true"></app-header>
+
+<ion-content class="ion-padding">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <div class="title-section">
+        <ion-icon name="people-outline" class="header-icon"></ion-icon>
+        <h1>Gestión de Usuarios</h1>
+        <p>Administra los usuarios del sistema y sus permisos</p>
+      </div>
+      <ion-button 
+        fill="solid" 
+        color="primary" 
+        (click)="showCreateUsuarioForm()"
+        class="create-button">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Nuevo Usuario
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Search and Stats Section -->
+  <div class="search-stats-section">
+    <div class="search-container">
+      <ion-searchbar
+        [(ngModel)]="searchTerm"
+        (ionInput)="filterUsuarios()"
+        placeholder="Buscar usuarios..."
+        show-clear-button="focus"
+        class="search-bar">
+      </ion-searchbar>
+    </div>
+    
+    <div class="stats-container">
+      <div class="stat-card">
+        <ion-icon name="people" class="stat-icon"></ion-icon>
+        <div class="stat-content">
+          <span class="stat-number">{{ totalUsuarios }}</span>
+          <span class="stat-label">Total Usuarios</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="shield-checkmark" class="stat-icon admin"></ion-icon>
+        <div class="stat-content">
+          <span class="stat-number">{{ totalAdmins }}</span>
+          <span class="stat-label">Administradores</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="person" class="stat-icon vendedor"></ion-icon>
+        <div class="stat-content">
+          <span class="stat-number">{{ totalVendedores }}</span>
+          <span class="stat-label">Vendedores</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="construct" class="stat-icon tecnico"></ion-icon>
+        <div class="stat-content">
+          <span class="stat-number">{{ totalTecnicos }}</span>
+          <span class="stat-label">Técnicos</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="cart" class="stat-icon ventas"></ion-icon>
+        <div class="stat-content">
+          <span class="stat-number">{{ totalVentas }}</span>
+          <span class="stat-label">Ventas</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="person-circle" class="stat-icon usuario"></ion-icon>
+        <div class="stat-content">
+          <span class="stat-number">{{ totalUsuariosGenericos }}</span>
+          <span class="stat-label">Usuarios</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando usuarios...</p>
+  </div>
+
+  <!-- Users List -->
+  <div *ngIf="!loading && filteredUsuarios.length > 0" class="users-container">
+    <ion-card *ngFor="let usuario of filteredUsuarios" class="user-card">
+      <ion-card-content>
+        <div class="user-header">
+          <div class="user-avatar">
+            <ion-icon name="person-circle" class="avatar-icon"></ion-icon>
+          </div>
+          
+          <div class="user-info">
+            <h3 class="user-name">{{ usuario.nombre }}</h3>
+            <p class="user-email">{{ usuario.email }}</p>
+            <div class="user-role">
+              <ion-chip [color]="getRolColor(usuario.rol)" class="role-chip">
+                <ion-icon [name]="getRolIcon(usuario.rol)"></ion-icon>
+                <ion-label>{{ usuario.rol | titlecase }}</ion-label>
+              </ion-chip>
+            </div>
+          </div>
+          
+          <div class="user-actions">
+            <ion-button 
+              fill="clear" 
+              size="small"
+              (click)="showUsuarioOptions(usuario)"
+              class="action-button">
+              <ion-icon name="ellipsis-vertical"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        
+        <div class="user-footer" *ngIf="usuario.createdAt">
+          <small class="created-date">
+            Creado: {{ usuario.createdAt | date:'short' }}
+          </small>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && filteredUsuarios.length === 0" class="empty-state">
+    <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+    <h3>No hay usuarios</h3>
+    <p *ngIf="searchTerm">No se encontraron usuarios que coincidan con tu búsqueda</p>
+    <p *ngIf="!searchTerm">Comienza creando el primer usuario del sistema</p>
+    <ion-button 
+      fill="outline" 
+      color="primary"
+      (click)="showCreateUsuarioForm()"
+      *ngIf="!searchTerm">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Crear Usuario
+    </ion-button>
+  </div>
+
+  <!-- Create User Form Modal -->
+  <ion-modal [isOpen]="showCreateForm" (didDismiss)="cancelOperation()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Crear Nuevo Usuario</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cancelOperation()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      
+      <ion-content class="ion-padding">
+        <form [formGroup]="createForm" (ngSubmit)="createUsuario()">
+          <ion-item class="form-item">
+            <ion-label position="stacked">Nombre Completo *</ion-label>
+            <ion-input 
+              formControlName="nombre" 
+              placeholder="Ingresa el nombre completo"
+              type="text">
+            </ion-input>
+            <ion-note slot="error" *ngIf="createForm.get('nombre')?.invalid && createForm.get('nombre')?.touched">
+              El nombre es requerido y debe tener al menos 2 caracteres
+            </ion-note>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">Email *</ion-label>
+            <ion-input 
+              formControlName="email" 
+              placeholder="Ingresa el email"
+              type="email">
+            </ion-input>
+            <ion-note slot="error" *ngIf="createForm.get('email')?.invalid && createForm.get('email')?.touched">
+              Ingresa un email válido
+            </ion-note>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">Contraseña *</ion-label>
+            <ion-input 
+              formControlName="password" 
+              placeholder="Ingresa la contraseña"
+              type="password">
+            </ion-input>
+            <ion-note slot="error" *ngIf="createForm.get('password')?.invalid && createForm.get('password')?.touched">
+              La contraseña debe tener al menos 6 caracteres
+            </ion-note>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">Rol *</ion-label>
+            <ion-select formControlName="rol" placeholder="Selecciona el rol">
+              <ion-select-option *ngFor="let rol of roles" [value]="rol">
+                {{ rol | titlecase }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <div class="form-actions">
+            <ion-button 
+              fill="outline" 
+              color="medium"
+              (click)="cancelOperation()"
+              class="cancel-button">
+              Cancelar
+            </ion-button>
+            <ion-button 
+              type="submit" 
+              fill="solid" 
+              color="primary"
+              [disabled]="createForm.invalid"
+              class="submit-button">
+              <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+              Crear Usuario
+            </ion-button>
+          </div>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Edit User Form Modal -->
+  <ion-modal [isOpen]="showEditForm" (didDismiss)="cancelOperation()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Editar Usuario</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cancelOperation()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      
+      <ion-content class="ion-padding">
+        <form [formGroup]="editForm" (ngSubmit)="updateUsuario()">
+          <ion-item class="form-item">
+            <ion-label position="stacked">Nombre Completo *</ion-label>
+            <ion-input 
+              formControlName="nombre" 
+              placeholder="Ingresa el nombre completo"
+              type="text">
+            </ion-input>
+            <ion-note slot="error" *ngIf="editForm.get('nombre')?.invalid && editForm.get('nombre')?.touched">
+              El nombre es requerido y debe tener al menos 2 caracteres
+            </ion-note>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">Email *</ion-label>
+            <ion-input 
+              formControlName="email" 
+              placeholder="Ingresa el email"
+              type="email">
+            </ion-input>
+            <ion-note slot="error" *ngIf="editForm.get('email')?.invalid && editForm.get('email')?.touched">
+              Ingresa un email válido
+            </ion-note>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">Rol *</ion-label>
+            <ion-select formControlName="rol" placeholder="Selecciona el rol">
+              <ion-select-option *ngFor="let rol of roles" [value]="rol">
+                {{ rol | titlecase }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <div class="form-actions">
+            <ion-button 
+              fill="outline" 
+              color="medium"
+              (click)="cancelOperation()"
+              class="cancel-button">
+              Cancelar
+            </ion-button>
+            <ion-button 
+              type="submit" 
+              fill="solid" 
+              color="primary"
+              [disabled]="editForm.invalid"
+              class="submit-button">
+              <ion-icon name="save-outline" slot="start"></ion-icon>
+              Guardar Cambios
+            </ion-button>
+          </div>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+  
+  <!-- Spacer para asegurar que el contenido llegue al final -->
+  <div class="bottom-spacer"></div>
+</ion-content>

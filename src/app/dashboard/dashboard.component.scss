@@ -46,6 +46,7 @@ ion-header {
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
   gap: 12px;
   margin-bottom: 16px;
   
@@ -58,6 +59,10 @@ ion-header {
     text-align: center;
     color: white;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    &.stat-card-full-width {
+      grid-column: 1 / -1;
+    }
     
     .stat-icon {
       margin-bottom: 8px;
@@ -73,6 +78,11 @@ ion-header {
       font-weight: 700;
       margin-bottom: 4px;
       color: white;
+      
+      .loading-icon {
+        animation: spin 1s linear infinite;
+        font-size: 24px;
+      }
     }
     
     .stat-label {
@@ -85,10 +95,6 @@ ion-header {
   
   .stat-card-ventas {
     background: linear-gradient(135deg, #20c997, #17a2b8);
-  }
-  
-  .stat-card-clientes {
-    background: linear-gradient(135deg, #6f42c1, #8e44ad);
   }
   
   .stat-card-equipos {
@@ -117,6 +123,16 @@ ion-list {
       font-size: 14px;
       font-weight: 500;
     }
+  }
+}
+
+// Animación para el icono de carga
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 

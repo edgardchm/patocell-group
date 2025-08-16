@@ -243,11 +243,16 @@
         <div class="sale-form">
           <div class="form-group">
             <ion-label position="stacked">Vendedor</ion-label>
-            <ion-input 
+            <ion-select 
               [(ngModel)]="vendedor" 
-              placeholder="Nombre del vendedor"
-              class="sale-input">
-            </ion-input>
+              class="sale-input"
+              placeholder="Seleccionar vendedor">
+              <ion-select-option 
+                *ngFor="let usuario of usuariosDisponibles" 
+                [value]="usuario.nombre">
+                {{ usuario.nombre }}
+              </ion-select-option>
+            </ion-select>
           </div>
           
           <div class="form-group">
@@ -293,6 +298,9 @@
       </ion-card-content>
     </ion-card>
   </div>
+
+  <!-- Espacio adicional al final para evitar que se corte el contenido -->
+  <div class="bottom-spacer"></div>
 
   <!-- Toast personalizado para mensajes -->
   <div class="custom-toast" *ngIf="showToast" [class]="'toast-' + toastColor">

@@ -1,5 +1,6 @@
 .search-section {
   padding: 16px;
+  margin-bottom: 16px; // Agregar margen inferior para separar secciones
   
   .search-card {
     margin: 0;
@@ -589,7 +590,8 @@ ion-toast {
 
 // Carrito de Compras
 .cart-section {
-  margin-bottom: 20px;
+  margin-bottom: 24px; // Aumentar el margen para mejor separación
+  padding: 0 16px; // Agregar padding horizontal consistente
 }
 
 .cart-card {
@@ -896,5 +898,27 @@ ion-toast {
     ion-icon {
       font-size: 20px;
     }
+  }
+}
+
+// Espaciador inferior para evitar que se corte el contenido
+.bottom-spacer {
+  height: 120px; // Espacio suficiente para el footer y evitar cortes
+  width: 100%;
+}
+
+// Mejorar el espaciado general del ion-content
+ion-content {
+  --padding-bottom: 120px; // Asegurar espacio suficiente al final
+  --padding-top: 0px; // Asegurar que no haya padding extra arriba
+}
+
+// Ajustar el espaciado de la sección de venta
+.sale-section {
+  margin-bottom: 32px; // Aumentar el margen inferior
+  padding: 0 16px; // Agregar padding horizontal consistente
+  
+  .sale-card {
+    margin-bottom: 24px; // Aumentar el margen del card
   }
 }

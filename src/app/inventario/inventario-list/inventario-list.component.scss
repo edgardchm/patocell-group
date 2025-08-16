@@ -240,11 +240,11 @@
 // Contenedor principal para segment y productos
 .products-container {
   background-color: white;
-  margin: 10px 13px 10px 10px;
+  margin: 10px 13px 20px 10px; // Aumentar margen bottom para más espacio
   box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2509803922);
   border-radius: 26px;
   overflow: hidden;
-  max-height: 65vh; // Usar max-height en lugar de height fijo
+  height: calc(100vh - 300px); // Usar altura calculada en lugar de max-height
   display: flex;
   flex-direction: column;
 }
@@ -281,7 +281,7 @@
 
 // Sección de productos
 .products-section {
-  padding: 0 16px 32px; // Aumentar padding bottom para más espacio
+  padding: 0 16px 48px; // Aumentar padding bottom para más espacio al final
   background-color: white;
   flex: 1;
   overflow-y: auto;
@@ -317,7 +317,7 @@
 
 .product-card:last-child {
   border-bottom: none;
-  margin-bottom: 8px; // Agregar margen al último elemento
+  margin-bottom: 16px; // Aumentar margen al último elemento para más espacio
 }
 
 .product-info {
@@ -398,7 +398,8 @@
 // Estilos generales
 ion-content {
   --background: #f8f8f8;
-  --overflow: hidden;
+  --overflow: auto;
+  --padding-bottom: 20px;
 }
 
 // Responsive
@@ -680,6 +681,12 @@ ion-content {
   }
 }
 
+// Espaciador al final para evitar corte
+.bottom-spacer {
+  height: 100px;
+  width: 100%;
+}
+
 // Responsive para pantallas pequeñas
 @media (max-width: 480px) {
   .sku-search-section,
@@ -697,5 +704,9 @@ ion-content {
   
   .sku-product-info .sku-product-details .detail-item p.price {
     font-size: 14px;
+  }
+  
+  .bottom-spacer {
+    height: 80px; // Menor altura en pantallas pequeñas
   }
 }
