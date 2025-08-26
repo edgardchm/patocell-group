@@ -40,6 +40,28 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
   
+  // Órdenes de Servicio
+  {
+    path: 'ordenes-servicio',
+    loadComponent: () => import('./ordenes-servicio/ordenes-servicio-list/ordenes-servicio-list.component').then((m) => m.OrdenesServicioListComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'ordenes-servicio/nueva',
+    loadComponent: () => import('./ordenes-servicio/orden-servicio-form/orden-servicio-form.component').then((m) => m.OrdenServicioFormComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'ordenes-servicio/editar/:id',
+    loadComponent: () => import('./ordenes-servicio/orden-servicio-form/orden-servicio-form.component').then((m) => m.OrdenServicioFormComponent),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'ordenes-servicio/:id',
+    loadComponent: () => import('./ordenes-servicio/orden-servicio-detail/orden-servicio-detail.component').then((m) => m.OrdenServicioDetailComponent),
+    canActivate: [AuthGuard],
+  },
+  
   // Equipos
   {
     path: 'equipos',

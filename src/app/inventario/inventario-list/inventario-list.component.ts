@@ -259,8 +259,12 @@ export class InventarioListComponent implements OnInit {
     this.productoEncontrado = null;
 
     this.scannerService.buscarProductoPorSKU(skuLimpio).subscribe({
-      next: (producto: ProductoScanner) => {
-        this.productoEncontrado = producto;
+      next: (response: any) => {
+        if (response.productos && response.productos.length > 0) {
+          this.productoEncontrado = response.productos[0];
+        } else {
+          this.productoEncontrado = response;
+        }
         this.loadingSKU = false;
       },
       error: (error) => {

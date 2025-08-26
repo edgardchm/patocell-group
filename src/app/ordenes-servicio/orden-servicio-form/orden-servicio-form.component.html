@@ -1,0 +1,657 @@
+<app-header [title]="isEditMode ? 'Editar Orden de Servicio' : 'Nueva Orden de Servicio'"></app-header>
+
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
+  
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>{{ isEditMode ? 'Cargando orden...' : 'Procesando...' }}</p>
+  </div>
+
+  <!-- Formulario principal -->
+  <form [formGroup]="ordenForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+    
+    <!-- Información básica de la orden -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="document-text" class="section-icon"></ion-icon>
+            Información de la Orden
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="form-grid">
+            <div class="form-group">
+              <ion-label>Código de Orden *</ion-label>
+              <ion-input 
+                formControlName="codigo_orden"
+                placeholder="Código automático"
+                readonly
+                class="form-input">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Fecha de Ingreso *</ion-label>
+              <ion-input 
+                formControlName="fecha_ingreso"
+                type="date"
+                class="form-input">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Fecha de Entrega Estimada</ion-label>
+              <ion-input 
+                formControlName="fecha_entrega_estimada"
+                type="date"
+                class="form-input">
+              </ion-input>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Información del cliente -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="person" class="section-icon"></ion-icon>
+            Información del Cliente
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="form-grid">
+            <div class="form-group">
+              <ion-label>Nombre del Cliente *</ion-label>
+              <ion-input 
+                formControlName="cliente_nombre"
+                placeholder="Nombre completo del cliente"
+                class="form-input">
+              </ion-input>
+              <div class="error-message" *ngIf="ordenForm.get('cliente_nombre')?.invalid && ordenForm.get('cliente_nombre')?.touched">
+                El nombre del cliente es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Teléfono *</ion-label>
+              <ion-input 
+                formControlName="cliente_telefono"
+                placeholder="+56 9 1234 5678"
+                type="tel"
+                class="form-input">
+              </ion-input>
+              <div class="error-message" *ngIf="ordenForm.get('cliente_telefono')?.invalid && ordenForm.get('cliente_telefono')?.touched">
+                El teléfono es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Correo Electrónico *</ion-label>
+              <ion-input 
+                formControlName="cliente_correo"
+                placeholder="cliente@email.com"
+                type="email"
+                class="form-input">
+              </ion-input>
+              <div class="error-message" *ngIf="ordenForm.get('cliente_correo')?.invalid && ordenForm.get('cliente_correo')?.touched">
+                <span *ngIf="ordenForm.get('cliente_correo')?.errors?.['required']">El correo es requerido</span>
+                <span *ngIf="ordenForm.get('cliente_correo')?.errors?.['email']">Formato de correo inválido</span>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Información del equipo -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="hardware-chip" class="section-icon"></ion-icon>
+            Información del Equipo
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="form-grid">
+            <div class="form-group">
+              <ion-label>Marca *</ion-label>
+              <ion-select 
+                formControlName="marca"
+                placeholder="Seleccionar marca"
+                class="form-input">
+                <ion-select-option 
+                  *ngFor="let marca of marcas" 
+                  [value]="marca.marca">
+                  {{ marca.marca }}
+                </ion-select-option>
+              </ion-select>
+              <div class="error-message" *ngIf="ordenForm.get('marca')?.invalid && ordenForm.get('marca')?.touched">
+                La marca es requerida
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Modelo *</ion-label>
+              <ion-input 
+                formControlName="modelo"
+                placeholder="Modelo del equipo"
+                class="form-input">
+              </ion-input>
+              <div class="error-message" *ngIf="ordenForm.get('modelo')?.invalid && ordenForm.get('modelo')?.touched">
+                El modelo es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Tipo de Equipo *</ion-label>
+              <ion-select 
+                formControlName="tipo_equipo"
+                placeholder="Seleccionar tipo"
+                class="form-input">
+                <ion-select-option value="SMARTPHONE">Smartphone</ion-select-option>
+                <ion-select-option value="TABLET">Tablet</ion-select-option>
+                <ion-select-option value="LAPTOP">Laptop</ion-select-option>
+                <ion-select-option value="DESKTOP">Desktop</ion-select-option>
+                <ion-select-option value="OTRO">Otro</ion-select-option>
+              </ion-select>
+              <div class="error-message" *ngIf="ordenForm.get('tipo_equipo')?.invalid && ordenForm.get('tipo_equipo')?.touched">
+                El tipo de equipo es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Estado del Equipo *</ion-label>
+              <ion-select 
+                formControlName="estado_equipo"
+                placeholder="Estado actual"
+                class="form-input">
+                <ion-select-option value="BUENO">Bueno</ion-select-option>
+                <ion-select-option value="REGULAR">Regular</ion-select-option>
+                <ion-select-option value="MALO">Malo</ion-select-option>
+                <ion-select-option value="MUY_MALO">Muy Malo</ion-select-option>
+              </ion-select>
+              <div class="error-message" *ngIf="ordenForm.get('estado_equipo')?.invalid && ordenForm.get('estado_equipo')?.touched">
+                El estado del equipo es requerido
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <ion-label>Diagnóstico Inicial *</ion-label>
+              <ion-textarea 
+                formControlName="diagnostico"
+                placeholder="Descripción del problema reportado por el cliente"
+                rows="3"
+                class="form-input">
+              </ion-textarea>
+              <div class="error-message" *ngIf="ordenForm.get('diagnostico')?.invalid && ordenForm.get('diagnostico')?.touched">
+                El diagnóstico es requerido
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Verificaciones técnicas -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="checkmark-circle" class="section-icon"></ion-icon>
+            Verificaciones Técnicas
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="verification-section">
+            <div class="verification-grid">
+              <div 
+                *ngFor="let verificacion of verificaciones; let i = index" 
+                class="verification-item">
+                
+                <ion-checkbox 
+                  [checked]="verificacion.estado"
+                  (ionChange)="toggleVerificacion(i)">
+                </ion-checkbox>
+                
+                <ion-label>{{ verificacion.tipo }}</ion-label>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Fallas reportadas -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="warning" class="section-icon"></ion-icon>
+            Fallas Reportadas *
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <!-- Formulario para agregar nueva falla -->
+          <div class="form-grid" style="margin-bottom: 20px;">
+            <div class="form-group">
+              <ion-label>Descripción de la Falla</ion-label>
+              <ion-input 
+                [(ngModel)]="nuevaFalla.descripcion"
+                [ngModelOptions]="{standalone: true}"
+                placeholder="Describa la falla encontrada"
+                class="form-input">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Prioridad</ion-label>
+              <ion-select 
+                [(ngModel)]="nuevaFalla.prioridad"
+                [ngModelOptions]="{standalone: true}"
+                class="form-input">
+                <ion-select-option value="BAJA">Baja</ion-select-option>
+                <ion-select-option value="MEDIA">Media</ion-select-option>
+                <ion-select-option value="ALTA">Alta</ion-select-option>
+                <ion-select-option value="CRITICA">Crítica</ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Estado</ion-label>
+              <ion-select 
+                [(ngModel)]="nuevaFalla.estado"
+                [ngModelOptions]="{standalone: true}"
+                class="form-input">
+                <ion-select-option value="PENDIENTE">Pendiente</ion-select-option>
+                <ion-select-option value="EN_PROCESO">En Proceso</ion-select-option>
+                <ion-select-option value="RESUELTA">Resuelta</ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="form-group">
+              <ion-button 
+                (click)="agregarFalla()" 
+                [disabled]="!nuevaFalla.descripcion.trim()"
+                class="add-failure-btn">
+                <ion-icon name="add" slot="start"></ion-icon>
+                Agregar Falla
+              </ion-button>
+            </div>
+          </div>
+          
+          <!-- Lista de fallas existentes -->
+          <div class="failures-section" *ngIf="fallas.length > 0">
+            <div 
+              *ngFor="let falla of fallas; let i = index" 
+              class="failure-item">
+              
+              <div class="failure-header">
+                <h4>Falla {{ i + 1 }}</h4>
+                <ion-button 
+                  fill="clear" 
+                  size="small"
+                  (click)="eliminarFalla(i)"
+                  class="remove-failure-btn">
+                  <ion-icon name="trash" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+              
+              <div class="failure-form">
+                <div class="form-group">
+                  <ion-label>Descripción</ion-label>
+                  <ion-input 
+                    [(ngModel)]="falla.descripcion"
+                    [ngModelOptions]="{standalone: true}"
+                    placeholder="Describa la falla encontrada"
+                    class="form-input">
+                  </ion-input>
+                </div>
+                
+                <div class="form-group">
+                  <ion-label>Prioridad</ion-label>
+                  <ion-select 
+                    [(ngModel)]="falla.prioridad"
+                    [ngModelOptions]="{standalone: true}"
+                    class="form-input">
+                    <ion-select-option value="BAJA">Baja</ion-select-option>
+                    <ion-select-option value="MEDIA">Media</ion-select-option>
+                    <ion-select-option value="ALTA">Alta</ion-select-option>
+                    <ion-select-option value="CRITICA">Crítica</ion-select-option>
+                  </ion-select>
+                </div>
+                
+                <div class="form-group">
+                  <ion-button 
+                    fill="clear" 
+                    size="small"
+                    (click)="eliminarFalla(i)"
+                    class="remove-failure-btn">
+                    <ion-icon name="trash" slot="icon-only"></ion-icon>
+                  </ion-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Repuestos utilizados -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="construct" class="section-icon"></ion-icon>
+            Repuestos Utilizados
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <!-- Lista de repuestos utilizados -->
+          <div class="repuestos-section" *ngIf="repuestosUtilizados.length > 0">
+            <div 
+              *ngFor="let repuesto of repuestosUtilizados; let i = index" 
+              class="repuesto-item">
+              
+              <div class="repuesto-header">
+                <h4>{{ repuesto.repuesto_nombre }}</h4>
+                <ion-button 
+                  fill="clear" 
+                  size="small"
+                  (click)="eliminarRepuesto(i)"
+                  class="remove-repuesto-btn">
+                  <ion-icon name="trash" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+              
+              <div class="repuesto-form">
+                <div class="form-group">
+                  <ion-label>Cantidad</ion-label>
+                  <ion-input 
+                    [(ngModel)]="repuesto.cantidad"
+                    [ngModelOptions]="{standalone: true}"
+                    type="number"
+                    min="1"
+                    class="form-input">
+                  </ion-input>
+                </div>
+                
+                <div class="form-group">
+                  <ion-label>Precio Unitario</ion-label>
+                  <ion-input 
+                    [value]="formatearMoneda(repuesto.precio_unitario)"
+                    readonly
+                    class="form-input">
+                  </ion-input>
+                </div>
+                
+                <div class="form-group">
+                  <ion-label>Subtotal</ion-label>
+                  <ion-input 
+                    [value]="formatearMoneda(repuesto.subtotal)"
+                    readonly
+                    class="form-input">
+                  </ion-input>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Formulario para agregar repuesto -->
+          <div class="form-grid">
+            <div class="form-group">
+              <ion-label>Seleccionar Repuesto</ion-label>
+              <ion-select 
+                [(ngModel)]="repuestoSeleccionado"
+                [ngModelOptions]="{standalone: true}"
+                placeholder="Seleccionar repuesto"
+                class="form-input">
+                <ion-select-option 
+                  *ngFor="let repuesto of repuestos" 
+                  [value]="repuesto">
+                  {{ repuesto.nombre }} - {{ formatearMoneda(repuesto.precio) }}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Cantidad</ion-label>
+              <ion-input 
+                [(ngModel)]="cantidadRepuesto"
+                [ngModelOptions]="{standalone: true}"
+                type="number"
+                min="1"
+                class="form-input">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <ion-button 
+                (click)="agregarRepuesto()" 
+                [disabled]="!repuestoSeleccionado || cantidadRepuesto < 1"
+                class="add-repuesto-btn">
+                <ion-icon name="add" slot="start"></ion-icon>
+                Agregar Repuesto
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Costos y totales -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="calculator" class="section-icon"></ion-icon>
+            Costos y Totales
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="form-grid">
+            <div class="form-group">
+              <ion-label>Costo de Reparación *</ion-label>
+              <ion-input 
+                formControlName="costo_reparacion"
+                type="number"
+                placeholder="0"
+                class="form-input">
+              </ion-input>
+              <div class="error-message" *ngIf="ordenForm.get('costo_reparacion')?.invalid && ordenForm.get('costo_reparacion')?.touched">
+                El costo de reparación es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Anticipo *</ion-label>
+              <ion-input 
+                formControlName="anticipo"
+                type="number"
+                placeholder="0"
+                class="form-input">
+              </ion-input>
+              <div class="error-message" *ngIf="ordenForm.get('anticipo')?.invalid && ordenForm.get('anticipo')?.touched">
+                El anticipo es requerido
+              </div>
+            </div>
+          </div>
+          
+          <!-- Resumen de costos -->
+          <div class="costs-section">
+            <div class="costs-summary">
+              <div class="cost-item">
+                <span class="cost-label">Costo de Reparación:</span>
+                <span class="cost-value">{{ formatearMoneda(ordenForm.get('costo_reparacion')?.value || 0) }}</span>
+              </div>
+              
+              <div class="cost-item" *ngIf="repuestosUtilizados.length > 0">
+                <span class="cost-label">Costo de Repuestos:</span>
+                <span class="cost-value">{{ formatearMoneda(getTotalRepuestos()) }}</span>
+              </div>
+              
+              <div class="cost-item">
+                <span class="cost-label">Total de la Orden:</span>
+                <span class="cost-value total">{{ formatearMoneda(totalOrden) }}</span>
+              </div>
+              
+              <div class="cost-item">
+                <span class="cost-label">Anticipo:</span>
+                <span class="cost-value">{{ formatearMoneda(ordenForm.get('anticipo')?.value || 0) }}</span>
+              </div>
+              
+              <div class="cost-item">
+                <span class="cost-label">Saldo Pendiente:</span>
+                <span class="cost-value">{{ formatearMoneda(saldoPendiente) }}</span>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Asignación de técnico -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="person-circle" class="section-icon"></ion-icon>
+            Asignación de Técnico
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="form-group">
+            <ion-label>Técnico Asignado</ion-label>
+            <ion-select 
+              formControlName="tecnico_id"
+              placeholder="Seleccionar técnico"
+              class="form-input">
+              <ion-select-option value="">Sin asignar</ion-select-option>
+              <ion-select-option 
+                *ngFor="let tecnico of tecnicos" 
+                [value]="tecnico.id">
+                {{ tecnico.nombre }}
+              </ion-select-option>
+            </ion-select>
+          </div>
+          
+          <div class="form-group">
+            <ion-label>Observaciones Adicionales</ion-label>
+            <ion-textarea 
+              formControlName="observaciones"
+              placeholder="Observaciones adicionales sobre la orden"
+              rows="3"
+              class="form-input">
+            </ion-textarea>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Subida de fotos -->
+    <div class="form-section">
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="camera" class="section-icon"></ion-icon>
+            Fotos del Equipo
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <!-- Lista de fotos -->
+          <div class="photos-section" *ngIf="fotos.length > 0">
+            <div class="photos-list">
+              <div 
+                *ngFor="let foto of fotos; let i = index" 
+                class="photo-item">
+                
+                <div class="photo-preview">
+                  <ion-icon name="image"></ion-icon>
+                </div>
+                
+                <div class="photo-name">{{ foto.name }}</div>
+                
+                <ion-button 
+                  fill="clear" 
+                  size="small"
+                  (click)="eliminarFoto(i)"
+                  class="remove-photo-btn">
+                  <ion-icon name="trash" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Input para subir fotos -->
+          <div class="upload-photos">
+            <ion-button 
+              fill="outline"
+              color="primary"
+              (click)="abrirSelectorArchivos()"
+              class="upload-btn">
+              <ion-icon name="camera" slot="start"></ion-icon>
+              Seleccionar Fotos
+            </ion-button>
+            
+            <input 
+              #fileInput
+              id="file-input"
+              type="file"
+              multiple
+              accept="image/*"
+              (change)="onFileSelected($event)"
+              style="display: none;">
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div class="error-container" *ngIf="error">
+      <ion-card color="danger">
+        <ion-card-content>
+          <ion-icon name="alert-circle"></ion-icon>
+          <p>{{ error }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Acciones del formulario -->
+    <div class="form-actions">
+      <ion-button 
+        type="button"
+        fill="outline"
+        (click)="cancelar()"
+        class="cancel-btn">
+        <ion-icon name="close" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+      
+      <ion-button 
+        type="submit"
+        [disabled]="!isFormValid || loading"
+        class="submit-btn">
+        <ion-icon name="checkmark" slot="start"></ion-icon>
+        {{ isEditMode ? 'Actualizar' : 'Crear' }} Orden
+      </ion-button>
+    </div>
+  </form>
+
+  <!-- Espacio adicional al final -->
+  <div class="bottom-spacer"></div>
+
+</ion-content>

@@ -2,17 +2,39 @@
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
+// URL base de la API
+const BASE_URL = 'https://backend-login-production-8683.up.railway.app';
+
 export const environment = {
   production: false,
 
-  URLs: {
-    LOGIN: 'https://backend-login-production-8683.up.railway.app',
-    REPUESTOS: 'https://backend-login-production-8683.up.railway.app/repuestos',
-    MARCAS_POR_TIPO: 'https://backend-login-production-8683.up.railway.app/marcas-por-tipo',
-    REPUESTOS_POR_MARCA_TIPO: 'https://backend-login-production-8683.up.railway.app/repuestos',
-    VENTAS: 'https://backend-login-production-8683.up.railway.app/ventas',
-    PRODUCTOS: 'https://backend-login-production-8683.up.railway.app/productos',
-    USUARIOS: 'https://backend-login-production-8683.up.railway.app/usuarios'
+  // URL base
+  BASE_URL,
+
+  // Endpoints de la API
+  API_ENDPOINTS: {
+    // Autenticación
+    LOGIN: `${BASE_URL}/login`,
+    REGISTER: `${BASE_URL}/register`,
+    LOGOUT: `${BASE_URL}/logout`,
+    
+    // Datos principales
+    REPUESTOS: `${BASE_URL}/repuestos`,
+    MARCAS_POR_TIPO: `${BASE_URL}/marcas-por-tipo`,
+    REPUESTOS_POR_MARCA_TIPO: `${BASE_URL}/repuestos`,
+    VENTAS: `${BASE_URL}/ventas`,
+    PRODUCTOS: `${BASE_URL}/productos`,
+    USUARIOS: `${BASE_URL}/usuarios`,
+    
+    // Órdenes de servicio
+    ORDENES_SERVICIO: `${BASE_URL}/ordenes-servicio`,
+    MARCAS: `${BASE_URL}/marcas`,
+  },
+
+  // Función helper para construir URLs
+  buildUrl: (endpoint: string) => {
+    const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    return `${BASE_URL}${normalizedEndpoint}`;
   }
 };
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,10 +45,11 @@ interface Usuario {
 })
 export class VentaNuevaComponent implements OnInit {
   // Campo de búsqueda
-  skuBusqueda: string = '';
+  terminoBusqueda: string = '';
 
-  // Producto encontrado
-  productoEncontrado: any | null = null; // Changed type to any as ProductoScanner is removed
+  // Productos encontrados
+  productosEncontrados: any[] = [];
+  productoSeleccionado: any | null = null;
 
   // Cantidad del producto
   cantidad: number = 1;
@@ -89,7 +90,8 @@ export class VentaNuevaComponent implements OnInit {
     private modalController: ModalController,
     private ventasService: VentasService,
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -125,38 +127,67 @@ export class VentaNuevaComponent implements OnInit {
   }
 
   /**
-   * Busca un producto por SKU
+   * Busca un producto por SKU o nombre
    */
   buscarProducto() {
-    if (!this.skuBusqueda.trim()) {
-      this.mostrarError('Por favor, ingresa un SKU para buscar');
+    if (!this.terminoBusqueda.trim()) {
+      this.mostrarError('Por favor, ingresa un SKU o nombre del producto para buscar');
       return;
     }
 
-    const skuLimpio = this.scannerService.limpiarSKU(this.skuBusqueda);
-
-    if (!this.scannerService.validarFormatoSKU(skuLimpio)) {
-      this.mostrarError('Formato de SKU inválido');
-      return;
-    }
+    const terminoLimpio = this.terminoBusqueda.trim();
 
     this.loading = true;
     this.error = '';
-    this.productoEncontrado = null;
+    this.productosEncontrados = [];
 
-    this.scannerService.buscarProductoPorSKU(skuLimpio).subscribe({
-      next: (producto: any) => {
-        // Changed type to any
-        this.productoEncontrado = producto;
-        this.loading = false;
-        this.mostrarExito('Producto encontrado exitosamente');
+    this.scannerService.buscarProductoPorSKUoNombre(terminoLimpio).subscribe({
+      next: (response: any) => {
+        console.log('Respuesta completa:', response);
+        
+        // Verificar si la respuesta tiene la estructura anidada
+        if (response.productos && Array.isArray(response.productos) && response.productos.length > 0) {
+          // Si el primer elemento tiene una propiedad 'productos', usar esa
+          if (response.productos[0].productos && Array.isArray(response.productos[0].productos)) {
+            console.log('Estructura anidada detectada');
+            const productosReales = response.productos[0].productos;
+            console.log('Productos encontrados:', productosReales.length);
+            console.log('Array de productos:', productosReales);
+            this.productosEncontrados = productosReales;
+            this.loading = false;
+            this.mostrarExito(`${productosReales.length} productos encontrados`);
+          } else {
+            // Estructura normal
+            console.log('Productos encontrados:', response.productos.length);
+            console.log('Array de productos:', response.productos);
+            this.productosEncontrados = response.productos;
+            this.loading = false;
+            this.mostrarExito(`${response.productos.length} productos encontrados`);
+          }
+          console.log('productosEncontrados asignado:', this.productosEncontrados);
+          this.cdr.detectChanges();
+        } else if (response.total && response.productos) {
+          // Estructura directa con total
+          console.log('Estructura directa con total:', response.total);
+          this.productosEncontrados = response.productos;
+          this.loading = false;
+          this.mostrarExito(`${response.total} productos encontrados`);
+          this.cdr.detectChanges();
+        } else {
+          // Si es un solo producto (búsqueda por SKU exacto)
+          console.log('Un solo producto encontrado:', response);
+          this.productosEncontrados = [response];
+          this.loading = false;
+          this.mostrarExito('Producto encontrado exitosamente');
+          this.cdr.detectChanges();
+        }
       },
       error: (error) => {
-        console.error('Error buscando producto:', error);
+        console.error('Error buscando productos:', error);
         this.error =
-          'No se pudo encontrar el producto. Verifica el SKU e inténtalo de nuevo.';
+          'No se pudo encontrar los productos. Verifica el SKU o nombre e inténtalo de nuevo.';
         this.loading = false;
-        this.productoEncontrado = null;
+        this.productosEncontrados = [];
       },
     });
   }
@@ -165,10 +196,27 @@ export class VentaNuevaComponent implements OnInit {
    * Limpia la búsqueda
    */
   limpiarBusqueda() {
-    this.skuBusqueda = '';
-    this.productoEncontrado = null;
+    this.terminoBusqueda = '';
+    this.productosEncontrados = [];
+    this.productoSeleccionado = null;
     this.error = '';
     this.cantidad = 1;
+  }
+
+  /**
+   * Selecciona un producto de la lista de productos encontrados
+   */
+  seleccionarProducto(producto: any) {
+    this.productoSeleccionado = producto;
+    this.cantidad = 1;
+    this.mostrarExito(`Producto seleccionado: ${producto.nombre}`);
+  }
+
+  /**
+   * TrackBy function para mejorar el rendimiento del *ngFor
+   */
+  trackByProductoId(index: number, producto: any): number {
+    return producto.id;
   }
 
   /**
@@ -305,7 +353,7 @@ export class VentaNuevaComponent implements OnInit {
 
       // Por ahora, asumimos que el código de barras es el SKU
       // En una implementación real, harías una llamada a la API
-      this.skuBusqueda = codigoBarras;
+      this.terminoBusqueda = codigoBarras;
       await this.buscarProducto();
     } catch (error) {
       console.error('Error al buscar por código de barras:', error);
@@ -344,11 +392,11 @@ export class VentaNuevaComponent implements OnInit {
 
   // Métodos del carrito
   agregarAlCarrito() {
-    if (!this.productoEncontrado) return;
+    if (!this.productoSeleccionado) return;
 
     // Verificar si el producto ya está en el carrito
     const productoExistente = this.carrito.find(
-      (p) => p.sku === this.productoEncontrado.sku
+      (p) => p.sku === this.productoSeleccionado.sku
     );
 
     if (productoExistente) {
@@ -361,13 +409,13 @@ export class VentaNuevaComponent implements OnInit {
       // Agregar nuevo producto
       const nuevoProducto: ProductoCarrito = {
         id: Date.now(), // ID temporal
-        sku: this.productoEncontrado.sku,
-        nombre: this.productoEncontrado.nombre,
-        marca_nombre: this.productoEncontrado.marca_nombre,
-        tipo_nombre: this.productoEncontrado.tipo_nombre,
-        precio_cliente: this.productoEncontrado.precio_cliente,
+        sku: this.productoSeleccionado.sku,
+        nombre: this.productoSeleccionado.nombre,
+        marca_nombre: this.productoSeleccionado.marca_nombre,
+        tipo_nombre: this.productoSeleccionado.tipo_nombre,
+        precio_cliente: this.productoSeleccionado.precio_cliente,
         cantidad: this.cantidad,
-        subtotal: this.productoEncontrado.precio_cliente * this.cantidad,
+        subtotal: this.productoSeleccionado.precio_cliente * this.cantidad,
       };
 
       this.carrito.push(nuevoProducto);
@@ -588,7 +636,7 @@ export class VentaNuevaComponent implements OnInit {
             max-width: 300px;
             margin: 0 auto;
             border: 1px solid #000;
-            padding: 15px;
+            padding: 15px 8px;
           }
           .header {
             text-align: center;
@@ -609,7 +657,7 @@ export class VentaNuevaComponent implements OnInit {
             margin-bottom: 5px;
           }
           .empresa {
-            font-weight: bold;
+            font-weight: 900;
             margin-bottom: 5px;
           }
           .detalles {
@@ -618,6 +666,7 @@ export class VentaNuevaComponent implements OnInit {
           .detalle {
             margin-bottom: 3px;
             font-size: 10px;
+            font-weight: 600;
           }
           .productos {
             border-top: 1px solid #000;
@@ -628,6 +677,7 @@ export class VentaNuevaComponent implements OnInit {
           .producto {
             margin-bottom: 8px;
             font-size: 10px;
+            font-weight: 600;
           }
           .producto-header {
             display: flex;
@@ -635,7 +685,7 @@ export class VentaNuevaComponent implements OnInit {
             margin-bottom: 3px;
           }
           .producto-nombre {
-            font-weight: bold;
+            font-weight: 900;
           }
           .producto-sku {
             font-size: 9px;
@@ -652,7 +702,7 @@ export class VentaNuevaComponent implements OnInit {
             margin-top: 15px;
           }
           .total {
-            font-weight: bold;
+            font-weight: 900;
             font-size: 14px;
             margin-bottom: 5px;
           }
@@ -666,7 +716,7 @@ export class VentaNuevaComponent implements OnInit {
             padding: 8px;
             text-align: center;
             margin: 15px 0;
-            font-weight: bold;
+            font-weight: 900;
           }
           @media print {
             body { margin: 0; }

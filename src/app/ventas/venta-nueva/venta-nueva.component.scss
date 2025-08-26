@@ -922,3 +922,103 @@ ion-content {
     margin-bottom: 24px; // Aumentar el margen del card
   }
 }
+
+// Estilos para la lista de productos encontrados
+.products-container {
+  padding: 16px;
+  margin-bottom: 16px;
+  
+  .products-card {
+    margin: 0;
+    border-radius: 16px;
+    background: #111827;
+    border: 1px solid #3a3a3a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+    ion-card-header {
+      background: #1f2937;
+      border-bottom: 1px solid #3a3a3a;
+      border-radius: 16px 16px 0 0;
+      
+      ion-card-title {
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        ion-icon {
+          color: #10b981;
+        }
+      }
+    }
+    
+    ion-card-content {
+      padding: 0;
+    }
+  }
+  
+  .products-list {
+    max-height: 400px;
+    overflow-y: auto;
+    
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #3a3a3a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      &:hover {
+        background: #1f2937;
+      }
+      
+      &.selected {
+        background: #1e40af;
+        border-left: 4px solid #3b82f6;
+      }
+      
+      .product-info {
+        flex: 1;
+        
+        .product-name {
+          color: white;
+          font-size: 16px;
+          font-weight: 500;
+          margin-bottom: 4px;
+          line-height: 1.4;
+        }
+        
+        .product-sku {
+          color: #9ca3af;
+          font-size: 14px;
+          margin-bottom: 4px;
+        }
+        
+        .product-price {
+          color: #10b981;
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+      
+      .product-actions {
+        ion-button {
+          --color: #10b981;
+          --background: transparent;
+          
+          &:hover {
+            --color: #059669;
+          }
+        }
+      }
+    }
+  }
+}

@@ -159,4 +159,18 @@ export class TokenService {
   isUsuarioGenerico(): boolean {
     return this.hasRole('usuario');
   }
+
+  /**
+   * Verifica si el token es válido (existe y no ha expirado)
+   */
+  isTokenValid(): boolean {
+    return this.hasToken() && !this.isTokenExpired();
+  }
+
+  /**
+   * Elimina el token de autenticación
+   */
+  removeToken(): void {
+    localStorage.removeItem(this.TOKEN_KEY);
+  }
 }

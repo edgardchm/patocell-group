@@ -1,0 +1,443 @@
+<app-header title="Detalle de Orden de Servicio"></app-header>
+
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
+  
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando orden...</p>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="detail-container" *ngIf="orden && !loading">
+    
+    <!-- Encabezado de la orden -->
+    <div class="order-header">
+      <ion-card class="header-card">
+        <ion-card-content>
+          <div class="header-content">
+            <div class="order-info">
+              <h1 class="order-code">{{ orden.codigo_orden }}</h1>
+              <div class="order-status">
+                <ion-chip [color]="obtenerColorEstado(orden.estado)" class="status-chip">
+                  <ion-label>{{ obtenerNombreEstado(orden.estado) }}</ion-label>
+                </ion-chip>
+              </div>
+            </div>
+            
+            <div class="header-actions">
+              <ion-button 
+                *ngIf="puedeEditar"
+                fill="outline"
+                color="secondary"
+                (click)="editarOrden()"
+                class="edit-btn">
+                <ion-icon name="create" slot="start"></ion-icon>
+                Editar
+              </ion-button>
+              
+              <ion-button 
+                fill="outline"
+                color="medium"
+                (click)="volverALista()"
+                class="back-btn">
+                <ion-icon name="arrow-back" slot="start"></ion-icon>
+                Volver
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Información básica -->
+    <div class="info-section">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="information-circle" class="section-icon"></ion-icon>
+            Información General
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Fecha de Ingreso:</span>
+              <span class="info-value">{{ formatearFecha(orden.fecha_ingreso) }}</span>
+            </div>
+            
+            <div class="info-item" *ngIf="orden.fecha_entrega_estimada">
+              <span class="info-label">Fecha de Entrega Estimada:</span>
+              <span class="info-value">{{ formatearFecha(orden.fecha_entrega_estimada) }}</span>
+            </div>
+            
+            <div class="info-item" *ngIf="orden.fecha_entrega_real">
+              <span class="info-label">Fecha de Entrega Real:</span>
+              <span class="info-value">{{ formatearFecha(orden.fecha_entrega_real) }}</span>
+            </div>
+            
+            <div class="info-item" *ngIf="orden.tecnico_nombre">
+              <span class="info-label">Técnico Asignado:</span>
+              <span class="info-value">{{ orden.tecnico_nombre }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Información del cliente -->
+    <div class="info-section">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="person" class="section-icon"></ion-icon>
+            Información del Cliente
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Nombre:</span>
+              <span class="info-value">{{ orden.cliente_nombre }}</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">Teléfono:</span>
+              <span class="info-value">{{ orden.cliente_telefono }}</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">Correo:</span>
+              <span class="info-value">{{ orden.cliente_correo }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Información del equipo -->
+    <div class="info-section">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="hardware-chip" class="section-icon"></ion-icon>
+            Información del Equipo
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Marca:</span>
+              <span class="info-value">{{ orden.marca }}</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">Modelo:</span>
+              <span class="info-value">{{ orden.modelo }}</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">Tipo:</span>
+              <span class="info-value">{{ orden.tipo_equipo }}</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">Estado del Equipo:</span>
+              <span class="info-value">{{ orden.estado_equipo }}</span>
+            </div>
+          </div>
+          
+          <div class="diagnostico-section">
+            <h4>Diagnóstico Inicial:</h4>
+            <p class="diagnostico-text">{{ orden.diagnostico }}</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Verificaciones técnicas -->
+    <div class="info-section" *ngIf="orden.verificaciones && orden.verificaciones.length > 0">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="checkmark-circle" class="section-icon"></ion-icon>
+            Verificaciones Técnicas
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="verificaciones-list">
+            <div 
+              *ngFor="let verificacion of orden.verificaciones" 
+              class="verificacion-item"
+              [class.checked]="verificacion.estado">
+              
+              <div class="verificacion-status">
+                <ion-icon 
+                  [name]="verificacion.estado ? 'checkmark-circle' : 'close-circle'"
+                  [color]="verificacion.estado ? 'success' : 'danger'"
+                  class="status-icon">
+                </ion-icon>
+              </div>
+              
+              <div class="verificacion-content">
+                <div class="verificacion-tipo">{{ verificacion.tipo }}</div>
+                <div class="verificacion-observaciones" *ngIf="verificacion.observaciones">
+                  {{ verificacion.observaciones }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Fallas reportadas -->
+    <div class="info-section" *ngIf="orden.fallas && orden.fallas.length > 0">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="warning" class="section-icon"></ion-icon>
+            Fallas Reportadas
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="fallas-list">
+            <div 
+              *ngFor="let falla of orden.fallas" 
+              class="falla-item">
+              
+              <div class="falla-content">
+                <div class="falla-descripcion">{{ falla.descripcion }}</div>
+                <div class="falla-details">
+                  <ion-chip [color]="getPrioridadColor(falla.prioridad)" size="small">
+                    <ion-label>{{ falla.prioridad }}</ion-label>
+                  </ion-chip>
+                  <ion-chip [color]="getEstadoColor(falla.estado)" size="small">
+                    <ion-label>{{ falla.estado }}</ion-label>
+                  </ion-chip>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Repuestos utilizados -->
+    <div class="info-section" *ngIf="orden.repuestos && orden.repuestos.length > 0">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="construct" class="section-icon"></ion-icon>
+            Repuestos Utilizados
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="repuestos-list">
+            <div 
+              *ngFor="let repuesto of orden.repuestos" 
+              class="repuesto-item">
+              
+              <div class="repuesto-content">
+                <div class="repuesto-nombre">{{ repuesto.repuesto_nombre }}</div>
+                <div class="repuesto-details">
+                  <span class="cantidad">Cantidad: {{ repuesto.cantidad }}</span>
+                  <span class="precio">Precio: {{ formatearMoneda(repuesto.precio_unitario) }}</span>
+                  <span class="subtotal">Subtotal: {{ formatearMoneda(repuesto.subtotal) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="repuestos-total">
+            <span class="total-label">Total Repuestos:</span>
+            <span class="total-value">{{ formatearMoneda(totalRepuestos) }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Costos y totales -->
+    <div class="info-section">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="calculator" class="section-icon"></ion-icon>
+            Costos y Totales
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="costos-resumen">
+            <div class="resumen-item">
+              <span class="resumen-label">Costo de Reparación:</span>
+              <span class="resumen-valor">{{ formatearMoneda(orden.costo_reparacion) }}</span>
+            </div>
+            
+            <div class="resumen-item" *ngIf="totalRepuestos > 0">
+              <span class="resumen-label">Costo de Repuestos:</span>
+              <span class="resumen-valor">{{ formatearMoneda(totalRepuestos) }}</span>
+            </div>
+            
+            <div class="resumen-item total">
+              <span class="resumen-label">Total de la Orden:</span>
+              <span class="resumen-valor">{{ formatearMoneda(orden.total) }}</span>
+            </div>
+            
+            <div class="resumen-item">
+              <span class="resumen-label">Anticipo:</span>
+              <span class="resumen-valor anticipo">{{ formatearMoneda(orden.anticipo) }}</span>
+            </div>
+            
+            <div class="resumen-item saldo">
+              <span class="resumen-label">Saldo Pendiente:</span>
+              <span class="resumen-valor">{{ formatearMoneda(saldoPendiente) }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Galería de fotos -->
+    <div class="info-section" *ngIf="orden.fotos && orden.fotos.length > 0">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="camera" class="section-icon"></ion-icon>
+            Galería de Fotos
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="fotos-grid">
+            <div 
+              *ngFor="let foto of orden.fotos" 
+              class="foto-item"
+              (click)="abrirGaleria(foto)">
+              
+              <div class="foto-preview">
+                <ion-icon name="image" class="foto-icon"></ion-icon>
+                <span class="foto-descripcion" *ngIf="foto.descripcion">{{ foto.descripcion }}</span>
+              </div>
+              
+              <div class="foto-fecha">{{ formatearFecha(foto.fecha) }}</div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Observaciones -->
+    <div class="info-section" *ngIf="orden.observaciones">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="chatbubble" class="section-icon"></ion-icon>
+            Observaciones Adicionales
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <p class="observaciones-text">{{ orden.observaciones }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Cambio de estado -->
+    <div class="info-section" *ngIf="puedeCambiarEstado">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="swap-horizontal" class="section-icon"></ion-icon>
+            Cambiar Estado
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="estado-form">
+            <div class="form-group">
+              <ion-label position="stacked">Nuevo Estado</ion-label>
+              <ion-select 
+                [(ngModel)]="nuevoEstado"
+                placeholder="Seleccionar nuevo estado"
+                class="estado-select">
+                <ion-select-option 
+                  *ngFor="let estado of estadosDisponibles" 
+                  [value]="estado"
+                  [disabled]="estado === orden.estado">
+                  {{ obtenerNombreEstado(estado) }}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="form-group">
+              <ion-label position="stacked">Observaciones (opcional)</ion-label>
+              <ion-textarea 
+                [(ngModel)]="observacionesEstado"
+                placeholder="Observaciones sobre el cambio de estado"
+                rows="3"
+                class="observaciones-input">
+              </ion-textarea>
+            </div>
+            
+            <div class="estado-actions">
+              <ion-button 
+                (click)="cambiarEstado()" 
+                [disabled]="!nuevoEstado || nuevoEstado === orden.estado || loading"
+                color="primary"
+                class="change-status-btn">
+                <ion-icon name="checkmark" slot="start"></ion-icon>
+                Cambiar Estado
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div class="error-container" *ngIf="error">
+      <ion-card color="danger">
+        <ion-card-content>
+          <ion-icon name="alert-circle"></ion-icon>
+          <p>{{ error }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Galería modal -->
+  <div class="galeria-modal" *ngIf="mostrarGaleria" (click)="cerrarGaleria()">
+    <div class="galeria-content" (click)="$event.stopPropagation()">
+      <div class="galeria-header">
+        <h3>Foto del Equipo</h3>
+        <ion-button 
+          fill="clear" 
+          (click)="cerrarGaleria()"
+          class="close-btn">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <div class="galeria-body">
+        <div class="foto-display">
+          <ion-icon name="image" class="foto-placeholder"></ion-icon>
+          <p class="foto-info">
+            <strong>{{ fotoSeleccionada?.descripcion || 'Sin descripción' }}</strong><br>
+            {{ formatearFecha(fotoSeleccionada?.fecha || '') }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Espacio adicional al final -->
+  <div class="bottom-spacer"></div>
+
+</ion-content>

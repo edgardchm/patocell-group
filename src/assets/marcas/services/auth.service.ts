@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { HttpService } from './http.service';
 import { TokenService } from './token.service';
 import { ApiService } from './api.service';
-import { API_CONFIG } from '../../../app/config/api.config';
+import { API_CONFIG, BASE_URL } from '../../../app/config/api.config';
 
 export interface User {
   id: number;
@@ -58,7 +58,7 @@ export class AuthService {
    * Método de prueba usando fetch directamente
    */
   testLoginWithFetch(email: string, password: string): Promise<any> {
-    const url = `https://backend-login-production-8683.up.railway.app/login`;
+    const url = `${BASE_URL}/login`;
     const data = {
       email: email.trim().toLowerCase(),
       password: password

@@ -38,9 +38,9 @@
           <ion-label>Agregar Tipo de Repuesto</ion-label>
         </ion-item>
         
-        <ion-item routerLink="/equipos" routerLinkActive="selected" (click)="closeMenu()">
+        <ion-item routerLink="/ordenes-servicio" routerLinkActive="selected" (click)="closeMenu()">
           <ion-icon name="hardware-chip" slot="start"></ion-icon>
-          <ion-label>Equipos</ion-label>
+          <ion-label>Órdenes de Servicio</ion-label>
         </ion-item>
         
         @if (authService.canManageInventory()) {

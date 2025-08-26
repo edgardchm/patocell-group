@@ -21,10 +21,10 @@
         
         <div class="search-form">
           <div class="input-group">
-            <ion-label>Código SKU</ion-label>
+            <ion-label>Buscar Producto</ion-label>
             <ion-input 
-              [(ngModel)]="skuBusqueda" 
-              placeholder="Ingresa el código SKU del producto"
+              [(ngModel)]="terminoBusqueda" 
+              placeholder="Ingresa el código SKU o nombre del producto"
               type="text"
               class="sku-input"
               (keyup.enter)="buscarProducto()">
@@ -34,7 +34,7 @@
           <div class="search-buttons">
             <ion-button 
               (click)="buscarProducto()" 
-              [disabled]="loading || !skuBusqueda.trim()"
+              [disabled]="loading || !terminoBusqueda.trim()"
               class="search-btn"
               expand="block">
               <ion-icon name="search" slot="start"></ion-icon>
@@ -71,34 +71,75 @@
     </ion-card>
   </div>
 
-  <!-- Producto encontrado -->
-  <div class="product-container" *ngIf="productoEncontrado && !loading">
+  <!-- Productos encontrados -->
+  <div class="products-container" *ngIf="productosEncontrados.length > 0 && !loading">
+    <ion-card class="products-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="search" slot="start"></ion-icon>
+          Productos Encontrados ({{ productosEncontrados.length }})
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="products-list">
+          <div 
+            *ngFor="let producto of productosEncontrados; trackBy: trackByProductoId" 
+            class="product-item"
+            [class.selected]="productoSeleccionado?.id === producto.id"
+            (click)="seleccionarProducto(producto)"
+            [attr.data-id]="producto.id">
+            
+            <div class="product-info">
+              <div class="product-name">{{ producto.nombre }}</div>
+              <div class="product-sku">SKU: {{ producto.sku }}</div>
+              <div class="product-price">
+                Precio: {{ producto.precio_cliente | currency:'CLP':'symbol':'1.0-0' }}
+              </div>
+            </div>
+            
+            <div class="product-actions">
+              <ion-button 
+                fill="clear" 
+                size="small"
+                (click)="seleccionarProducto(producto)">
+                <ion-icon name="checkmark-circle" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Producto seleccionado -->
+  <div class="product-container" *ngIf="productoSeleccionado && !loading">
     <ion-card class="product-card">
       <ion-card-content>
         <div class="product-info">
           <div class="product-title">
-            <h3>{{ productoEncontrado.nombre }}</h3>
+            <h3>{{ productoSeleccionado.nombre }}</h3>
             <ion-chip color="primary">
-              <ion-label>{{ productoEncontrado.sku }}</ion-label>
+              <ion-label>{{ productoSeleccionado.sku }}</ion-label>
             </ion-chip>
           </div>
           
           <div class="product-details">
-            <div class="detail-item" *ngIf="productoEncontrado.marca_nombre">
+            <div class="detail-item" *ngIf="productoSeleccionado.marca">
               <ion-label position="stacked">Marca</ion-label>
-              <p>{{ productoEncontrado.marca_nombre }}</p>
+              <p>{{ productoSeleccionado.marca }}</p>
             </div>
             
-            <div class="detail-item" *ngIf="productoEncontrado.tipo_nombre">
+            <div class="detail-item" *ngIf="productoSeleccionado.tipo">
               <ion-label position="stacked">Tipo</ion-label>
-              <p>{{ productoEncontrado.tipo_nombre }}</p>
+              <p>{{ productoSeleccionado.tipo }}</p>
             </div>
             
             <!-- Precio y Cantidad en la misma línea -->
             <div class="price-quantity-row">
               <div class="detail-item price-item">
                 <ion-label position="stacked">Precio</ion-label>
-                <p class="price">{{ productoEncontrado.precio_cliente | currency:'CLP':'symbol':'1.0-0' }}</p>
+                <p class="price">{{ productoSeleccionado.precio_cliente | currency:'CLP':'symbol':'1.0-0' }}</p>
               </div>
               
               <div class="detail-item quantity-item">
@@ -129,14 +170,15 @@
             </div>
           </div>
           
-          <div class="product-actions">
+          <!-- Botón para agregar al carrito -->
+          <div class="add-to-cart-section">
             <ion-button 
-              color="success" 
-              expand="block" 
-              class="add-to-cart-btn"
-              (click)="agregarAlCarrito()">
-              <ion-icon name="add-circle" slot="start"></ion-icon>
-              Agregar a la Venta ({{ cantidad }})
+              (click)="agregarAlCarrito()" 
+              expand="block"
+              color="success"
+              class="add-to-cart-btn">
+              <ion-icon name="cart" slot="start"></ion-icon>
+              Agregar al Carrito
             </ion-button>
           </div>
         </div>

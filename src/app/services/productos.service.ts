@@ -11,7 +11,7 @@ export interface ProductosResponse {
   providedIn: 'root'
 })
 export class ProductosService {
-  private apiUrl = environment.URLs.PRODUCTOS;
+  private apiUrl = environment.API_ENDPOINTS.PRODUCTOS;
 
   constructor(private http: HttpClient) { }
 

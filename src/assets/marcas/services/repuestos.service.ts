@@ -60,7 +60,7 @@ export class RepuestosService {
   constructor(private httpService: HttpService) { }
 
   getRepuestosTypes(): Observable<RepuestoType[]> {
-    return this.httpService.get<RepuestoType[]>(environment.URLs.REPUESTOS);
+    return this.httpService.get<RepuestoType[]>(environment.API_ENDPOINTS.REPUESTOS);
   }
 
   /**
@@ -68,11 +68,11 @@ export class RepuestosService {
    * @returns Observable con la lista de tipos de repuestos
    */
   getTiposRepuestos(): Observable<RepuestoType[]> {
-    return this.httpService.get<RepuestoType[]>('https://backend-login-production-8683.up.railway.app/repuestos');
+    return this.httpService.get<RepuestoType[]>(environment.API_ENDPOINTS.REPUESTOS);
   }
 
   getMarcasPorTipo(tipoId: number): Observable<Marca[]> {
-    return this.httpService.get<Marca[]>(`${environment.URLs.MARCAS_POR_TIPO}/${tipoId}`);
+    return this.httpService.get<Marca[]>(`${environment.API_ENDPOINTS.MARCAS_POR_TIPO}/${tipoId}`);
   }
 
   /**
@@ -81,11 +81,11 @@ export class RepuestosService {
    * @returns Observable con la lista de marcas
    */
   getMarcasPorTipoRepuesto(tipoRepuestoId: number): Observable<Marca[]> {
-    return this.httpService.get<Marca[]>(`https://backend-login-production-8683.up.railway.app/marcas-por-tipo/${tipoRepuestoId}`);
+    return this.httpService.get<Marca[]>(`${environment.API_ENDPOINTS.MARCAS_POR_TIPO}/${tipoRepuestoId}`);
   }
 
   getRepuestosPorMarcaTipo(marcaId: number, tipoId: number): Observable<RepuestoDetalle[]> {
-    return this.httpService.get<RepuestoDetalle[]>(`${environment.URLs.REPUESTOS_POR_MARCA_TIPO}/${marcaId}/${tipoId}`);
+    return this.httpService.get<RepuestoDetalle[]>(`${environment.API_ENDPOINTS.REPUESTOS_POR_MARCA_TIPO}/${marcaId}/${tipoId}`);
   }
 
   /**
@@ -95,20 +95,20 @@ export class RepuestosService {
    * @returns Observable con la lista de repuestos
    */
   getRepuestosPorTipoMarca(tipoRepuestoId: number, marcaId: number): Observable<RepuestoDetalle[]> {
-    return this.httpService.get<RepuestoDetalle[]>(`https://backend-login-production-8683.up.railway.app/repuestos/${tipoRepuestoId}/${marcaId}`);
+    return this.httpService.get<RepuestoDetalle[]>(`${environment.API_ENDPOINTS.REPUESTOS}/${tipoRepuestoId}/${marcaId}`);
   }
 
   createRepuesto(nombre: string): Observable<any> {
     const body: CreateRepuestoRequest = { nombre: nombre };
-    return this.httpService.post(environment.URLs.REPUESTOS, body);
+    return this.httpService.post(environment.API_ENDPOINTS.REPUESTOS, body);
   }
 
   createRepuestoMarca(repuestoData: CreateRepuestoMarcaRequest): Observable<any> {
-    return this.httpService.post('https://backend-login-production-8683.up.railway.app/repuestos-marca', repuestoData);
+    return this.httpService.post(`${environment.API_ENDPOINTS.REPUESTOS}/marca`, repuestoData);
   }
 
   deleteRepuesto(id: number): Observable<any> {
-    return this.httpService.delete(`${environment.URLs.REPUESTOS}/${id}`);
+    return this.httpService.delete(`${environment.API_ENDPOINTS.REPUESTOS}/${id}`);
   }
 
   // Método para obtener información de la plataforma

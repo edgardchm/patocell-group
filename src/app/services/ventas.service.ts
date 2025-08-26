@@ -46,7 +46,7 @@ export interface ItemVentaBackend {
   providedIn: 'root'
 })
 export class VentasService {
-  private apiUrl = environment.URLs.VENTAS;
+  private apiUrl = environment.API_ENDPOINTS.VENTAS;
 
   constructor(private http: HttpClient) { }
 

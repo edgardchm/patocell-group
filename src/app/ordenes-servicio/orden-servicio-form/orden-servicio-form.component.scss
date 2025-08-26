@@ -1,0 +1,552 @@
+// Variables de colores
+:host {
+  --primary-color: #3880ff;
+  --success-color: #2dd36f;
+  --warning-color: #ffc409;
+  --danger-color: #eb445a;
+  --medium-color: #92949c;
+  --light-color: #f4f5f8;
+  --dark-color: #222428;
+  --border-color: #dcdcdc;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --error-color: #eb445a;
+}
+
+// Estilos basados en el diseño de ventas
+.form-section {
+  padding: 16px;
+  margin-bottom: 16px;
+  
+  .form-card {
+    margin: 0;
+    border-radius: 16px;
+    background: #111827;
+    border: 1px solid #3a3a3a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+    ion-card-header {
+      background: #1f2937;
+      border-bottom: 1px solid #3a3a3a;
+      border-radius: 16px 16px 0 0;
+      padding: 16px 20px;
+      
+      .section-title {
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        
+        .section-icon {
+          font-size: 24px;
+          color: #10b981;
+        }
+      }
+    }
+    
+    ion-card-content {
+      padding: 20px;
+    }
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .form-group {
+    margin-bottom: 16px;
+    
+    ion-label {
+      color: #9ca3af;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: block;
+    }
+    
+    .form-input {
+      --background: rgba(55, 65, 81, 0.5);
+      --border: 1px solid #4b5563;
+      --border-radius: 8px;
+      --color: white;
+      --placeholder-color: #9ca3af;
+      --padding-start: 12px;
+      --padding-end: 12px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      --font-size: 14px;
+      
+      &:focus {
+        --border-color: #3b82f6;
+        --background: rgba(55, 65, 81, 0.8);
+      }
+      
+      &::part(native) {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+    
+    .error-message {
+      color: #ef4444;
+      font-size: 12px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+  }
+}
+
+// Sección de verificación de equipos
+.verification-section {
+  .verification-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+    
+    .verification-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(55, 65, 81, 0.3);
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+      
+      ion-checkbox {
+        --border-color: #6b7280;
+        --border-radius: 4px;
+        --checkmark-color: #10b981;
+        --background-checked: #10b981;
+        --border-color-checked: #10b981;
+      }
+      
+      ion-label {
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Sección de fallas
+.failures-section {
+  .failure-item {
+    background: rgba(55, 65, 81, 0.3);
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    
+    .failure-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      h4 {
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+      }
+      
+      .remove-failure-btn {
+        --color: #ef4444;
+        --background: transparent;
+        --padding-start: 8px;
+        --padding-end: 8px;
+        min-width: 32px;
+        height: 32px;
+        
+        ion-icon {
+          font-size: 18px;
+        }
+      }
+    }
+    
+    .failure-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      
+      .form-group {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  .add-failure-btn {
+    --background: #3b82f6;
+    --color: white;
+    --border-radius: 8px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --font-size: 14px;
+    --font-weight: 500;
+    --box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+    width: 100%;
+    
+    &:hover {
+      --background: #2563eb;
+    }
+    
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+}
+
+// Sección de repuestos
+.repuestos-section {
+  .repuesto-item {
+    background: rgba(55, 65, 81, 0.3);
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    
+    .repuesto-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      h4 {
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+      }
+      
+      .remove-repuesto-btn {
+        --color: #ef4444;
+        --background: transparent;
+        --padding-start: 8px;
+        --padding-end: 8px;
+        min-width: 32px;
+        height: 32px;
+        
+        ion-icon {
+          font-size: 18px;
+        }
+      }
+    }
+    
+    .repuesto-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      
+      .form-group {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  .add-repuesto-btn {
+    --background: #10b981;
+    --color: white;
+    --border-radius: 8px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --font-size: 14px;
+    --font-weight: 500;
+    --box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    width: 100%;
+    
+    &:hover {
+      --background: #059669;
+    }
+    
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+}
+
+// Sección de costos
+.costs-section {
+  .costs-summary {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid #10b981;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    
+    .cost-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      &:last-child {
+        margin-bottom: 0;
+        padding-top: 12px;
+        border-top: 1px solid rgba(16, 185, 129, 0.3);
+        font-weight: 600;
+      }
+      
+      .cost-label {
+        color: #9ca3af;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      
+      .cost-value {
+        color: #10b981;
+        font-size: 16px;
+        font-weight: 600;
+        
+        &.total {
+          font-size: 20px;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+// Sección de fotos
+.photos-section {
+  .photos-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+    
+    .photo-item {
+      background: rgba(55, 65, 81, 0.3);
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      
+      .photo-preview {
+        width: 100%;
+        height: 100px;
+        background: #374151;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        
+        ion-icon {
+          font-size: 32px;
+          color: #6b7280;
+        }
+      }
+      
+      .photo-name {
+        color: white;
+        font-size: 12px;
+        margin-bottom: 8px;
+        word-break: break-word;
+      }
+      
+      .remove-photo-btn {
+        --color: #ef4444;
+        --background: transparent;
+        --padding-start: 4px;
+        --padding-end: 4px;
+        min-width: 28px;
+        height: 28px;
+        
+        ion-icon {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+  
+  .upload-photos {
+    text-align: center;
+    
+    .upload-btn {
+      --background: #3b82f6;
+      --color: white;
+      --border-radius: 8px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      --font-size: 14px;
+      --font-weight: 500;
+      --box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+      
+      &:hover {
+        --background: #2563eb;
+      }
+      
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+// Sección de acciones del formulario
+.form-actions {
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .cancel-btn {
+    --border-color: #6b7280;
+    --color: #d1d5db;
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    --font-size: 16px;
+    --font-weight: 500;
+    
+    &:hover {
+      --border-color: #9ca3af;
+      --color: white;
+    }
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+  
+  .submit-btn {
+    --background: #10b981;
+    --color: white;
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    --font-size: 16px;
+    --font-weight: 600;
+    --box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    
+    &:hover:not(:disabled) {
+      --background: #059669;
+    }
+    
+    &:disabled {
+      --background: #6b7280;
+      --color: #9ca3af;
+      --box-shadow: none;
+    }
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+// Contenedor de carga
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  
+  ion-spinner {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: #9ca3af;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+// Contenedor de error
+.error-container {
+  padding: 16px;
+  margin-bottom: 16px;
+  
+  ion-card {
+    margin: 0;
+    border-radius: 12px;
+    
+    ion-card-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      
+      ion-icon {
+        font-size: 24px;
+        color: var(--ion-color-danger);
+      }
+      
+      p {
+        margin: 0;
+        color: var(--ion-color-danger);
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Responsive para pantallas pequeñas
+@media (max-width: 480px) {
+  .form-section {
+    padding: 12px;
+  }
+  
+  .form-grid {
+    gap: 12px;
+  }
+  
+  .verification-grid {
+    gap: 12px;
+  }
+  
+  .failure-form,
+  .repuesto-form {
+    gap: 12px;
+  }
+  
+  .form-actions {
+    padding: 12px;
+  }
+}
+
+// Espaciador inferior para evitar que se corte el contenido
+.bottom-spacer {
+  height: 120px;
+  width: 100%;
+}
+
+// Mejorar el espaciado general del ion-content
+ion-content {
+  --padding-bottom: 120px;
+  --padding-top: 0px;
+}

@@ -1,0 +1,369 @@
+<app-header title="Órdenes de Servicio"></app-header>
+
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
+  
+  <!-- Sección de búsqueda -->
+  <div class="search-section">
+    <ion-card class="search-card">
+      <ion-card-content>
+        <div class="search-header">
+          <ion-icon name="search" class="search-icon"></ion-icon>
+          <h2>Buscar Órdenes</h2>
+        </div>
+        
+        <div class="search-form">
+          <div class="input-group">
+            <ion-label>Buscar por código o cliente</ion-label>
+            <ion-input 
+              [(ngModel)]="terminoBusqueda" 
+              placeholder="Ingresa código de orden o nombre del cliente"
+              type="text"
+              class="search-input"
+              (keyup.enter)="buscarOrdenes()">
+            </ion-input>
+          </div>
+          
+          <div class="search-buttons">
+            <ion-button 
+              (click)="buscarOrdenes()" 
+              [disabled]="loading || !terminoBusqueda.trim()"
+              class="search-btn"
+              expand="block">
+              <ion-icon name="search" slot="start"></ion-icon>
+              Buscar Órdenes
+            </ion-button>
+            
+            <ion-button 
+              (click)="limpiarBusqueda()" 
+              fill="outline"
+              class="clear-btn"
+              expand="block">
+              <ion-icon name="refresh" slot="start"></ion-icon>
+              Limpiar
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sección de filtros -->
+  <div class="filters-section">
+    <ion-card class="filters-card">
+      <ion-card-header (click)="toggleFiltros()">
+        <ion-card-title [class.expanded]="filtrosExpandidos">
+          <ion-icon name="filter" slot="start"></ion-icon>
+          Filtros Avanzados
+          <ion-icon name="chevron-down" slot="end"></ion-icon>
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content *ngIf="filtrosExpandidos">
+        <div class="filters-form">
+          <div class="filters-grid">
+            <div class="form-group">
+              <ion-label>Estado</ion-label>
+              <ion-select 
+                [(ngModel)]="filtros.estado" 
+                placeholder="Seleccionar estado"
+                class="filter-input">
+                <ion-select-option value="">Todos los estados</ion-select-option>
+                <ion-select-option value="PENDIENTE">Pendiente</ion-select-option>
+                <ion-select-option value="EN_DIAGNOSTICO">En Diagnóstico</ion-select-option>
+                <ion-select-option value="EN_REPARACION">En Reparación</ion-select-option>
+                <ion-select-option value="ESPERANDO_REPUESTOS">Esperando Repuestos</ion-select-option>
+                <ion-select-option value="LISTO_PARA_ENTREGA">Listo para Entrega</ion-select-option>
+                <ion-select-option value="ENTREGADO">Entregado</ion-select-option>
+                <ion-select-option value="CANCELADO">Cancelado</ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Fecha Desde</ion-label>
+              <ion-input 
+                [(ngModel)]="filtros.fecha_desde" 
+                type="date"
+                class="filter-input">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Fecha Hasta</ion-label>
+              <ion-input 
+                [(ngModel)]="filtros.fecha_hasta" 
+                type="date"
+                class="filter-input">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Técnico</ion-label>
+              <ion-select 
+                [(ngModel)]="filtros.tecnico_id" 
+                placeholder="Seleccionar técnico"
+                class="filter-input">
+                <ion-select-option value="">Todos los técnicos</ion-select-option>
+                <ion-select-option 
+                  *ngFor="let tecnico of tecnicos" 
+                  [value]="tecnico.id">
+                  {{ tecnico.nombre }}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Marca</ion-label>
+              <ion-select 
+                [(ngModel)]="filtros.marca" 
+                placeholder="Seleccionar marca"
+                class="filter-input">
+                <ion-select-option value="">Todas las marcas</ion-select-option>
+                <ion-select-option 
+                  *ngFor="let marca of marcas" 
+                  [value]="marca.marca">
+                  {{ marca.marca }}
+                </ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+          
+          <div class="filter-actions">
+            <ion-button 
+              (click)="aplicarFiltros()" 
+              class="apply-filters-btn">
+              <ion-icon name="checkmark" slot="start"></ion-icon>
+              Aplicar Filtros
+            </ion-button>
+            
+            <ion-button 
+              (click)="limpiarFiltros()" 
+              fill="outline"
+              class="clear-filters-btn">
+              <ion-icon name="refresh" slot="start"></ion-icon>
+              Limpiar Filtros
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sección para crear nueva orden -->
+  <div class="create-order-section">
+    <ion-card class="create-order-card">
+      <ion-card-content>
+        <div class="create-order-content">
+          <div class="create-order-info">
+            <ion-icon name="add-circle" class="create-order-icon"></ion-icon>
+            <div class="create-order-text">
+              <h3>¿Necesitas crear una nueva orden de servicio?</h3>
+              <p>Registra una nueva orden para un cliente y equipo</p>
+            </div>
+          </div>
+          
+          <ion-button 
+            (click)="navegarANuevaOrden()" 
+            class="create-order-btn">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Crear Nueva Orden
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando órdenes...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-card color="danger">
+      <ion-card-content>
+        <ion-icon name="alert-circle"></ion-icon>
+        <p>{{ error }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sección de órdenes -->
+  <div class="orders-section" *ngIf="!loading && ordenes.length > 0">
+    <ion-card class="orders-card">
+      <ion-card-header>
+        <div class="header-content">
+          <div class="header-title">
+            <ion-icon name="document-text" slot="start"></ion-icon>
+            Órdenes de Servicio ({{ totalElementos || 0 }})
+          </div>
+          
+          <ion-button 
+            (click)="navegarANuevaOrden()" 
+            class="new-order-btn">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Nueva Orden
+          </ion-button>
+        </div>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="orders-table">
+          <!-- Encabezado de la tabla -->
+          <div class="table-header">
+            <div>Código</div>
+            <div>Fecha</div>
+            <div>Cliente</div>
+            <div>Equipo</div>
+            <div>Estado</div>
+            <div>Total</div>
+            <div>Acciones</div>
+          </div>
+          
+          <!-- Filas de órdenes -->
+          <div 
+            *ngFor="let orden of ordenes" 
+            class="order-row">
+            
+            <div class="order-code" (click)="navegarADetalleOrden(orden.id!)">
+              {{ orden.codigo_orden || 'Sin código' }}
+            </div>
+            
+            <div class="order-date">
+              {{ orden.fecha_ingreso ? formatearFecha(orden.fecha_ingreso) : 'Sin fecha' }}
+            </div>
+            
+            <div class="order-client">
+              {{ orden.cliente_nombre || 'Sin nombre' }}
+            </div>
+            
+            <div class="order-equipment">
+              {{ (orden.marca || '') + ' ' + (orden.modelo || '') || 'Sin equipo' }}
+            </div>
+            
+            <div class="order-status">
+              <ion-chip 
+                [color]="orden.estado ? obtenerColorEstado(orden.estado) : 'medium'" 
+                size="small"
+                class="status-chip"
+                [class]="orden.estado ? orden.estado.toLowerCase().replace('_', '-') : 'sin-estado'">
+                {{ orden.estado ? obtenerNombreEstado(orden.estado) : 'Sin estado' }}
+              </ion-chip>
+            </div>
+            
+            <div class="order-total">
+              {{ orden.total ? formatearMoneda(orden.total) : 'Sin total' }}
+            </div>
+            
+            <div class="order-actions">
+              <ion-button 
+                (click)="navegarADetalleOrden(orden.id!)" 
+                fill="clear" 
+                size="small"
+                class="action-btn view-btn">
+                <ion-icon name="eye" slot="icon-only"></ion-icon>
+              </ion-button>
+              
+              <ion-button 
+                (click)="navegarAEditarOrden(orden.id!)" 
+                fill="clear" 
+                size="small"
+                class="action-btn edit-btn">
+                <ion-icon name="create" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Mensaje cuando no hay órdenes -->
+  <div class="no-orders-section" *ngIf="!loading && ordenes.length === 0 && !error">
+    <ion-card class="no-orders-card">
+      <ion-card-content>
+        <div class="no-orders-content">
+          <ion-icon name="document-outline" class="no-orders-icon"></ion-icon>
+          <h3>No hay órdenes de servicio</h3>
+          <p>Comienza creando tu primera orden de servicio</p>
+          <ion-button 
+            (click)="navegarANuevaOrden()" 
+            class="create-first-order-btn">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Crear Primera Orden
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Mensaje cuando no hay órdenes -->
+  <div class="no-orders-container" *ngIf="!loading && ordenes.length === 0 && !error">
+    <ion-card>
+      <ion-card-content>
+        <ion-icon name="document-text-outline"></ion-icon>
+        <h3>No hay órdenes de servicio</h3>
+        <p>No se encontraron órdenes con los filtros aplicados</p>
+        <ion-button 
+          (click)="navegarANuevaOrden()" 
+          color="primary">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Crear Primera Orden
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-section" *ngIf="totalPaginas > 1">
+    <ion-card class="pagination-card">
+      <ion-card-content>
+        <div class="pagination-info">
+          Página {{ paginaActual }} de {{ totalPaginas }} 
+          ({{ totalElementos }} órdenes)
+        </div>
+        
+        <div class="pagination-controls">
+          <ion-button 
+            (click)="cambiarPagina(paginaActual - 1)" 
+            [disabled]="paginaActual <= 1"
+            fill="outline"
+            class="nav-btn">
+            <ion-icon name="chevron-back" slot="icon-only"></ion-icon>
+          </ion-button>
+          
+          <ion-button 
+            *ngFor="let pagina of obtenerPaginas()" 
+            (click)="cambiarPagina(pagina)"
+            [class.active]="pagina === paginaActual"
+            [class.page-btn]="true"
+            [class.nav-btn]="false">
+            {{ pagina }}
+          </ion-button>
+          
+          <ion-button 
+            (click)="cambiarPagina(paginaActual + 1)" 
+            [disabled]="paginaActual >= totalPaginas"
+            fill="outline"
+            class="nav-btn">
+            <ion-icon name="chevron-forward" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Espacio adicional al final -->
+  <div class="bottom-spacer"></div>
+
+  <!-- Botón flotante para crear nueva orden -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button 
+      (click)="navegarANuevaOrden()" 
+      color="success"
+      class="floating-create-btn">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

@@ -36,12 +36,12 @@
           <div class="sku-product-details">
             <div class="detail-item">
               <ion-label position="stacked">Marca</ion-label>
-              <p>{{ productoEncontrado.marca_nombre }}</p>
+              <p>{{ productoEncontrado.marca || 'N/A' }}</p>
             </div>
             
             <div class="detail-item">
               <ion-label position="stacked">Tipo</ion-label>
-              <p>{{ productoEncontrado.tipo_nombre }}</p>
+              <p>{{ productoEncontrado.tipo || 'N/A' }}</p>
             </div>
             
             <div class="detail-item">

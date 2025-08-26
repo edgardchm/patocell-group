@@ -1,6 +1,9 @@
+// URL base de la API
+export const BASE_URL = 'https://backend-login-production-8683.up.railway.app';
+
 export const API_CONFIG = {
   // URLs base
-  BASE_URL: 'https://backend-login-production-8683.up.railway.app',
+  BASE_URL,
   
   // Endpoints de autenticación
   AUTH: {
@@ -21,6 +24,23 @@ export const API_CONFIG = {
     VENTAS: '/ventas',
     USUARIOS: '/usuarios',
   },
+
+  // Endpoints de órdenes de servicio
+  ORDENES_SERVICIO: {
+    LISTA: '/ordenes-servicio',
+    CREAR: '/ordenes-servicio',
+    OBTENER: (id: number) => `/ordenes-servicio/${id}`,
+    ACTUALIZAR: (id: number) => `/ordenes-servicio/${id}`,
+    CAMBIAR_ESTADO: (id: number) => `/ordenes-servicio/${id}/estado`,
+    ELIMINAR: (id: number) => `/ordenes-servicio/${id}`,
+  },
+
+  // Endpoints de datos maestros para órdenes
+  MAESTROS: {
+    MARCAS: '/marcas',
+    REPUESTOS: '/repuestos',
+    USUARIOS: '/usuarios',
+  },
   
   // Headers por defecto
   DEFAULT_HEADERS: {
@@ -29,9 +49,11 @@ export const API_CONFIG = {
   }
 };
 
-// Función para construir URLs completas
+// Función helper para construir URLs de manera robusta
 export function buildApiUrl(endpoint: string): string {
-  return `${API_CONFIG.BASE_URL}${endpoint}`;
+  // Asegurar que el endpoint comience con /
+  const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  return `${BASE_URL}${normalizedEndpoint}`;
 }
 
 // Función para obtener headers con token
