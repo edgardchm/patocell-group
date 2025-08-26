@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
 import { ApiService } from './api.service';
+import { UtilsService } from './utils.service';
 import { 
   OrdenServicio, 
   Marca, 
@@ -8,7 +9,8 @@ import {
   Usuario, 
   FiltroOrdenes, 
   RespuestaOrdenes,
-  EstadoOrden 
+  EstadoOrden,
+  RespuestaOrdenCompleta
 } from '../models/orden-servicio.model';
 
 @Injectable({
@@ -20,7 +22,10 @@ export class OrdenesServicioService {
   private repuestosSubject = new BehaviorSubject<Repuesto[]>([]);
   private tecnicosSubject = new BehaviorSubject<Usuario[]>([]);
 
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private utilsService: UtilsService
+  ) {}
 
   // Getters para los observables
   get ordenes$() { return this.ordenesSubject.asObservable(); }
@@ -45,10 +50,41 @@ export class OrdenesServicioService {
   }
 
   /**
-   * Obtiene una orden específica por ID
+   * Obtiene una orden específica por ID con todos sus datos relacionados
    */
-  obtenerOrdenPorId(id: number): Observable<OrdenServicio> {
-    return this.apiService.get<OrdenServicio>(`ordenes-servicio/${id}`);
+  obtenerOrdenPorId(id: number): Observable<RespuestaOrdenCompleta> {
+    return this.apiService.get<RespuestaOrdenCompleta>(`ordenes-servicio/${id}`);
+  }
+
+  /**
+   * Precarga todos los datos maestros necesarios para el formulario
+   */
+  precargarDatosMaestros(): Observable<{
+    marcas: Marca[];
+    repuestos: Repuesto[];
+    tecnicos: Usuario[];
+  }> {
+    return new Observable(observer => {
+      const marcas$ = this.obtenerMarcas();
+      const repuestos$ = this.obtenerRepuestos();
+      const tecnicos$ = this.obtenerTecnicos();
+
+      // Combinar todas las observaciones
+      combineLatest([marcas$, repuestos$, tecnicos$]).subscribe({
+        next: ([marcas, repuestos, tecnicos]) => {
+          // Actualizar los subjects locales
+          this.marcasSubject.next(marcas);
+          this.repuestosSubject.next(repuestos);
+          this.tecnicosSubject.next(tecnicos);
+          
+          observer.next({ marcas, repuestos, tecnicos });
+          observer.complete();
+        },
+        error: (error) => {
+          observer.error(error);
+        }
+      });
+    });
   }
 
   /**
@@ -122,7 +158,7 @@ export class OrdenesServicioService {
    * Calcula el total de una orden
    */
   calcularTotal(orden: OrdenServicio): number {
-    let total = orden.costo_reparacion || 0;
+    let total = this.utilsService.toNumber(orden.costo_reparacion);
     
     if (orden.repuestos && orden.repuestos.length > 0) {
       total += orden.repuestos.reduce((sum, repuesto) => sum + repuesto.subtotal, 0);
@@ -172,15 +208,12 @@ export class OrdenesServicioService {
    * Carga los datos maestros (marcas, repuestos, técnicos)
    */
   cargarDatosMaestros(): void {
-    console.log('Cargando datos maestros...');
-    
     this.obtenerMarcas().subscribe({
       next: (marcas) => {
-        console.log('Marcas cargadas:', marcas);
         this.marcasSubject.next(marcas);
       },
       error: (error) => {
-        console.error('Error al cargar marcas:', error);
+        // Error silencioso para marcas
       }
     });
 
@@ -237,5 +270,18 @@ export class OrdenesServicioService {
     };
     
     return colores[estado] || 'medium';
+  }
+
+  /**
+   * Cambia el estado de reparación de una orden
+   * Endpoint: PATCH /ordenes-servicio/:id/estado-reparacion
+   */
+  cambiarEstadoReparacion(id: number, nuevoEstado: string, observaciones?: string): Observable<Partial<OrdenServicio>> {
+    const payload = {
+      estado_reparacion: nuevoEstado,
+      ...(observaciones && { observaciones })
+    };
+    
+    return this.apiService.patch<Partial<OrdenServicio>>(`ordenes-servicio/${id}/estado-reparacion`, payload);
   }
 }

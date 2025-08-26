@@ -87,6 +87,27 @@ export class ApiService {
   }
 
   /**
+   * Realiza una petición PATCH
+   */
+  patch<T>(endpoint: string, data: any): Observable<T> {
+    const url = buildApiUrl(endpoint);
+    const headers = getAuthHeaders(this.tokenService.getToken() || undefined);
+    const config = getConfig();
+    
+    // Verificar conectividad antes de hacer la petición
+    if (!this.checkConnectivity()) {
+      return throwError(() => new Error('Sin conexión a internet'));
+    }
+    
+    return this.http.patch<T>(url, data, { headers })
+      .pipe(
+        timeout(config.API_TIMEOUT),
+        retry(config.RETRY_ATTEMPTS),
+        catchError(this.handleError)
+      );
+  }
+
+  /**
    * Realiza una petición DELETE
    */
   delete<T>(endpoint: string): Observable<T> {

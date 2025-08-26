@@ -406,14 +406,20 @@
 .orders-table {
   .table-header {
     display: grid;
-    grid-template-columns: 120px 1fr 1fr 1fr 120px 120px;
-    gap: 16px;
+    grid-template-columns: 140px 120px 200px 140px 120px 120px 120px 160px;
+    gap: 12px;
     padding: 16px 20px;
     background: #1f2937;
     border-bottom: 1px solid #3a3a3a;
     font-weight: 600;
     color: #9ca3af;
     font-size: 14px;
+    
+    // Centrar todos los títulos de columnas
+    > div {
+      text-align: center;
+      padding-left: 0;
+    }
     
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
@@ -424,8 +430,8 @@
   
   .order-row {
     display: grid;
-    grid-template-columns: 120px 1fr 1fr 1fr 120px 120px;
-    gap: 16px;
+    grid-template-columns: 140px 120px 200px 140px 120px 120px 120px 160px;
+    gap: 12px;
     padding: 16px 20px;
     border-bottom: 1px solid #3a3a3a;
     align-items: center;
@@ -445,60 +451,84 @@
       border-bottom: none;
     }
     
-    .order-code {
-      color: #3b82f6;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      
-      &:hover {
-        color: #60a5fa;
-        text-decoration: underline;
+          .order-code {
+        color: #3b82f6;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        text-align: center;
+        padding-left: 0;
+        
+        &:hover {
+          color: #60a5fa;
+          text-decoration: underline;
+        }
       }
-    }
-    
-    .order-date {
-      color: #9ca3af;
-      font-size: 14px;
-    }
-    
-    .order-client {
-      color: white;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    
-    .order-equipment {
-      color: #d1d5db;
-      font-size: 14px;
-    }
-    
-    .order-status {
-      .status-chip {
-        font-size: 12px;
+      
+      .order-date {
+        color: #9ca3af;
+        font-size: 14px;
+        text-align: center;
+        padding-left: 0;
+      }
+      
+      .order-client {
+        color: white;
+        font-size: 14px;
         font-weight: 500;
-        padding: 4px 8px;
-        border-radius: 6px;
+        text-align: center;
+        padding-left: 0;
+        padding-right: 8px;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      
+      .order-phone {
+        color: #9ca3af;
+        font-size: 14px;
+        font-family: monospace;
+        text-align: center;
+        padding-left: 0;
+      }
+      
+      .order-equipment {
+        color: #d1d5db;
+        font-size: 14px;
+        text-align: center;
+        padding-left: 0;
+      }
+    
+          .order-status {
+        text-align: center;
+        padding-left: 0;
         
-        &.pendiente {
-          --background: #f59e0b;
-          --color: white;
-        }
-        
-        &.en-diagnostico {
-          --background: #3b82f6;
-          --color: white;
-        }
-        
-        &.en-reparacion {
-          --background: #8b5cf6;
-          --color: white;
-        }
-        
-        &.esperando-repuestos {
-          --background: #f97316;
-          --color: white;
-        }
+        .status-chip {
+          font-size: 12px;
+          font-weight: 500;
+          padding: 4px 8px;
+          border-radius: 6px;
+          
+          &.pendiente {
+            --background: #f59e0b;
+            --color: white;
+          }
+          
+          &.en-diagnostico {
+            --background: #3b82f6;
+            --color: white;
+          }
+          
+          &.en-reparacion {
+            --background: #8b5cf6;
+            --color: white;
+          }
+          
+          &.esperando-repuestos {
+            --background: #f97316;
+            --color: white;
+          }
         
         &.listo-para-entrega {
           --background: #10b981;
@@ -517,27 +547,84 @@
       }
     }
     
-    .order-total {
-      color: #10b981;
-      font-weight: 600;
-      font-size: 14px;
-    }
-    
-    .order-actions {
-      display: flex;
-      gap: 8px;
+          .order-total {
+        color: #10b981;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        padding-left: 0;
+      }
       
-      .action-btn {
-        --width: 32px;
-        --height: 32px;
-        --padding-start: 0;
-        --padding-end: 0;
-        margin: 0;
+      .order-estado {
+        text-align: center;
+        padding-left: 0;
         
-        ion-icon {
-          font-size: 16px;
+        .estado-badge {
+          display: inline-block;
+          padding: 6px 12px;
+          border-radius: 20px;
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          
+          // Estado PENDIENTE - Badge amarillo
+          &.estado-pendiente {
+            background-color: #f59e0b;
+            color: white;
+          }
+          
+          // Estado EN_PROCESO - Badge celeste primario
+          &.estado-en_proceso {
+            background-color: #3b82f6;
+            color: white;
+          }
+          
+          // Estado RESUELTA - Badge verde claro
+          &.estado-resuelta {
+            background-color: #10b981;
+            color: white;
+          }
+          
+          // Estado CANCELADA - Badge rojo
+          &.estado-cancelada {
+            background-color: #ef4444;
+            color: white;
+          }
+          
+          // Estado SUSPENDIDA - Badge naranja
+          &.estado-suspendida {
+            background-color: #f97316;
+            color: white;
+          }
+          
+          // Estado por defecto
+          &:not([class*="estado-"]) {
+            background-color: #6b7280;
+            color: white;
+          }
         }
       }
+    
+          .order-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        
+        .action-btn {
+          --width: 36px;
+          --height: 36px;
+          --padding-start: 0;
+          --padding-end: 0;
+          margin: 0;
+          min-width: 36px;
+          min-height: 36px;
+          
+          ion-icon {
+            font-size: 18px;
+          }
+        }
       
       .view-btn {
         --color: #3b82f6;
@@ -554,6 +641,36 @@
         
         &:hover {
           --color: #fbbf24;
+        }
+      }
+      
+      .delete-btn {
+        --color: #ef4444;
+        --background: transparent;
+        
+        &:hover {
+          --color: #f87171;
+        }
+        
+        &:disabled {
+          --color: #6b7280;
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+      
+      .whatsapp-btn {
+        --color: #25d366;
+        --background: transparent;
+        
+        &:hover {
+          --color: #128c7e;
+        }
+        
+        &:disabled {
+          --color: #6b7280;
+          opacity: 0.5;
+          cursor: not-allowed;
         }
       }
     }
@@ -703,6 +820,107 @@
   }
 }
 
+// Ocultar títulos de columnas en móvil
+@media (max-width: 768px) {
+  .orders-table {
+    .table-header {
+      display: none !important;
+    }
+    
+    .order-row {
+      // Mostrar solo las celdas importantes en móvil
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+      text-align: center !important;
+      
+      // Ocultar celdas menos importantes en móvil
+      .cell-date,
+      .cell-phone,
+      .cell-equipment,
+      .cell-status,
+      .cell-total,
+      .cell-estado {
+        display: none !important;
+      }
+      
+      // Mantener solo código, cliente y acciones
+      .cell-code,
+      .cell-client,
+      .cell-actions {
+        display: block !important;
+      }
+      
+      // Estilos específicos para móvil
+      .order-code {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #3b82f6 !important;
+        margin-bottom: 8px !important;
+      }
+      
+      .order-client {
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        color: white !important;
+        margin-bottom: 8px !important;
+      }
+      
+      .order-actions {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        margin-top: 8px !important;
+        
+        .action-btn {
+          --padding-start: 12px !important;
+          --padding-end: 12px !important;
+          --padding-top: 8px !important;
+          --padding-bottom: 8px !important;
+        }
+      }
+      
+      // Información adicional en móvil
+      .mobile-info {
+        display: block !important;
+        margin-top: 8px !important;
+        padding: 8px !important;
+        background: #1f2937 !important;
+        border-radius: 8px !important;
+        font-size: 12px !important;
+        color: #9ca3af !important;
+        
+        .info-row {
+          display: flex !important;
+          justify-content: space-between !important;
+          margin-bottom: 4px !important;
+          
+          &:last-child {
+            margin-bottom: 0 !important;
+          }
+          
+          .info-label {
+            font-weight: 500 !important;
+            color: #d1d5db !important;
+          }
+          
+          .info-value {
+            color: white !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Ocultar información móvil en desktop (pantallas grandes)
+@media (min-width: 769px) {
+  .orders-table {
+    .mobile-info {
+      display: none !important;
+    }
+  }
+}
+
 // Contenedor cuando no hay órdenes
 .no-orders-container {
   padding: 16px;
@@ -849,9 +1067,716 @@ ion-content {
   }
 }
 
+// Sección cuando no hay órdenes
+.no-orders-section {
+  margin: 0;
+  
+  .no-orders-card {
+    --background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    --color: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(31, 41, 55, 0.3);
+    
+    .no-orders-content {
+      text-align: center;
+      padding: 40px 20px;
+      
+      .no-orders-icon {
+        margin-bottom: 24px;
+        
+        ion-icon {
+          font-size: 80px;
+          color: #9ca3af;
+          opacity: 0.8;
+        }
+      }
+      
+      h3 {
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0 0 16px 0;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      
+      p {
+        color: #d1d5db;
+        font-size: 16px;
+        margin: 0 0 32px 0;
+        line-height: 1.5;
+        opacity: 0.9;
+      }
+      
+      .create-first-order-btn {
+        --background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --color: white;
+        --padding-start: 32px;
+        --padding-end: 32px;
+        --padding-top: 16px;
+        --padding-bottom: 16px;
+        font-weight: 700;
+        font-size: 16px;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+        border: none;
+        transition: all 0.3s ease;
+        border-radius: 12px !important;
+        
+        &:hover {
+          --background: linear-gradient(135deg, #059669 0%, #047857 100%);
+          box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+          transform: translateY(-2px);
+        }
+        
+        &:active {
+          transform: translateY(0);
+          box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+        }
+        
+        ion-icon {
+          font-size: 20px;
+        }
+        
+        // Forzar las esquinas redondeadas
+        &::part(native) {
+          border-radius: 12px !important;
+        }
+      }
+    }
+  }
+}
+
+// Modal de confirmación para eliminar
+.delete-confirmation-modal {
+  --height: auto;
+  --max-height: 90vh;
+  --border-radius: 20px;
+  
+  ion-header {
+    ion-toolbar.modal-header {
+      --background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      --color: white;
+      --border-radius: 20px 20px 0 0;
+      --min-height: 70px;
+      
+      .modal-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        
+        .title-icon {
+          font-size: 24px;
+          color: #fecaca;
+        }
+      }
+      
+      .close-btn {
+        --color: white;
+        --background: rgba(255, 255, 255, 0.1);
+        --border-radius: 50%;
+        --width: 40px;
+        --height: 40px;
+        
+        .close-icon {
+          font-size: 20px;
+        }
+        
+        &:hover {
+          --background: rgba(255, 255, 255, 0.2);
+        }
+      }
+    }
+  }
+  
+  ion-content.modal-content {
+    --background: #ffffff;
+    
+    .delete-confirmation-content {
+      padding: 0;
+      
+      // Icono principal de advertencia
+      .main-warning-icon {
+        text-align: center;
+        margin: 30px 0;
+        
+        .warning-circle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 100px;
+          height: 100px;
+          background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+          border: 4px solid #f59e0b;
+          border-radius: 50%;
+          box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3);
+          
+          .warning-icon {
+            font-size: 48px;
+            color: #d97706;
+          }
+        }
+      }
+      
+      // Título principal
+      .main-title {
+        text-align: center;
+        margin-bottom: 30px;
+        
+        h2 {
+          color: #1f2937;
+          font-size: 28px;
+          font-weight: 800;
+          margin: 0 0 8px 0;
+          background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        
+        .subtitle {
+          color: #6b7280;
+          font-size: 16px;
+          margin: 0;
+          font-weight: 500;
+        }
+      }
+      
+      // Código de la orden destacado
+      .order-code-section {
+        text-align: center;
+        margin-bottom: 30px;
+        
+        .order-code-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+          color: white;
+          padding: 16px 24px;
+          border-radius: 50px;
+          box-shadow: 0 8px 24px rgba(31, 41, 55, 0.3);
+          
+          .code-icon {
+            font-size: 20px;
+            color: #10b981;
+          }
+          
+          .code-text {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+          }
+        }
+      }
+      
+      // Mensaje de advertencia principal
+      .main-warning-message {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        border: 2px solid #fecaca;
+        border-radius: 16px;
+        padding: 24px;
+        margin: 0 20px 30px 20px;
+        text-align: left;
+        
+        .warning-triangle {
+          font-size: 24px;
+          color: #dc2626;
+          margin-bottom: 16px;
+          display: block;
+        }
+        
+        p {
+          margin: 0 0 16px 0;
+          color: #991b1b;
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 1.5;
+        }
+        
+        .warning-list {
+          margin: 0;
+          padding-left: 20px;
+          
+          li {
+            color: #7f1d1d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+      
+      // Información de la orden
+      .order-info-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 2px solid #e2e8f0;
+        border-radius: 16px;
+        margin: 0 20px 30px 20px;
+        overflow: hidden;
+        
+        .info-header {
+          background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+          color: white;
+          padding: 16px 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-weight: 600;
+          font-size: 16px;
+          
+          .info-icon {
+            font-size: 20px;
+            color: #93c5fd;
+          }
+        }
+        
+        .order-details {
+          padding: 20px;
+          
+          .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            
+            &:last-child {
+              border-bottom: none;
+            }
+            
+            .label {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              font-weight: 600;
+              color: #475569;
+              font-size: 14px;
+              
+              .detail-icon {
+                font-size: 16px;
+                color: #64748b;
+              }
+            }
+            
+            .value {
+              color: #1e293b;
+              font-size: 14px;
+              font-weight: 500;
+              
+              .status-chip {
+                --background: var(--ion-color-primary);
+                --color: white;
+              }
+            }
+          }
+        }
+      }
+      
+      // Restricciones de eliminación
+      .restrictions-info {
+        background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        border: 2px solid #a7f3d0;
+        border-radius: 16px;
+        padding: 20px;
+        margin: 0 20px 30px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        
+        .shield-icon {
+          font-size: 24px;
+          color: #059669;
+          margin-top: 2px;
+        }
+        
+        .restrictions-text {
+          flex: 1;
+          
+          p {
+            margin: 0 0 16px 0;
+            color: #065f46;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+          }
+          
+          .allowed-states {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            
+            ion-chip {
+              --background: #10b981;
+              --color: white;
+              font-size: 12px;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  ion-footer.modal-footer {
+    ion-toolbar {
+      --background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-top: 2px solid #e2e8f0;
+      --min-height: 80px;
+      
+      .modal-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: flex-end;
+        padding: 0 20px;
+        
+        .cancel-btn {
+          --border-color: #94a3b8;
+          --color: #475569;
+          --border-width: 2px;
+          --border-radius: 12px;
+          --padding-start: 24px;
+          --padding-end: 24px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          font-weight: 600;
+          
+          &:hover {
+            --background: #f1f5f9;
+          }
+          
+          ion-icon {
+            font-size: 18px;
+          }
+        }
+        
+        .delete-btn {
+          --background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+          --color: white;
+          --border-radius: 12px;
+          --padding-start: 24px;
+          --padding-end: 24px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          font-weight: 700;
+          box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+          
+          &:hover {
+            --background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            box-shadow: 0 12px 32px rgba(220, 38, 38, 0.4);
+          }
+          
+          &:disabled {
+            --background: #94a3b8;
+            opacity: 0.7;
+            box-shadow: none;
+          }
+          
+          ion-spinner {
+            width: 18px;
+            height: 18px;
+          }
+          
+          ion-icon {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+}
+
 // Ajustar el espaciado para el botón flotante
 ion-fab {
   margin-bottom: 80px; // Espacio para el footer
+}
+
+// Modal para cambiar estado de reparación
+.estado-reparacion-modal {
+  --max-height: 90vh;
+  --border-radius: 20px;
+  
+  ion-header {
+    ion-toolbar.modal-header {
+      --background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --color: white;
+      --border-radius: 20px 20px 0 0;
+      --min-height: 70px;
+      
+      .modal-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        
+        .title-icon {
+          font-size: 24px;
+          color: #93c5fd;
+        }
+      }
+      
+      .close-btn {
+        --color: white;
+        --background: rgba(255, 255, 255, 0.1);
+        --border-radius: 50%;
+        --width: 40px;
+        --height: 40px;
+        
+        .close-icon {
+          font-size: 20px;
+        }
+        
+        &:hover {
+          --background: rgba(255, 255, 255, 0.2);
+        }
+      }
+    }
+  }
+  
+  ion-content.modal-content {
+    --background: #ffffff;
+    
+    .estado-reparacion-content {
+      padding: 0;
+      
+      // Mensaje de ayuda
+      .help-message {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border: 1px solid #93c5fd;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        
+        .help-icon {
+          font-size: 20px;
+          color: #1d4ed8;
+          margin-top: 2px;
+          flex-shrink: 0;
+        }
+        
+        p {
+          margin: 0;
+          color: #1e40af;
+          font-size: 14px;
+          line-height: 1.5;
+          font-weight: 500;
+        }
+      }
+      
+      // Información de la orden
+      .order-info-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 2px solid #e2e8f0;
+        border-radius: 16px;
+        margin: 0 0 24px 0;
+        overflow: hidden;
+        
+        .info-header {
+          background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+          color: white;
+          padding: 16px 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-weight: 600;
+          font-size: 16px;
+          
+          .info-icon {
+            font-size: 20px;
+            color: #93c5fd;
+          }
+        }
+        
+        .order-details {
+          padding: 20px;
+          
+          .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            
+            &:last-child {
+              border-bottom: none;
+            }
+            
+            .label {
+              font-weight: 600;
+              color: #475569;
+              font-size: 14px;
+            }
+            
+            .value {
+              color: #1e293b;
+              font-size: 14px;
+              font-weight: 500;
+              
+              .status-chip {
+                --background: var(--ion-color-primary);
+                --color: white;
+              }
+            }
+          }
+        }
+      }
+      
+      // Selector de estado
+      .estado-selector {
+        margin-bottom: 24px;
+        
+        .selector-label {
+          display: block;
+          color: #374151;
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 12px;
+        }
+        
+        .estado-info {
+          margin-bottom: 12px;
+          
+          ion-note {
+            font-size: 14px;
+            font-weight: 500;
+            
+            strong {
+              color: #1e293b;
+            }
+          }
+        }
+        
+        .estado-select {
+          --background: #f8fafc;
+          --border: 2px solid #e2e8f0;
+          --border-radius: 12px;
+          color: #1e293b;
+          --placeholder-color: #64748b;
+          --padding-start: 16px;
+          --padding-end: 16px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          --font-size: 16px;
+          
+          &:focus-within {
+            --border-color: #3b82f6;
+            --background: #ffffff;
+          }
+          
+          // Estilos para opciones deshabilitadas
+          ion-select-option[disabled] {
+            --color: #9ca3af;
+            --background: #f3f4f6;
+            cursor: not-allowed;
+          }
+        }
+      }
+      
+      // Observaciones
+      .observaciones-section {
+        .observaciones-label {
+          display: block;
+          color: #374151;
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 12px;
+        }
+        
+        .observaciones-textarea {
+          --background: #f8fafc;
+          --border: 2px solid #e2e8f0;
+          --border-radius: 12px;
+          --color: #1e293b;
+          --placeholder-color: #64748b;
+          --padding-start: 16px;
+          --padding-end: 16px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          --font-size: 16px;
+          
+          &:focus-within {
+            --border-color: #3b82f6;
+            --background: #ffffff;
+          }
+        }
+      }
+    }
+  }
+  
+  ion-footer.modal-footer {
+    ion-toolbar {
+      --background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-top: 2px solid #e2e8f0;
+      --min-height: 80px;
+      
+      .modal-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: flex-end;
+        padding: 0 20px;
+        
+        .cancel-btn {
+          --border-color: #94a3b8;
+          --color: #475569;
+          --border-width: 2px;
+          --border-radius: 12px;
+          --padding-start: 24px;
+          --padding-end: 24px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          font-weight: 600;
+          
+          &:hover {
+            --background: #f1f5f9;
+          }
+          
+          ion-icon {
+            font-size: 18px;
+          }
+        }
+        
+        .change-btn {
+          --background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+          --color: white;
+          --border-radius: 12px;
+          --padding-start: 24px;
+          --padding-end: 24px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          font-weight: 700;
+          box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+          
+          &:hover {
+            --background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
+          }
+          
+          &:disabled {
+            --background: #94a3b8;
+            opacity: 0.7;
+            box-shadow: none;
+          }
+          
+          ion-spinner {
+            width: 18px;
+            height: 18px;
+          }
+          
+          ion-icon {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
 }
 
 // Animaciones

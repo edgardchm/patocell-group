@@ -6,6 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { HeaderComponent } from '../../components/header/header.component';
 import { OrdenesServicioService } from '../../services/ordenes-servicio.service';
+import { UtilsService } from '../../services/utils.service';
 import { 
   OrdenServicio, 
   EstadoOrden,
@@ -52,7 +53,8 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
   constructor(
     private ordenesService: OrdenesServicioService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private utilsService: UtilsService
   ) {}
 
   ngOnInit(): void {
@@ -76,9 +78,9 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
     this.ordenesService.obtenerOrdenPorId(this.ordenId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (orden) => {
-          this.orden = orden;
-          this.nuevoEstado = orden.estado;
+        next: (respuesta) => {
+          this.orden = respuesta.orden;
+          this.nuevoEstado = respuesta.orden.estado;
           this.loading = false;
         },
         error: (error) => {
@@ -97,7 +99,14 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.error = '';
 
-    this.ordenesService.cambiarEstadoOrden(this.orden.id!, this.nuevoEstado, this.observacionesEstado)
+    const ordenId = this.utilsService.getOrdenId(this.orden);
+    if (!ordenId) {
+      this.error = 'No se pudo identificar la orden';
+      this.loading = false;
+      return;
+    }
+    
+    this.ordenesService.cambiarEstadoOrden(ordenId, this.nuevoEstado, this.observacionesEstado)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (ordenActualizada) => {
@@ -117,7 +126,10 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
   // Navegación
   editarOrden(): void {
     if (this.orden) {
-      this.router.navigate(['/ordenes-servicio/editar', this.orden.id]);
+      const ordenId = this.utilsService.getOrdenId(this.orden);
+      if (ordenId) {
+        this.router.navigate(['/ordenes-servicio/editar', ordenId]);
+      }
     }
   }
 
@@ -174,12 +186,8 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
     });
   }
 
-  formatearMoneda(monto: number): string {
-    return new Intl.NumberFormat('es-CL', {
-      style: 'currency',
-      currency: 'CLP',
-      minimumFractionDigits: 0
-    }).format(monto);
+  formatearMoneda(monto: string | number): string {
+    return this.utilsService.toCurrencyString(monto);
   }
 
   // Getters para el template
@@ -200,7 +208,9 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
 
   get saldoPendiente(): number {
     if (!this.orden) return 0;
-    return this.orden.total - this.orden.anticipo;
+    const total = this.utilsService.toNumber(this.orden.total);
+    const anticipo = this.utilsService.toNumber(this.orden.anticipo);
+    return total - anticipo;
   }
 
   private mostrarMensajeExito(mensaje: string): void {

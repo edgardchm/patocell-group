@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, ToastController } from '@ionic/angular';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { HeaderComponent } from '../../components/header/header.component';
@@ -12,9 +12,11 @@ import {
   Repuesto, 
   Usuario, 
   VerificacionEquipo,
+  VerificacionEquipoAPI,
   Falla,
   RepuestoOrden,
-  EstadoOrden 
+  EstadoOrden,
+  RespuestaOrdenCompleta
 } from '../../models/orden-servicio.model';
 
 @Component({
@@ -63,7 +65,8 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private ordenesService: OrdenesServicioService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toastController: ToastController
   ) {
     this.ordenForm = this.fb.group({
       codigo_orden: ['', Validators.required],
@@ -102,6 +105,13 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
         codigo_orden: this.ordenesService.generarCodigoOrden(),
         fecha_ingreso: new Date().toISOString().split('T')[0]
       });
+    } else {
+      // En modo edición, solo establecer la fecha actual si no hay fecha
+      if (!this.ordenForm.get('fecha_ingreso')?.value) {
+        this.ordenForm.patchValue({
+          fecha_ingreso: new Date().toISOString().split('T')[0]
+        });
+      }
     }
 
     // Escuchar cambios en costo de reparación y anticipo para calcular total
@@ -115,19 +125,28 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   }
 
   private cargarDatosMaestros(): void {
-    this.ordenesService.cargarDatosMaestros();
+    this.loading = true;
     
-    this.ordenesService.marcas$.pipe(takeUntil(this.destroy$)).subscribe(marcas => {
-      this.marcas = marcas;
-    });
-    
-    this.ordenesService.repuestos$.pipe(takeUntil(this.destroy$)).subscribe(repuestos => {
-      this.repuestos = repuestos;
-    });
-    
-    this.ordenesService.tecnicos$.pipe(takeUntil(this.destroy$)).subscribe(tecnicos => {
-      this.tecnicos = tecnicos;
-    });
+    this.ordenesService.precargarDatosMaestros()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (datos) => {
+          this.marcas = datos.marcas;
+          this.repuestos = datos.repuestos;
+          this.tecnicos = datos.tecnicos;
+          this.loading = false;
+          console.log('✅ Datos maestros precargados:', {
+            marcas: datos.marcas.length,
+            repuestos: datos.repuestos.length,
+            tecnicos: datos.tecnicos.length
+          });
+        },
+        error: (error) => {
+          console.error('❌ Error al cargar datos maestros:', error);
+          this.error = 'Error al cargar datos maestros';
+          this.loading = false;
+        }
+      });
   }
 
   private cargarOrdenSiEdicion(): void {
@@ -136,52 +155,126 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
     if (this.ordenId) {
       this.isEditMode = true;
       this.loading = true;
+      console.log('🔄 Cargando orden para editar, ID:', this.ordenId);
       
       this.ordenesService.obtenerOrdenPorId(this.ordenId)
         .pipe(takeUntil(this.destroy$))
         .subscribe({
-          next: (orden) => {
-            this.cargarOrdenEnFormulario(orden);
+          next: (respuesta) => {
+            console.log('✅ Respuesta completa de la API:', respuesta);
+            this.cargarOrdenEnFormulario(respuesta);
             this.loading = false;
           },
           error: (error) => {
+            console.error('❌ Error al cargar la orden:', error);
             this.error = error.message || 'Error al cargar la orden';
             this.loading = false;
           }
         });
+    } else {
+      console.log('📝 Modo creación - no hay ID de orden');
     }
   }
 
-  private cargarOrdenEnFormulario(orden: OrdenServicio): void {
+  private cargarOrdenEnFormulario(respuesta: RespuestaOrdenCompleta): void {
+    console.log('🔄 Cargando respuesta completa en formulario:', respuesta);
+    
+    const orden = respuesta.orden;
+    
+    // Cargar datos básicos del formulario
     this.ordenForm.patchValue({
-      codigo_orden: orden.codigo_orden,
-      fecha_ingreso: orden.fecha_ingreso.split('T')[0],
-      cliente_nombre: orden.cliente_nombre,
-      cliente_telefono: orden.cliente_telefono,
-      cliente_correo: orden.cliente_correo,
-      marca: orden.marca,
-      modelo: orden.modelo,
-      tipo_equipo: orden.tipo_equipo,
-      estado_equipo: orden.estado_equipo,
-      diagnostico: orden.diagnostico,
-      costo_reparacion: orden.costo_reparacion,
-      anticipo: orden.anticipo,
-      tecnico_id: orden.tecnico_id,
-      observaciones: orden.observaciones,
-      fecha_entrega_estimada: orden.fecha_entrega_estimada?.split('T')[0]
+      codigo_orden: orden.codigo_orden || '',
+      fecha_ingreso: orden.fecha_ingreso ? orden.fecha_ingreso.split('T')[0] : '',
+      cliente_nombre: orden.cliente_nombre || orden.cliente || '',
+      cliente_telefono: orden.cliente_telefono || '',
+      cliente_correo: orden.cliente_correo || '',
+      marca: orden.marca || orden.marca_nombre || '',
+      modelo: orden.modelo || '',
+      tipo_equipo: orden.tipo_equipo || orden.tipo_equipo_nombre || '',
+      estado_equipo: orden.estado_equipo || '',
+      diagnostico: orden.diagnostico || '',
+      costo_reparacion: orden.costo_reparacion || 0,
+      anticipo: orden.anticipo || 0,
+      tecnico_id: orden.tecnico_id || '',
+      observaciones: orden.observaciones || '',
+      fecha_entrega_estimada: orden.fecha_entrega_estimada ? orden.fecha_entrega_estimada.split('T')[0] : ''
     });
 
-    if (orden.verificaciones) {
-      this.verificaciones = [...orden.verificaciones];
+    // Cargar verificaciones del equipo desde la respuesta
+    if (respuesta.verificaciones && respuesta.verificaciones.length > 0) {
+      this.verificaciones = this.mapearVerificaciones(respuesta.verificaciones);
+      console.log('✅ Verificaciones cargadas:', this.verificaciones.length);
+    } else {
+      console.log('ℹ️ No hay verificaciones para cargar');
     }
     
-    if (orden.fallas) {
-      this.fallas = [...orden.fallas];
+    // Cargar fallas reportadas desde la respuesta
+    if (respuesta.fallas && respuesta.fallas.length > 0) {
+      this.fallas = this.mapearFallas(respuesta.fallas);
+      console.log('✅ Fallas cargadas:', this.fallas.length);
+    } else {
+      console.log('ℹ️ No hay fallas para cargar');
     }
     
-    if (orden.repuestos) {
-      this.repuestosUtilizados = [...orden.repuestos];
+    // Cargar repuestos utilizados desde la respuesta
+    if (respuesta.repuestos && respuesta.repuestos.length > 0) {
+      this.repuestosUtilizados = [...respuesta.repuestos];
+      console.log('✅ Repuestos cargados:', this.repuestosUtilizados.length);
+    } else {
+      console.log('ℹ️ No hay repuestos para cargar');
     }
+
+    // Cargar fotos si existen
+    if (respuesta.fotos && respuesta.fotos.length > 0) {
+      // Aquí podrías implementar la carga de fotos
+      console.log('✅ Fotos disponibles:', respuesta.fotos.length);
+    }
+
+    console.log('✅ Formulario cargado completamente');
+  }
+
+  /**
+   * Mapea las verificaciones de la API al formato del formulario
+   */
+  private mapearVerificaciones(verificacionesAPI: VerificacionEquipoAPI[]): VerificacionEquipo[] {
+    // Crear verificaciones estándar basadas en la primera verificación de la API
+    if (verificacionesAPI.length > 0) {
+      const primeraVerificacion = verificacionesAPI[0];
+      return [
+        { tipo: 'Enciende', estado: primeraVerificacion.enciende, observaciones: '' },
+        { tipo: 'Bandeja SIM', estado: primeraVerificacion.bandeja_sim, observaciones: '' },
+        { tipo: 'Golpes visibles', estado: primeraVerificacion.golpes, observaciones: '' },
+        { tipo: 'Humedad', estado: primeraVerificacion.humedad, observaciones: '' },
+        { tipo: 'Altavoz', estado: primeraVerificacion.altavoz, observaciones: '' },
+        { tipo: 'Micrófono', estado: primeraVerificacion.microfono, observaciones: '' },
+        { tipo: 'Auricular', estado: primeraVerificacion.auricular, observaciones: '' },
+        { tipo: 'Otros', estado: primeraVerificacion.otros, observaciones: '' }
+      ];
+    }
+    
+    // Si no hay verificaciones, usar las por defecto
+    return [
+      { tipo: 'Enciende', estado: false, observaciones: '' },
+      { tipo: 'Bandeja SIM', estado: false, observaciones: '' },
+      { tipo: 'Golpes visibles', estado: false, observaciones: '' },
+      { tipo: 'Humedad', estado: false, observaciones: '' },
+      { tipo: 'Altavoz', estado: false, observaciones: '' },
+      { tipo: 'Micrófono', estado: false, observaciones: '' },
+      { tipo: 'Auricular', estado: false, observaciones: '' },
+      { tipo: 'Otros', estado: false, observaciones: '' }
+    ];
+  }
+
+  /**
+   * Mapea las fallas de la API al formato del formulario
+   */
+  private mapearFallas(fallasAPI: any[]): Falla[] {
+    return fallasAPI.map(falla => ({
+      id: falla.id,
+      descripcion: falla.descripcion || '',
+      prioridad: 'MEDIA' as const, // Valor por defecto si no viene en la API
+      estado: 'PENDIENTE' as const // Valor por defecto si no viene en la API
+    }));
   }
 
   // Gestión de verificaciones
@@ -287,7 +380,12 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
 
   // Envío del formulario
   async onSubmit(): Promise<void> {
+    console.log('🔄 Enviando formulario...');
+    console.log('Modo edición:', this.isEditMode);
+    console.log('ID de orden:', this.ordenId);
+    
     if (!this.validarFormulario()) {
+      console.log('❌ Formulario no válido');
       return;
     }
 
@@ -296,13 +394,17 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
 
     try {
       const ordenData = this.prepararDatosOrden();
+      console.log('📦 Datos de orden preparados:', ordenData);
       
       if (this.isEditMode && this.ordenId) {
+        console.log('✏️ Actualizando orden existente...');
         await this.actualizarOrden(ordenData);
       } else {
+        console.log('🆕 Creando nueva orden...');
         await this.crearOrden(ordenData);
       }
     } catch (error: any) {
+      console.error('❌ Error al procesar la orden:', error);
       this.error = error.message || 'Error al procesar la orden';
       this.loading = false;
     }
@@ -311,14 +413,28 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   private prepararDatosOrden(): OrdenServicio {
     const formValue = this.ordenForm.value;
     
-    return {
+    // Preparar datos de la orden
+    const ordenData: OrdenServicio = {
       ...formValue,
       estado: 'PENDIENTE' as EstadoOrden,
-      verificaciones: this.verificaciones,
-      fallas: this.fallas,
-      repuestos: this.repuestosUtilizados,
       total: this.calcularTotalOrden()
     };
+
+    // Agregar datos relacionados
+    if (this.verificaciones.length > 0) {
+      ordenData.verificaciones = this.verificaciones;
+    }
+    
+    if (this.fallas.length > 0) {
+      ordenData.fallas = this.fallas;
+    }
+    
+    if (this.repuestosUtilizados.length > 0) {
+      ordenData.repuestos = this.repuestosUtilizados;
+    }
+
+    console.log('📦 Datos de orden preparados:', ordenData);
+    return ordenData;
   }
 
   private calcularTotalOrden(): number {
@@ -344,26 +460,55 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   }
 
   private async actualizarOrden(ordenData: Partial<OrdenServicio>): Promise<void> {
-    if (!this.ordenId) return;
+    if (!this.ordenId) {
+      console.error('❌ No hay ID de orden para actualizar');
+      return;
+    }
+    
+    console.log('🔄 Actualizando orden ID:', this.ordenId);
+    console.log('📦 Datos a actualizar:', ordenData);
     
     this.ordenesService.actualizarOrden(this.ordenId, ordenData)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (ordenActualizada) => {
+          console.log('✅ Orden actualizada exitosamente:', ordenActualizada);
+          
+          // Actualizar en el estado local
           this.ordenesService.actualizarOrdenLocal(ordenActualizada);
+          
+          // Mostrar mensaje de éxito
           this.mostrarMensajeExito('Orden actualizada exitosamente');
+          
+          // Navegar de vuelta a la lista
           this.router.navigate(['/ordenes-servicio']);
         },
         error: (error) => {
+          console.error('❌ Error al actualizar la orden:', error);
           this.error = error.message || 'Error al actualizar la orden';
           this.loading = false;
         }
       });
   }
 
-  private mostrarMensajeExito(mensaje: string): void {
-    // Aquí podrías implementar un toast o notificación
-    console.log(mensaje);
+  private async mostrarMensajeExito(mensaje: string): Promise<void> {
+    try {
+      const toast = await this.toastController.create({
+        message: mensaje,
+        duration: 3000,
+        color: 'success',
+        position: 'top',
+        buttons: [
+          {
+            icon: 'checkmark-circle',
+            side: 'start'
+          }
+        ]
+      });
+      await toast.present();
+    } catch (error) {
+      console.log('Mensaje de éxito:', mensaje);
+    }
   }
 
   // Navegación

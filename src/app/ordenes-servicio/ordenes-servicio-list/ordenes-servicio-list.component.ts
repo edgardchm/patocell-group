@@ -6,6 +6,8 @@ import { Router } from '@angular/router';
 import { Subject, takeUntil, debounceTime, distinctUntilChanged } from 'rxjs';
 import { HeaderComponent } from '../../components/header/header.component';
 import { OrdenesServicioService } from '../../services/ordenes-servicio.service';
+import { ToastController } from '@ionic/angular';
+import { UtilsService } from '../../services/utils.service';
 import { 
   OrdenServicio, 
   FiltroOrdenes, 
@@ -39,12 +41,35 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   terminoBusqueda = '';
   filtrosExpandidos = false;
   
+  // Variables para el modal de eliminación
+  mostrarModalEliminacion = false;
+  ordenAEliminar: OrdenServicio | null = null;
+  eliminando = false;
+  
+  // Variables para el modal de estado de reparación
+  mostrarModalEstadoReparacion = false;
+  ordenEstadoReparacion: OrdenServicio | null = null;
+  nuevoEstadoReparacion: string = '';
+  observacionesEstado: string = '';
+  cambiandoEstado = false;
+  
+  // Estados de reparación disponibles
+  estadosReparacionDisponibles = [
+    { valor: 'PENDIENTE', nombre: 'Pendiente' },
+    { valor: 'EN_PROCESO', nombre: 'En Proceso' },
+    { valor: 'RESUELTA', nombre: 'Resuelta' },
+    { valor: 'CANCELADA', nombre: 'Cancelada' },
+    { valor: 'SUSPENDIDA', nombre: 'Suspendida' }
+  ];
+  
   private destroy$ = new Subject<void>();
   private searchSubject = new Subject<string>();
 
   constructor(
     private ordenesService: OrdenesServicioService,
-    private router: Router
+    private router: Router,
+    private toastController: ToastController,
+    private utilsService: UtilsService
   ) {
     // Configurar búsqueda con debounce
     this.searchSubject
@@ -61,6 +86,9 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    console.log('=== ngOnInit EJECUTADO ===');
+    console.log('Estados disponibles inicial:', this.estadosReparacionDisponibles);
+    
     // Inicializar valores por defecto
     this.ordenes = [];
     this.totalElementos = 0;
@@ -98,8 +126,6 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (respuesta: any) => {
-          console.log('Respuesta de la API:', respuesta);
-          
           try {
             // Manejar diferentes formatos de respuesta
             if (respuesta && Array.isArray(respuesta)) {
@@ -119,7 +145,6 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
               this.totalPaginas = respuesta.pagination?.pages || 1;
             } else {
               // Respuesta inesperada
-              console.warn('Formato de respuesta inesperado:', respuesta);
               this.ordenes = [];
               this.totalElementos = 0;
               this.totalPaginas = 1;
@@ -135,7 +160,6 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
             }
             
           } catch (error) {
-            console.error('Error al procesar respuesta:', error);
             this.ordenes = [];
             this.totalElementos = 0;
             this.totalPaginas = 1;
@@ -145,7 +169,6 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
           this.loading = false;
         },
         error: (error) => {
-          console.error('Error al cargar órdenes:', error);
           this.error = error.message || 'Error al cargar las órdenes';
           this.loading = false;
           this.ordenes = [];
@@ -183,16 +206,13 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
     this.router.navigate(['/ordenes-servicio/nueva']);
   }
 
-  navegarADetalleOrden(id: number): void {
-    this.router.navigate(['/ordenes-servicio', id]);
-  }
-
   editarOrden(id: number): void {
     this.router.navigate(['/ordenes-servicio/editar', id]);
   }
 
   cambiarEstadoOrden(orden: OrdenServicio, nuevoEstado: EstadoOrden): void {
-    this.ordenesService.cambiarEstadoOrden(orden.id!, nuevoEstado)
+    const ordenId = this.getOrdenId(orden);
+    this.ordenesService.cambiarEstadoOrden(ordenId, nuevoEstado)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (ordenActualizada) => {
@@ -205,21 +225,7 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
       });
   }
 
-  eliminarOrden(id: number): void {
-    if (confirm('¿Estás seguro de que quieres eliminar esta orden?')) {
-      this.ordenesService.eliminarOrden(id)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe({
-          next: () => {
-            this.ordenesService.eliminarOrdenLocal(id);
-            this.cargarOrdenes();
-          },
-          error: (error) => {
-            this.error = error.message || 'Error al eliminar la orden';
-          }
-        });
-    }
-  }
+
 
   obtenerNombreEstado(estado: EstadoOrden): string {
     if (!estado) return 'Sin estado';
@@ -261,23 +267,12 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
     }
   }
 
-  formatearMoneda(monto: number): string {
-    if (monto === null || monto === undefined || isNaN(monto)) return 'Sin precio';
-    
-    try {
-      return new Intl.NumberFormat('es-CL', {
-        style: 'currency',
-        currency: 'CLP',
-        minimumFractionDigits: 0
-      }).format(monto);
-    } catch (error) {
-      console.error('Error al formatear moneda:', error);
-      return 'Error en precio';
-    }
+  formatearMoneda(monto: string | number): string {
+    return this.utilsService.toCurrencyString(monto);
   }
 
   trackByOrdenId(index: number, orden: OrdenServicio): number {
-    return orden.id || index;
+    return this.getOrdenId(orden) || index;
   }
 
   toggleFiltros(): void {
@@ -287,7 +282,7 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   presentEstadoOptions(orden: OrdenServicio): void {
     // Aquí podrías implementar un modal o action sheet para cambiar el estado
     // Por ahora, navegamos al detalle donde se puede cambiar el estado
-    this.navegarADetalleOrden(orden.id!);
+    this.navegarADetalleOrden(this.getOrdenId(orden));
   }
 
   buscarOrdenes(): void {
@@ -307,7 +302,171 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   }
 
   navegarAEditarOrden(id: number): void {
-    this.router.navigate(['/ordenes-servicio/editar', id]);
+    console.log('=== DEBUGGING NAVEGACIÓN ===');
+    console.log('ID recibido:', id);
+    console.log('Tipo de ID:', typeof id);
+    console.log('ID es válido:', !!id);
+    
+    if (id && id > 0) {
+      console.log('Navegando a editar orden ID:', id);
+      this.router.navigate(['/ordenes-servicio/editar', id]);
+    } else {
+      console.error('ID de orden no válido para editar:', id);
+      alert(`ID de orden no válido: ${id}`);
+    }
+  }
+
+  // Métodos helper para obtener IDs
+  getOrdenId(orden: OrdenServicio): number {
+    console.log('=== DEBUGGING getOrdenId ===');
+    console.log('Orden completa:', orden);
+    console.log('orden.id:', orden.id);
+    console.log('orden.id_orden:', orden.id_orden);
+    
+    // Intentar obtener el ID de diferentes maneras
+    let id = orden.id_orden || orden.id;
+    
+    console.log('ID final obtenido:', id);
+    console.log('Tipo de ID:', typeof id);
+    
+    // Si no hay ID válido, lanzar error
+    if (!id) {
+      console.error('No se pudo obtener ID válido para la orden:', orden.codigo_orden);
+      throw new Error(`No se pudo obtener ID válido para la orden: ${orden.codigo_orden}`);
+    }
+    
+    return id;
+  }
+
+  navegarADetalleOrden(id: number): void {
+    if (id) {
+      // Navegar a la pantalla de editar pero en modo solo lectura
+      this.router.navigate(['/ordenes-servicio/editar', id], { 
+        queryParams: { modo: 'ver' } 
+      });
+    } else {
+      console.error('ID de orden no válido para ver detalle');
+    }
+  }
+
+  /**
+   * Abre el modal de confirmación para eliminar una orden
+   */
+  confirmarEliminacion(orden: OrdenServicio): void {
+    // Validar si la orden se puede eliminar
+    if (orden.estado === 'ENTREGADO') {
+      this.mostrarError('No se puede eliminar una orden que ya ha sido entregada');
+      return;
+    }
+    
+    if (orden.estado === 'CANCELADO') {
+      this.mostrarError('No se puede eliminar una orden cancelada');
+      return;
+    }
+    
+    this.ordenAEliminar = orden;
+    this.mostrarModalEliminacion = true;
+  }
+
+  /**
+   * Cancela la eliminación y cierra el modal
+   */
+  cancelarEliminacion(): void {
+    this.mostrarModalEliminacion = false;
+    this.ordenAEliminar = null;
+    this.eliminando = false;
+  }
+
+  /**
+   * Ejecuta la eliminación de la orden
+   */
+  eliminarOrden(): void {
+    const ordenId = this.utilsService.getOrdenId(this.ordenAEliminar);
+    if (!ordenId) {
+      this.mostrarError('Error: No se pudo identificar la orden a eliminar');
+      return;
+    }
+
+    this.eliminando = true;
+    this.error = '';
+
+    this.ordenesService.eliminarOrden(ordenId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          // Eliminar la orden de la lista local
+          this.ordenes = this.ordenes.filter(orden => this.utilsService.getOrdenId(orden) !== ordenId);
+          
+          // Actualizar contadores
+          this.totalElementos = Math.max(0, this.totalElementos - 1);
+          
+          // Si la página actual está vacía y no es la primera, ir a la página anterior
+          if (this.ordenes.length === 0 && this.paginaActual > 1) {
+            this.paginaActual = Math.max(1, this.paginaActual - 1);
+            this.cargarOrdenes();
+          }
+          
+          // Guardar el código antes de limpiar la variable
+          const codigoOrden = this.ordenAEliminar?.codigo_orden || 'Sin código';
+          
+          // Cerrar modal y mostrar mensaje de éxito
+          this.mostrarModalEliminacion = false;
+          this.ordenAEliminar = null;
+          this.eliminando = false;
+          
+          // Mostrar mensaje de éxito
+          this.mostrarExito(`Orden ${codigoOrden} eliminada correctamente`);
+        },
+        error: (error) => {
+          this.error = error.message || 'Error al eliminar la orden';
+          this.eliminando = false;
+          
+          // Cerrar modal en caso de error
+          this.mostrarModalEliminacion = false;
+          this.ordenAEliminar = null;
+          
+          // Mostrar mensaje de error
+          this.mostrarError('Error al eliminar la orden: ' + (error.message || 'Error desconocido'));
+        }
+      });
+  }
+
+  /**
+   * Muestra una notificación de éxito
+   */
+  private async mostrarExito(mensaje: string): Promise<void> {
+    const toast = await this.toastController.create({
+      message: mensaje,
+      duration: 3000,
+      color: 'success',
+      position: 'top',
+      buttons: [
+        {
+          icon: 'checkmark-circle',
+          side: 'start'
+        }
+      ]
+    });
+    toast.present();
+  }
+
+  /**
+   * Muestra una notificación de error
+   */
+  private async mostrarError(mensaje: string): Promise<void> {
+    const toast = await this.toastController.create({
+      message: mensaje,
+      duration: 5000,
+      color: 'danger',
+      position: 'top',
+      buttons: [
+        {
+          icon: 'alert-circle',
+          side: 'start'
+        }
+      ]
+    });
+    toast.present();
   }
 
   obtenerPaginas(): number[] {
@@ -321,4 +480,150 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
     
     return paginas;
   }
+
+  /**
+   * Abre el modal para cambiar el estado de reparación
+   */
+  abrirModalEstadoReparacion(orden: OrdenServicio): void {
+    console.log('=== ABRIENDO MODAL ESTADO REPARACIÓN ===');
+    console.log('Orden recibida:', orden);
+    console.log('Estados disponibles:', this.estadosReparacionDisponibles);
+    
+    this.ordenEstadoReparacion = orden;
+    this.nuevoEstadoReparacion = ''; // No preseleccionar el estado actual
+    this.observacionesEstado = '';
+    this.mostrarModalEstadoReparacion = true;
+    
+    console.log('Variables del modal:');
+    console.log('- ordenEstadoReparacion:', this.ordenEstadoReparacion);
+    console.log('- nuevoEstadoReparacion:', this.nuevoEstadoReparacion);
+    console.log('- mostrarModalEstadoReparacion:', this.mostrarModalEstadoReparacion);
+    
+    // Forzar detección de cambios
+    setTimeout(() => {
+      console.log('Valor después de timeout:', this.nuevoEstadoReparacion);
+    }, 100);
+  }
+
+  /**
+   * Cierra el modal de estado de reparación
+   */
+  cerrarModalEstadoReparacion(): void {
+    console.log('=== CERRANDO MODAL ESTADO REPARACIÓN ===');
+    this.mostrarModalEstadoReparacion = false;
+    this.ordenEstadoReparacion = null;
+    this.nuevoEstadoReparacion = '';
+    this.observacionesEstado = '';
+    this.cambiandoEstado = false;
+  }
+
+  /**
+   * Cambia el estado de reparación de la orden
+   */
+  cambiarEstadoReparacion(): void {
+    if (!this.ordenEstadoReparacion || !this.nuevoEstadoReparacion) {
+      this.mostrarError('Selecciona un nuevo estado');
+      return;
+    }
+
+    if (this.nuevoEstadoReparacion === this.ordenEstadoReparacion.estado_reparacion) {
+      this.mostrarError('El estado seleccionado es el mismo que el actual');
+      return;
+    }
+
+    if (this.nuevoEstadoReparacion === '') {
+      this.mostrarError('Debes seleccionar un nuevo estado');
+      return;
+    }
+
+    this.cambiandoEstado = true;
+    const ordenId = this.getOrdenId(this.ordenEstadoReparacion);
+
+    this.ordenesService.cambiarEstadoReparacion(ordenId, this.nuevoEstadoReparacion, this.observacionesEstado)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (ordenActualizada: Partial<OrdenServicio>) => {
+          // Actualizar la orden local
+          const index = this.ordenes.findIndex(o => this.getOrdenId(o) === ordenId);
+          if (index !== -1) {
+            this.ordenes[index] = { ...this.ordenes[index], ...ordenActualizada };
+          }
+          
+          this.mostrarExito(`Estado de reparación cambiado a: ${this.nuevoEstadoReparacion}`);
+          this.cerrarModalEstadoReparacion();
+          this.cargarOrdenes(); // Recargar para obtener datos actualizados
+        },
+        error: (error: any) => {
+          this.cambiandoEstado = false;
+          this.mostrarError('Error al cambiar el estado: ' + (error.message || 'Error desconocido'));
+        }
+      });
+  }
+
+  /**
+   * Obtiene el color del badge para el estado de reparación
+   */
+  obtenerColorEstadoReparacion(estado: string | undefined): string {
+    if (!estado) return 'medium';
+    
+    switch (estado.toUpperCase()) {
+      case 'PENDIENTE':
+        return 'warning';
+      case 'EN_PROCESO':
+        return 'primary';
+      case 'RESUELTA':
+        return 'success';
+      case 'CANCELADA':
+        return 'danger';
+      case 'SUSPENDIDA':
+        return 'tertiary';
+      default:
+        return 'medium';
+    }
+  }
+
+  /**
+   * Compara estados para el ion-select
+   */
+  compareEstados(estado1: string, estado2: string): boolean {
+    return estado1 === estado2;
+  }
+
+  /**
+   * Abre WhatsApp para contactar al cliente
+   */
+  contactarWhatsApp(orden: OrdenServicio): void {
+    const telefono = orden.cliente_telefono;
+    const nombreCliente = orden.cliente || orden.cliente_nombre || 'Cliente';
+    
+    if (!telefono) {
+      this.mostrarError('No hay número de teléfono disponible para este cliente');
+      return;
+    }
+
+    // Limpiar el número de teléfono (remover espacios, guiones, etc.)
+    const numeroLimpio = telefono.replace(/[\s\-\(\)]/g, '');
+    
+    // Agregar código de país si no lo tiene (asumiendo Chile +56)
+    let numeroWhatsApp = numeroLimpio;
+    if (!numeroWhatsApp.startsWith('+') && !numeroWhatsApp.startsWith('56')) {
+      numeroWhatsApp = '+56' + numeroLimpio;
+    } else if (numeroWhatsApp.startsWith('56') && !numeroWhatsApp.startsWith('+')) {
+      numeroWhatsApp = '+' + numeroWhatsApp;
+    }
+
+    // Crear mensaje predeterminado
+    const mensaje = `Hola ${nombreCliente}, te contacto desde Patocell Group sobre tu orden de servicio ${orden.codigo_orden}.`;
+    
+    // Crear URL de WhatsApp
+    const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+    
+    // Abrir WhatsApp en nueva pestaña
+    window.open(urlWhatsApp, '_blank');
+    
+    // Mostrar mensaje de confirmación
+    this.mostrarExito(`WhatsApp abierto para ${nombreCliente}`);
+  }
+
+
 }

@@ -144,32 +144,52 @@
 // Sección de fallas
 .failures-section {
   .failure-item {
-    background: rgba(55, 65, 81, 0.3);
+    background: linear-gradient(135deg, rgba(55, 65, 81, 0.4) 0%, rgba(75, 85, 99, 0.3) 100%);
     border: 1px solid #4b5563;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: #6b7280;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
     
     .failure-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(75, 85, 99, 0.5);
       
-      h4 {
-        color: white;
-        font-size: 16px;
-        font-weight: 600;
-        margin: 0;
+      .failure-title {
+        h4 {
+          color: white;
+          font-size: 18px;
+          font-weight: 700;
+          margin: 0;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
       }
       
       .remove-failure-btn {
         --color: #ef4444;
-        --background: transparent;
+        --background: rgba(239, 68, 68, 0.1);
+        --border-radius: 8px;
         --padding-start: 8px;
         --padding-end: 8px;
-        min-width: 32px;
-        height: 32px;
+        min-width: 36px;
+        height: 36px;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          --background: rgba(239, 68, 68, 0.2);
+          transform: scale(1.1);
+        }
         
         ion-icon {
           font-size: 18px;
@@ -180,11 +200,11 @@
     .failure-form {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 20px;
       
       @media (max-width: 768px) {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 16px;
       }
       
       .form-group {
