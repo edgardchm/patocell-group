@@ -25,6 +25,18 @@ export const API_CONFIG = {
     USUARIOS: '/usuarios',
   },
 
+  // Endpoints de productos
+  PRODUCTOS: {
+    LISTA: '/productos',
+    OBTENER: (id: number) => `/productos/${id}`,
+    CREAR: '/productos',
+    ACTUALIZAR: (id: number) => `/productos/${id}`,
+    ELIMINAR: (id: number) => `/productos/${id}`,
+    ACTUALIZAR_STOCK: (id: number) => `/productos/${id}/stock`,
+    BUSCAR: (busqueda: string) => `/productos/buscar/${busqueda}`,
+    TOTAL: '/productos/total',
+  },
+
   // Endpoints de órdenes de servicio
   ORDENES_SERVICIO: {
     LISTA: '/ordenes-servicio',

@@ -56,7 +56,7 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   // Estados de reparación disponibles
   estadosReparacionDisponibles = [
     { valor: 'PENDIENTE', nombre: 'Pendiente' },
-    { valor: 'EN_PROCESO', nombre: 'En Proceso' },
+    { valor: 'EN PROCESO', nombre: 'En Proceso' },
     { valor: 'RESUELTA', nombre: 'Resuelta' },
     { valor: 'CANCELADA', nombre: 'Cancelada' },
     { valor: 'SUSPENDIDA', nombre: 'Suspendida' }
@@ -583,6 +583,28 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   }
 
   /**
+   * Obtiene el nombre del estado de reparación en español
+   */
+  obtenerNombreEstadoReparacion(estado: string | undefined): string {
+    if (!estado) return 'Sin estado';
+    
+    switch (estado.toUpperCase()) {
+      case 'PENDIENTE':
+        return 'Pendiente';
+      case 'EN PROCESO':
+        return 'En Proceso';
+      case 'RESUELTA':
+        return 'Resuelta';
+      case 'CANCELADA':
+        return 'Cancelada';
+      case 'SUSPENDIDA':
+        return 'Suspendida';
+      default:
+        return estado;
+    }
+  }
+
+  /**
    * Compara estados para el ion-select
    */
   compareEstados(estado1: string, estado2: string): boolean {
@@ -613,7 +635,10 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
     }
 
     // Crear mensaje predeterminado
-    const mensaje = `Hola ${nombreCliente}, te contacto desde Patocell Group sobre tu orden de servicio ${orden.codigo_orden}.`;
+    const mensaje = `Estimad@ ${nombreCliente}, nos comunicamos con usted de parte de *PATOCELL GROUP*, para indicarle que la reparación 🔧 con el número de orden: #${orden.codigo_orden} se encuentra en estado: *${orden.estado_reparacion}*
+
+⚠️ *NOTA:* _Debe presentar la orden de trabajo física para retirar su equipo._
+_Gracias por su comprensión!_`;
     
     // Crear URL de WhatsApp
     const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;

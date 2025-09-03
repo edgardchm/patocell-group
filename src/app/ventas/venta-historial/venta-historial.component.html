@@ -1,3 +1,353 @@
-<p>
-  venta-historial works!
-</p>
+<app-header title="Historial de Ventas"></app-header>
+
+<ion-content [fullscreen]="false" class="ion-safe-area-top">
+  
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando historial de ventas...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-card color="danger">
+      <ion-card-content>
+        <ion-icon name="alert-circle"></ion-icon>
+        <p>{{ error }}</p>
+        <ion-button fill="outline" (click)="cargarHistorialVentas()">
+          <ion-icon name="refresh" slot="start"></ion-icon>
+          Reintentar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Contenido principal cuando hay datos -->
+  <div *ngIf="!loading && !error && historial">
+    
+    <!-- Sección de estadísticas generales -->
+    <div class="stats-section">
+      <ion-card class="stats-card">
+        <ion-card-header>
+          <ion-card-title class="stats-title">
+            <ion-icon name="analytics" slot="start"></ion-icon>
+            Resumen General
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">{{ estadisticas.total_ventas }}</div>
+              <div class="stat-label">Total Ventas</div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-value">{{ formatearMoneda(estadisticas.total_ingresos) }}</div>
+              <div class="stat-label">Total Ingresos</div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-value">{{ formatearMoneda(estadisticas.promedio_venta) }}</div>
+              <div class="stat-label">Promedio por Venta</div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-value">{{ estadisticas.total_vendedores }}</div>
+              <div class="stat-label">Vendedores</div>
+            </div>
+          </div>
+          
+          <div class="stats-range">
+            <div class="range-item">
+              <span class="range-label">Venta Mínima:</span>
+              <span class="range-value">{{ formatearMoneda(estadisticas.venta_minima) }}</span>
+            </div>
+            <div class="range-item">
+              <span class="range-label">Venta Máxima:</span>
+              <span class="range-value">{{ formatearMoneda(estadisticas.venta_maxima) }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Sección de filtros -->
+    <div class="filters-section">
+      <ion-card class="filters-card">
+        <ion-card-header>
+          <ion-card-title class="filters-title">
+            <ion-icon name="filter" slot="start"></ion-icon>
+            Filtros de Búsqueda
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="filters-form">
+            <div class="filter-row">
+              <div class="filter-item">
+                <ion-label position="stacked">Fecha</ion-label>
+                <ion-input 
+                  [(ngModel)]="filtroFecha" 
+                  type="date"
+                  class="filter-input">
+                </ion-input>
+              </div>
+              
+              <div class="filter-item">
+                <ion-label position="stacked">Vendedor</ion-label>
+                <ion-select 
+                  [(ngModel)]="filtroVendedor" 
+                  placeholder="Seleccionar vendedor"
+                  class="filter-input">
+                  <ion-select-option value="">Todos los vendedores</ion-select-option>
+                  <ion-select-option 
+                    *ngFor="let usuario of usuariosDisponibles" 
+                    [value]="usuario.nombre">
+                    {{ usuario.nombre }} ({{ usuario.rol }})
+                  </ion-select-option>
+                </ion-select>
+              </div>
+              
+              <div class="filter-item">
+                <ion-label position="stacked">Forma de Pago</ion-label>
+                <ion-select [(ngModel)]="filtroFormaPago" class="filter-input">
+                  <ion-select-option value="">Todas</ion-select-option>
+                  <ion-select-option value="EFECTIVO">Efectivo</ion-select-option>
+                  <ion-select-option value="DEBITO">Débito</ion-select-option>
+                  <ion-select-option value="CREDITO">Crédito</ion-select-option>
+                  <ion-select-option value="TRANSFERENCIA">Transferencia</ion-select-option>
+                </ion-select>
+              </div>
+            </div>
+            
+            <div class="filter-actions">
+              <ion-button 
+                (click)="aplicarFiltros()" 
+                [disabled]="!filtroFecha && !filtroVendedor && !filtroFormaPago"
+                class="apply-filters-btn"
+                expand="block">
+                <ion-icon name="search" slot="start"></ion-icon>
+                Aplicar Filtros
+              </ion-button>
+              
+              <ion-button 
+                (click)="limpiarFiltros()" 
+                fill="outline"
+                class="clear-filters-btn"
+                expand="block">
+                <ion-icon name="refresh" slot="start"></ion-icon>
+                Limpiar Filtros
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Sección de top vendedores -->
+    <div class="top-vendors-section" *ngIf="topVendedores.length > 0">
+      <ion-card class="top-vendors-card">
+        <ion-card-header>
+          <ion-card-title class="top-vendors-title">
+            <ion-icon name="trophy" slot="start"></ion-icon>
+            Top Vendedores
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="vendors-list">
+            <div class="vendor-item" *ngFor="let vendor of topVendedores; trackBy: trackByItemId">
+              <div class="vendor-info">
+                <div class="vendor-name">{{ vendor.vendedor }}</div>
+                <div class="vendor-stats">
+                  <span class="vendor-sales">{{ vendor.total_ventas }} ventas</span>
+                  <span class="vendor-amount">{{ formatearMoneda(vendor.total_ventas_monto) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Sección de formas de pago -->
+    <div class="payment-methods-section" *ngIf="formasPago.length > 0">
+      <ion-card class="payment-methods-card">
+        <ion-card-header>
+          <ion-card-title class="payment-methods-title">
+            <ion-icon name="card" slot="start"></ion-icon>
+            Formas de Pago
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="payment-methods-list">
+            <div class="payment-method-item" *ngFor="let method of formasPago; trackBy: trackByItemId">
+              <div class="method-info">
+                <div class="method-name">{{ method.forma_pago }}</div>
+                <div class="method-stats">
+                  <span class="method-count">{{ method.total_ventas }} ventas</span>
+                  <span class="method-amount">{{ formatearMoneda(method.total_monto) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Sección de historial de ventas -->
+    <div class="sales-history-section">
+      <ion-card class="sales-history-card">
+        <ion-card-header>
+          <ion-card-title class="sales-history-title">
+            <ion-icon name="list" slot="start"></ion-icon>
+            Historial de Ventas ({{ ventas.length }})
+          </ion-card-title>
+          
+          <div class="header-actions">
+            <ion-button 
+              (click)="refrescarHistorial()" 
+              fill="clear" 
+              size="small"
+              class="refresh-btn">
+              <ion-icon name="refresh"></ion-icon>
+            </ion-button>
+            
+            <ion-button 
+              (click)="exportarCSV()" 
+              fill="clear" 
+              size="small"
+              class="export-btn">
+              <ion-icon name="download"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="sales-list">
+            <div class="sale-item" *ngFor="let venta of ventas; trackBy: trackByVentaId">
+                      <div class="sale-header">
+          <div class="sale-number">
+            <ion-chip color="primary">
+              <ion-label>Boleta #{{ venta.numero_boleta }}</ion-label>
+            </ion-chip>
+          </div>
+          
+          <div class="sale-date">
+            <ion-icon name="calendar" slot="start"></ion-icon>
+            {{ formatearFecha(venta.fecha) }}
+          </div>
+          
+          <div class="sale-actions">
+            <ion-button 
+              (click)="reimprimirBoleta(venta)" 
+              fill="clear" 
+              size="small"
+              class="print-btn"
+              title="Reimprimir Boleta">
+              <ion-icon name="print"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+              
+              <div class="sale-details">
+                <div class="detail-row">
+                  <div class="detail-item">
+                    <ion-label position="stacked">Vendedor</ion-label>
+                    <p>{{ venta.vendedor }}</p>
+                  </div>
+                  
+                  <div class="detail-item">
+                    <ion-label position="stacked">Forma de Pago</ion-label>
+                    <p>{{ venta.forma_pago }}</p>
+                  </div>
+                  
+                  <div class="detail-item">
+                    <ion-label position="stacked">Total Items</ion-label>
+                    <p>{{ venta.total_items }}</p>
+                  </div>
+                </div>
+                
+                <div class="detail-row">
+                  <div class="detail-item">
+                    <ion-label position="stacked">Total Venta</ion-label>
+                    <p class="total-amount">{{ formatearMoneda(venta.total) }}</p>
+                  </div>
+                  
+                  <div class="detail-item">
+                    <ion-label position="stacked">Monto Recibido</ion-label>
+                    <p>{{ formatearMoneda(venta.monto_recibido) }}</p>
+                  </div>
+                  
+                  <div class="detail-item">
+                    <ion-label position="stacked">Vuelto</ion-label>
+                    <p>{{ formatearMoneda(venta.vuelto) }}</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Items de la venta -->
+              <div class="sale-items" *ngIf="venta.items && venta.items.length > 0">
+                <div class="items-header">
+                  <h4>Productos Vendidos</h4>
+                </div>
+                
+                <div class="items-list">
+                  <div class="item-row" *ngFor="let item of venta.items; trackBy: trackByItemId">
+                    <div class="item-info">
+                      <div class="item-sku">SKU: {{ item.sku }}</div>
+                      <div class="item-description">{{ item.descripcion }}</div>
+                    </div>
+                    
+                    <div class="item-quantity">
+                      <span class="quantity">{{ item.cantidad }}x</span>
+                    </div>
+                    
+                    <div class="item-price">
+                      <span class="unit-price">{{ formatearMoneda(item.precio_unitario) }}</span>
+                      <span class="subtotal">{{ formatearMoneda(item.subtotal) }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Mensaje cuando no hay ventas -->
+    <div class="no-sales-container" *ngIf="ventas.length === 0 && !loading">
+      <ion-card>
+        <ion-card-content>
+          <div class="no-sales-content">
+            <ion-icon name="document-text-outline" class="no-sales-icon"></ion-icon>
+            <h3>No se encontraron ventas</h3>
+            <p>No hay ventas que coincidan con los criterios de búsqueda actuales.</p>
+            <ion-button 
+              (click)="limpiarFiltros()" 
+              fill="outline"
+              class="clear-filters-btn">
+              <ion-icon name="refresh" slot="start"></ion-icon>
+              Limpiar Filtros
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Espacio adicional al final para evitar que se corte el contenido -->
+  <div class="bottom-spacer"></div>
+
+  <!-- Toast personalizado para mensajes -->
+  <div class="custom-toast" *ngIf="showToast" [class]="'toast-' + toastColor">
+    <div class="toast-content">
+      <ion-icon [name]="toastColor === 'success' ? 'checkmark-circle' : 'alert-circle'"></ion-icon>
+      <span>{{ toastMessage }}</span>
+    </div>
+  </div>
+
+</ion-content>

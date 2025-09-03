@@ -25,13 +25,13 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     
     ion-card-header {
-      background: #1f2937;
+      background: #FFFFFF;
       border-bottom: 1px solid #3a3a3a;
       border-radius: 16px 16px 0 0;
       padding: 16px 20px;
       
       .section-title {
-        color: white;
+        color: black;
         font-size: 18px;
         font-weight: 600;
         display: flex;
@@ -48,6 +48,7 @@
     
     ion-card-content {
       padding: 20px;
+      background: #FFFFFF;
     }
   }
 }
@@ -67,7 +68,7 @@
     margin-bottom: 16px;
     
     ion-label {
-      color: #9ca3af;
+      color: #000000;
       font-size: 13px;
       font-weight: 500;
       margin-bottom: 6px;
@@ -75,11 +76,11 @@
     }
     
     .form-input {
-      --background: rgba(55, 65, 81, 0.5);
+      --background: black;
       --border: 1px solid #4b5563;
       --border-radius: 8px;
       --color: white;
-      --placeholder-color: #9ca3af;
+      --placeholder-color: #FFFFFF;
       --padding-start: 12px;
       --padding-end: 12px;
       --padding-top: 12px;
@@ -89,6 +90,14 @@
       &:focus {
         --border-color: #3b82f6;
         --background: rgba(55, 65, 81, 0.8);
+      }
+
+      &:disabled {
+        --background: rgba(55, 65, 81, 0.3);
+        --color: #9ca3af;
+        --border-color: #4b5563;
+        opacity: 0.7;
+        cursor: not-allowed;
       }
       
       &::part(native) {
@@ -119,7 +128,7 @@
       align-items: center;
       gap: 12px;
       padding: 12px;
-      background: rgba(55, 65, 81, 0.3);
+      background: #FFFFFF;
       border: 1px solid #4b5563;
       border-radius: 8px;
       
@@ -132,7 +141,7 @@
       }
       
       ion-label {
-        color: white;
+        color: black;
         font-size: 14px;
         font-weight: 500;
         margin: 0;
@@ -330,7 +339,7 @@
       }
       
       .cost-label {
-        color: #9ca3af;
+        color: #000000;
         font-size: 14px;
         font-weight: 500;
       }
@@ -441,7 +450,7 @@
   
   .cancel-btn {
     --border-color: #6b7280;
-    --color: #d1d5db;
+    --color: #000000;
     --border-radius: 12px;
     --padding-top: 16px;
     --padding-bottom: 16px;
@@ -450,7 +459,7 @@
     
     &:hover {
       --border-color: #9ca3af;
-      --color: white;
+      --color: black;
     }
     
     ion-icon {
@@ -476,6 +485,27 @@
       --background: #6b7280;
       --color: #9ca3af;
       --box-shadow: none;
+    }
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+
+  .back-btn {
+    --border-color: #6b7280;
+    --color: #d1d5db;
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    --font-size: 16px;
+    --font-weight: 500;
+    --background: transparent;
+    
+    &:hover {
+      --border-color: #9ca3af;
+      --color: white;
+      --background: rgba(107, 114, 128, 0.1);
     }
     
     ion-icon {

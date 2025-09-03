@@ -129,7 +129,7 @@
   .create-order-card {
     margin: 0;
     border-radius: 16px;
-    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    background: #FFFFFF;
     border: 1px solid #4b5563;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     
@@ -174,18 +174,19 @@
     
     .create-order-text {
       h3 {
-        color: white;
+        color: black;
         font-size: 18px;
         font-weight: 600;
         margin: 0 0 8px 0;
         
         @media (max-width: 768px) {
           font-size: 16px;
+          color: black;
         }
       }
       
       p {
-        color: #9ca3af;
+        color: #000000;
         font-size: 14px;
         margin: 0;
         line-height: 1.4;
@@ -352,7 +353,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     
     ion-card-header {
-      background: #1f2937;
+      background: #FFFFFF;
       border-bottom: 1px solid #3a3a3a;
       border-radius: 16px 16px 0 0;
       padding: 16px 20px;
@@ -363,7 +364,7 @@
         align-items: center;
         
         .header-title {
-          color: white;
+          color: black;;
           font-size: 18px;
           font-weight: 600;
           display: flex;
@@ -409,7 +410,7 @@
     grid-template-columns: 140px 120px 200px 140px 120px 120px 120px 160px;
     gap: 12px;
     padding: 16px 20px;
-    background: #1f2937;
+    background: white;
     border-bottom: 1px solid #3a3a3a;
     font-weight: 600;
     color: #9ca3af;
@@ -419,6 +420,7 @@
     > div {
       text-align: center;
       padding-left: 0;
+      color: black;
     }
     
     @media (max-width: 768px) {
@@ -436,6 +438,7 @@
     border-bottom: 1px solid #3a3a3a;
     align-items: center;
     transition: background-color 0.2s ease;
+    background: white;
     
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
@@ -444,7 +447,7 @@
     }
     
     &:hover {
-      background: #1f2937;
+      background: #dddfe2;
     }
     
     &:last-child {
@@ -466,14 +469,14 @@
       }
       
       .order-date {
-        color: #9ca3af;
+        color: #000000;
         font-size: 14px;
         text-align: center;
         padding-left: 0;
       }
       
       .order-client {
-        color: white;
+        color: black;
         font-size: 14px;
         font-weight: 500;
         text-align: center;
@@ -486,7 +489,7 @@
       }
       
       .order-phone {
-        color: #9ca3af;
+        color: #000000;
         font-size: 14px;
         font-family: monospace;
         text-align: center;
@@ -494,7 +497,7 @@
       }
       
       .order-equipment {
-        color: #d1d5db;
+        color: #000000;
         font-size: 14px;
         text-align: center;
         padding-left: 0;
@@ -832,6 +835,7 @@
       grid-template-columns: 1fr !important;
       gap: 8px !important;
       text-align: center !important;
+      background: white;
       
       // Ocultar celdas menos importantes en móvil
       .cell-date,
@@ -861,8 +865,9 @@
       .order-client {
         font-size: 16px !important;
         font-weight: 600 !important;
-        color: white !important;
+        color: black !important;
         margin-bottom: 8px !important;
+        max-width: none;
       }
       
       .order-actions {
@@ -1829,5 +1834,53 @@ ion-chip {
   
   &:hover {
     transform: scale(1.05);
+  }
+}
+
+// Estilos para el texto del estado de reparación
+.estado-reparacion-texto {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  
+  &.estado-pendiente {
+    color: var(--ion-color-warning);
+    background-color: rgba(var(--ion-color-warning-rgb), 0.1);
+    border: 1px solid rgba(var(--ion-color-warning-rgb), 0.3);
+  }
+  
+  &.estado-en_proceso {
+    color: var(--ion-color-primary);
+    background-color: rgba(var(--ion-color-primary-rgb), 0.1);
+    border: 1px solid rgba(var(--ion-color-primary-rgb), 0.3);
+  }
+  
+  &.estado-resuelta {
+    color: var(--ion-color-success);
+    background-color: rgba(var(--ion-color-success-rgb), 0.1);
+    border: 1px solid rgba(var(--ion-color-success-rgb), 0.3);
+  }
+  
+  &.estado-cancelada {
+    color: var(--ion-color-danger);
+    background-color: rgba(var(--ion-color-danger-rgb), 0.1);
+    border: 1px solid rgba(var(--ion-color-danger-rgb), 0.3);
+  }
+  
+  &.estado-suspendida {
+    color: var(--ion-color-tertiary);
+    background-color: rgba(var(--ion-color-tertiary-rgb), 0.1);
+    border: 1px solid rgba(var(--ion-color-tertiary-rgb), 0.3);
+    text-transform: none;
+  }
+  
+  // Estado por defecto
+  &:not(.estado-pendiente):not(.estado-en_proceso):not(.estado-resuelta):not(.estado-cancelada):not(.estado-suspendida) {
+    color: var(--ion-color-medium);
+    background-color: rgba(var(--ion-color-medium-rgb), 0.1);
+    border: 1px solid rgba(var(--ion-color-medium-rgb), 0.3);
   }
 }

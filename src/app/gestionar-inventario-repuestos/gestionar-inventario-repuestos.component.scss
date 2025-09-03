@@ -1,13 +1,14 @@
 // Estilos generales
 ion-content {
-  --background: #f8f8f8;
+  --background: #f9fafb;
+  --color: #1f2937;
 }
 
 ion-label {
   margin-bottom: 4px;
   font-size: 0.875rem;
-  color: #000000 !important;
-  font-family: monospace !important;
+  color: #6b7280 !important;
+  font-weight: 500;
 }
 
 // Contenedor del formulario
@@ -17,19 +18,23 @@ ion-label {
 
 .form-card {
   margin: 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
 }
 
 ion-card-header {
   padding: 20px 20px 0;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 16px 16px 0 0;
 }
 
 ion-card-title {
   font-size: 20px;
   font-weight: 600;
-  color: #333;
+  color: #1f2937;
   margin: 0;
 }
 
@@ -55,31 +60,33 @@ ion-card-content {
 ion-label {
   font-size: 14px;
   font-weight: 500;
-  color: #333;
+  color: #6b7280;
   margin-bottom: 8px;
 }
 
 .form-input,
 .form-textarea,
 .form-select {
-  --background: #f5f5f5;
-  --border-radius: 8px;
-  --padding-start: 12px;
-  --padding-end: 12px;
-  --padding-top: 12px;
-  --padding-bottom: 12px;
-  --placeholder-color: #999;
-  --color: #333;
-  font-size: 14px;
-  border: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --placeholder-color: #9ca3af;
+  --color: #1f2937;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  transition: all 0.2s ease;
+  margin-top: 10px;
 }
 
 .form-input:focus,
 .form-textarea:focus,
 .form-select:focus {
-  --border-color: #007aff;
-  border-color: #007aff;
+  --border-color: #10b981;
+  --background: #f9fafb;
+  border-color: #10b981;
 }
 
 .form-textarea {
@@ -87,19 +94,20 @@ ion-label {
 }
 
 .form-select {
-  --placeholder-color: #000000;
-  color: #333;
+  --placeholder-color: #9ca3af;
+  color: #1f2937;
+  margin-top: 10px;
 }
 
 // Estilos específicos para ion-select
 ::ng-deep ion-select.form-select {
-  --placeholder-color: #999 !important;
-  --color: #333 !important;
+  --placeholder-color: #9ca3af !important;
+  --color: #1f2937 !important;
 }
 
 ::ng-deep ion-select.form-select .select-text {
-  color: #333 !important;
-  font-size: 14px !important;
+  color: #1f2937 !important;
+  font-size: 16px !important;
   font-weight: 400 !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -107,7 +115,7 @@ ion-label {
 }
 
 ::ng-deep ion-select.form-select .select-placeholder {
-  color: #999 !important;
+  color: #9ca3af !important;
 }
 
 // Botones de acción
@@ -119,37 +127,50 @@ ion-label {
 }
 
 .save-button {
-  --background: #007aff;
+  --background: #1f2937;
   --color: white;
-  --border-radius: 8px;
+  --border-radius: 12px;
   --padding-top: 16px;
   --padding-bottom: 16px;
   font-size: 16px;
   font-weight: 600;
   height: 48px;
   margin: 0;
+  --box-shadow: 0 4px 16px rgba(31, 41, 55, 0.3);
+  
+  &:hover {
+    --background: #374151;
+    --box-shadow: 0 8px 25px rgba(31, 41, 55, 0.4);
+  }
 }
 
 .save-button:disabled {
-  --background: #ccc;
-  --color: #666;
+  --background: #9ca3af;
+  --color: #6b7280;
+  --box-shadow: none;
 }
 
 .reset-button {
-  --border-color: #007aff;
-  --color: #007aff;
-  --border-radius: 8px;
+  --border-color: #d1d5db;
+  --color: #374151;
+  --border-radius: 12px;
   --padding-top: 16px;
   --padding-bottom: 16px;
   font-size: 16px;
   font-weight: 600;
   height: 48px;
   margin: 0;
+  
+  &:hover {
+    --background: #f9fafb;
+    --color: #1f2937;
+    --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
 }
 
 .reset-button:disabled {
-  --border-color: #ccc;
-  --color: #ccc;
+  --border-color: #d1d5db;
+  --color: #9ca3af;
 }
 
 // Contenedor de carga
@@ -159,20 +180,23 @@ ion-label {
   align-items: center;
   justify-content: center;
   padding: 40px 16px;
-  background-color: white;
+  background-color: #FFFFFF;
   margin: 16px;
-  border-radius: 8px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
 
   ion-spinner {
-    width: 32px;
-    height: 32px;
+    width: 48px;
+    height: 48px;
     margin-bottom: 16px;
+    --color: #1f2937;
   }
 
   p {
-    color: #666;
-    font-size: 14px;
+    color: #6b7280;
+    font-size: 16px;
     margin: 0;
+    font-weight: 500;
   }
 }
 
@@ -183,31 +207,32 @@ ion-label {
   align-items: center;
   justify-content: center;
   padding: 40px 16px;
-  background-color: white;
+  background-color: #FFFFFF;
   margin: 16px;
-  border-radius: 8px;
+  border-radius: 16px;
+  border: 1px solid #ef4444;
   text-align: center;
 
   ion-icon {
     font-size: 48px;
-    color: #ff3b30;
+    color: #ef4444;
     margin-bottom: 16px;
   }
 
   p {
-    color: #666;
-    font-size: 14px;
+    color: #1f2937;
+    font-size: 16px;
     margin: 0 0 16px 0;
   }
 
   ion-button {
-    --border-radius: 6px;
+    --border-radius: 12px;
     --border-width: 1px;
-    --border-color: #007aff;
-    --color: #007aff;
-    font-size: 14px;
+    --border-color: #ef4444;
+    --color: #ef4444;
+    font-size: 16px;
     font-weight: 500;
-    height: 36px;
+    height: 48px;
     --padding-start: 16px;
     --padding-end: 16px;
   }
@@ -291,6 +316,40 @@ ion-label {
 // Estilos para el placeholder
 ::ng-deep .form-input::placeholder,
 ::ng-deep .form-textarea::placeholder {
-  color: #999 !important;
+  color: #9ca3af !important;
   opacity: 1 !important;
+}
+
+// Estilos para el header - Aplicación directa del gradiente
+ion-header {
+  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+  --border-color: transparent !important;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+}
+
+ion-toolbar {
+  --background: transparent !important;
+  --color: white !important;
+  background: transparent !important;
+}
+
+ion-title {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+ion-button {
+  
+  &:hover {
+    --color: #10b981 !important;
+    color: #10b981 !important;
+  }
+}
+
+// Estilos adicionales usando ::ng-deep para mayor especificidad
+::ng-deep {
+  app-gestionar-inventario-repuestos ion-header {
+    --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+  }
 }

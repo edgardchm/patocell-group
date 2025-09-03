@@ -15,6 +15,9 @@ import { FooterMenuComponent } from './components/footer-menu/footer-menu.compon
   imports: [IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonMenuToggle, IonItem, IonIcon, IonLabel, IonItemDivider, IonAvatar, IonButtons, IonButton, AsyncPipe, TitleCasePipe, RouterLink, RouterLinkActive, FooterMenuComponent],
 })
 export class AppComponent implements OnInit {
+  // Propiedad para controlar el estado del sub-menú
+  isInventorySubmenuOpen = false;
+
   constructor(
     public authService: AuthService, 
     private menuController: MenuController,
@@ -47,5 +50,10 @@ export class AppComponent implements OnInit {
 
   closeMenu() {
     this.menuController.close();
+  }
+
+  // Método para alternar el estado del sub-menú de inventario
+  toggleInventorySubmenu() {
+    this.isInventorySubmenuOpen = !this.isInventorySubmenuOpen;
   }
 }

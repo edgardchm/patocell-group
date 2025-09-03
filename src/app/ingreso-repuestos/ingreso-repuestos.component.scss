@@ -1,17 +1,29 @@
+// Estilos generales
+ion-content {
+  --background: #f9fafb;
+  --color: #1f2937;
+}
+
 ion-card {
   margin: 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 ion-item {
   --padding-start: 0;
   --padding-end: 0;
   margin-bottom: 8px;
+  --background: transparent;
 }
 
 ion-note {
   font-size: 12px;
   margin-left: 16px;
   margin-top: 4px;
+  color: #6b7280;
 }
 
 ion-button {
@@ -19,17 +31,20 @@ ion-button {
 }
 
 ion-card-header {
-  background: var(--ion-color-primary);
-  color: white;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 16px 16px 0 0;
+  color: #1f2937;
 }
 
 ion-card-title {
-  color: white;
-  font-weight: bold;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 18px;
 }
 
 ion-card-subtitle {
-  color: rgba(255, 255, 255, 0.8);
+  color: #6b7280;
 }
 
 .item-container {
@@ -38,30 +53,49 @@ ion-card-subtitle {
 
 .custom-input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #000;
-  border-radius: 8px;
-  background-color: #fff;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background-color: #ffffff;
   font-size: 16px;
   margin-top: 8px;
   box-sizing: border-box;
   outline: none;
-  color: #000;
-  caret-color: #000;
+  color: #1f2937;
+  caret-color: #1f2937;
+  transition: all 0.2s ease;
 }
 
 .custom-input:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  border-color: #10b981;
+  background-color: #f9fafb;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
 }
 
 .custom-input::placeholder {
-  color: #666;
+  color: #9ca3af;
 }
 
 .add-button {
   margin-top: 16px;
-  font-weight: 500;
+  font-weight: 600;
+  --background: #1f2937;
+  --color: white;
+  --border-radius: 12px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --box-shadow: 0 4px 16px rgba(31, 41, 55, 0.3);
+  
+  &:hover {
+    --background: #374151;
+    --box-shadow: 0 8px 25px rgba(31, 41, 55, 0.4);
+  }
+  
+  &:disabled {
+    --background: #9ca3af;
+    --color: #6b7280;
+    --box-shadow: none;
+  }
 }
 
 ::ng-deep .toast-above-footer {
@@ -78,25 +112,29 @@ ion-card-subtitle {
 
 .custom-list {
   background: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   margin: 16px;
   width: 100%;
   height: 400px;
-  margin-top: 0; // Altura fija para el contenedor
+  margin-top: 0;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   
   ion-list-header {
-    background: transparent;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 16px 16px 0 0;
     padding: 16px 16px 8px 16px;
     
     ion-label {
       font-weight: 600;
       font-size: 16px;
-      color: #333;
+      color: #1f2937;
     }
   }
   
   .scroll-container {
-    height: calc(100% - 60px); // Altura total menos el header
+    height: calc(100% - 60px);
     overflow-y: auto;
     padding: 0 8px 8px 8px;
     
@@ -106,48 +144,120 @@ ion-card-subtitle {
     }
     
     &::-webkit-scrollbar-track {
-      background: transparent;
+      background: #f9fafb;
     }
     
     &::-webkit-scrollbar-thumb {
-      background: #c1c1c1;
+      background: #d1d5db;
       border-radius: 3px;
     }
     
     &::-webkit-scrollbar-thumb:hover {
-      background: #a8a8a8;
+      background: #9ca3af;
     }
   }
 }
 
 .custom-item {
-  --background: white;
-  --border-radius: 8px;
+  --background: #f9fafb;
+  --border-radius: 12px;
   margin: 4px 8px;
   --padding-start: 16px;
   --padding-end: 16px;
   --min-height: 60px;
-  --border-color: transparent;
+  --border-color: #e5e7eb;
+  transition: all 0.2s ease;
   
   &::part(native) {
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+  }
+  
+  &:hover {
+    --background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   }
   
   .item-text {
     font-size: 16px;
     font-weight: 500;
-    color: #333;
+    color: #1f2937;
   }
   
   .delete-button {
-    --color: #dc3545;
+    --color: #ef4444;
     --background: transparent;
     margin: 0;
     padding: 8px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      --color: #dc2626;
+      --background: rgba(239, 68, 68, 0.1);
+    }
     
     ion-icon {
       font-size: 18px;
     }
+  }
+}
+
+// Estilos para el header - Aplicación directa del gradiente
+ion-header {
+  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+  --border-color: transparent !important;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+}
+
+ion-toolbar {
+  --background: transparent !important;
+  --color: white !important;
+  background: transparent !important;
+}
+
+ion-title {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+ion-button {
+  --color: white !important;
+  color: white !important;
+  
+  &:hover {
+    --color: #10b981 !important;
+    color: #10b981 !important;
+  }
+}
+
+// Estilos adicionales usando ::ng-deep para mayor especificidad
+::ng-deep {
+  app-ingreso-repuestos ion-header {
+    --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+  }
+}
+
+// Estilos para ion-label
+ion-label {
+  color: #6b7280 !important;
+  font-weight: 500;
+}
+
+// Animaciones
+.custom-item {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

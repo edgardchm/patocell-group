@@ -1,0 +1,126 @@
+<ion-header style="--background: white; background: white;">
+  <ion-toolbar style="--background: white; background: white;">
+    <ion-title style="color: black; font-weight: 600;">{{ esEdicion ? 'Editar' : 'Crear' }} Producto</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()" fill="clear" style="--color: black; color: black;">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="--background: white; background: white;">
+  <form [formGroup]="productoForm" (ngSubmit)="guardarProducto()" style="background: white;">
+    <ion-list style="--background: white; background: white;">
+      <!-- Información básica -->
+      <ion-item-divider style="--background: white; background: white;">
+        <ion-label style="color: black; font-weight: bold;">Información Básica</ion-label>
+      </ion-item-divider>
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">Nombre del Producto *</ion-label>
+        <ion-input 
+          formControlName="nombre" 
+          placeholder="Ingrese el nombre del producto"
+          [class.ion-invalid]="esCampoInvalido('nombre')"
+          style="--color: black; --placeholder-color: black;">
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="esCampoInvalido('nombre')">
+        {{ getCampoError('nombre') }}
+      </ion-note>
+
+
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">SKU *</ion-label>
+        <ion-input 
+          formControlName="sku" 
+          placeholder="Código único del producto"
+          [class.ion-invalid]="esCampoInvalido('sku')"
+          style="--color: black; --placeholder-color: black;">
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="esCampoInvalido('sku')">
+        {{ getCampoError('sku') }}
+      </ion-note>
+
+      <!-- Precios -->
+      <ion-item-divider style="--background: white; background: white;">
+        <ion-label style="color: black; font-weight: bold;">Precios</ion-label>
+      </ion-item-divider>
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">Precio por Mayor</ion-label>
+        <ion-input 
+          type="number" 
+          formControlName="precio_mayorista" 
+          placeholder="0.00"
+          style="--color: black; --placeholder-color: black;">
+        </ion-input>
+      </ion-item>
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">Precio para Cliente *</ion-label>
+        <ion-input 
+          type="number" 
+          formControlName="precio_cliente" 
+          placeholder="0.00"
+          [class.ion-invalid]="esCampoInvalido('precio_cliente')"
+          style="--color: black; --placeholder-color: black;">
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="esCampoInvalido('precio_cliente')">
+        {{ getCampoError('precio_cliente') }}
+      </ion-note>
+
+      <!-- Inventario -->
+      <ion-item-divider style="--background: white; background: white;">
+        <ion-label style="color: black; font-weight: bold;">Inventario</ion-label>
+      </ion-item-divider>
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">Stock Inicial *</ion-label>
+        <ion-input 
+          type="number" 
+          formControlName="stock" 
+          placeholder="0"
+          [class.ion-invalid]="esCampoInvalido('stock')"
+          style="--color: black; --placeholder-color: black;">
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="esCampoInvalido('stock')">
+        {{ getCampoError('stock') }}
+      </ion-note>
+
+
+    </ion-list>
+
+    <!-- Espaciador para evitar cortes -->
+    <div class="bottom-spacer" style="height: 120px;"></div>
+
+    <!-- Botones de acción -->
+    <div class="form-actions" style="padding: 16px; background: white;">
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="cargando || productoForm.invalid"
+        fill="solid"
+        style="--color: white; --background: linear-gradient(135deg, #2c3e50, #34495e); background: linear-gradient(135deg, #2c3e50, #34495e); color: white; border-radius: 8px; font-weight: 500; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); height: 44px; margin-bottom: 12px;">
+        <ion-spinner *ngIf="cargando" name="crescent" style="--color: white;"></ion-spinner>
+        <ion-icon *ngIf="!cargando" name="save" slot="start"></ion-icon>
+        {{ cargando ? 'Guardando...' : (esEdicion ? 'Actualizar' : 'Crear') }}
+      </ion-button>
+
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        (click)="cancelar()"
+        [disabled]="cargando"
+        style="--color: #2c3e50; --border-color: #2c3e50; border-radius: 8px; font-weight: 500; box-shadow: 0 2px 4px rgba(44, 62, 80, 0.2); height: 44px;">
+        <ion-icon name="close" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

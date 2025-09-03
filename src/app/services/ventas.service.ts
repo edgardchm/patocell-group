@@ -32,6 +32,40 @@ export interface VentaBackend {
   monto_recibido: string;
   vuelto: string;
   items: ItemVentaBackend[];
+  total_items: string;
+}
+
+// Interfaz para la respuesta del historial de ventas
+export interface HistorialVentasResponse {
+  ventas: VentaBackend[];
+  paginacion: {
+    pagina: number;
+    limite: number;
+    total: number;
+    totalPaginas: number;
+  };
+  filtros: {
+    ordenar_por: string;
+    orden: string;
+  };
+  estadisticas: {
+    total_ventas: number;
+    total_ingresos: number;
+    promedio_venta: number;
+    venta_minima: number;
+    venta_maxima: number;
+    total_vendedores: number;
+  };
+  top_vendedores: Array<{
+    vendedor: string;
+    total_ventas: string;
+    total_ventas_monto: string;
+  }>;
+  formas_pago: Array<{
+    forma_pago: string;
+    total_ventas: string;
+    total_monto: string;
+  }>;
 }
 
 export interface ItemVentaBackend {
@@ -65,6 +99,14 @@ export class VentasService {
    */
   obtenerVentas(): Observable<VentaBackend[]> {
     return this.http.get<VentaBackend[]>(this.apiUrl);
+  }
+
+  /**
+   * Obtiene el historial completo de ventas con estadísticas
+   * @returns Observable con el historial completo de ventas
+   */
+  obtenerHistorialVentas(): Observable<HistorialVentasResponse> {
+    return this.http.get<HistorialVentasResponse>(environment.API_ENDPOINTS.VENTAS_HISTORIAL);
   }
 
   /**

@@ -32,12 +32,21 @@
         <div class="stat-label">Ventas Hoy</div>
       </div>
 
-      <div class="stat-card stat-card-equipos">
+      <div class="stat-card stat-card-equipos" (click)="toggleDetalleOrdenes()">
         <div class="stat-icon">
           <ion-icon name="hardware-chip"></ion-icon>
         </div>
-        <div class="stat-number">{{ stats.equiposEnReparacion }}</div>
+        <div class="stat-number">
+          @if (loadingEquipos) {
+            <ion-icon name="refresh" class="loading-icon"></ion-icon>
+          } @else {
+            {{ stats.equiposEnReparacion }}
+          }
+        </div>
         <div class="stat-label">Equipos en Reparación</div>
+        <div class="click-hint">
+          <ion-icon name="chevron-down" [class.rotated]="mostrarDetalleOrdenes"></ion-icon>
+        </div>
       </div>
 
       <div class="stat-card stat-card-productos">
@@ -54,5 +63,44 @@
         <div class="stat-label">Productos en Stock</div>
       </div>
     </div>
+
+    <!-- Grilla de estados de órdenes -->
+    @if (mostrarDetalleOrdenes) {
+      <div class="estados-ordenes-grid">
+        <!-- Primera fila: Pendiente y En Proceso -->
+        <div class="estado-card estado-pendiente">
+          <div class="estado-icon">
+            <ion-icon name="time"></ion-icon>
+          </div>
+          <div class="estado-number">{{ stats.ordenesPendientes }}</div>
+          <div class="estado-label">Pendiente</div>
+        </div>
+
+        <div class="estado-card estado-en-proceso">
+          <div class="estado-icon">
+            <ion-icon name="construct"></ion-icon>
+          </div>
+          <div class="estado-number">{{ stats.ordenesEnProceso }}</div>
+          <div class="estado-label">En Proceso</div>
+        </div>
+
+        <!-- Segunda fila: Resuelta y Cancelada -->
+        <div class="estado-card estado-resuelta">
+          <div class="estado-icon">
+            <ion-icon name="checkmark-circle"></ion-icon>
+          </div>
+          <div class="estado-number">{{ stats.ordenesResueltas }}</div>
+          <div class="estado-label">Resuelta</div>
+        </div>
+
+        <div class="estado-card estado-cancelada">
+          <div class="estado-icon">
+            <ion-icon name="close-circle"></ion-icon>
+          </div>
+          <div class="estado-number">{{ stats.ordenesCanceladas }}</div>
+          <div class="estado-label">Cancelada</div>
+        </div>
+      </div>
+    }
   </div>
 </ion-content>

@@ -99,6 +99,30 @@ ion-header {
   
   .stat-card-equipos {
     background: linear-gradient(135deg, #e83e8c, #fd7e14);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    
+    .click-hint {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      
+      ion-icon {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.8);
+        transition: transform 0.3s ease;
+        
+        &.rotated {
+          transform: rotate(180deg);
+        }
+      }
+    }
   }
   
   .stat-card-productos {
@@ -172,5 +196,118 @@ ion-list {
   
   .user-info h1 {
     font-size: 20px;
+  }
+}
+
+// Grilla de estados de órdenes (directamente en el contenedor principal)
+.estados-ordenes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // 2 columnas para que coincida con la grilla principal
+  gap: 12px; // Mismo gap que la grilla principal
+  margin-top: 16px; // Espacio después de la grilla principal
+  // Asegurar que las cards tengan el mismo ancho que las principales
+  width: 100%;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  
+  .estado-card {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 20px; // Mismo padding que las cards principales
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    min-height: 120px; // Altura mínima para coincidir con las cards principales
+    // Asegurar que cada card tenga el mismo ancho que las cards principales
+    width: 100%;
+    box-sizing: border-box;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+    
+    .estado-icon {
+      margin-bottom: 8px;
+      
+      ion-icon {
+        font-size: 24px; // Mismo tamaño que las cards principales
+        color: white;
+      }
+    }
+    
+    .estado-number {
+      font-size: 28px; // Mismo tamaño que las cards principales
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: white;
+    }
+    
+    .estado-label {
+      font-size: 12px; // Mismo tamaño que las cards principales
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    &.estado-pendiente {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #f59e0b;
+    }
+    
+    &.estado-en-proceso {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-color: #3b82f6;
+    }
+    
+    &.estado-resuelta {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
+    }
+    
+    &.estado-cancelada {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #ef4444;
+    }
+  }
+}
+
+// Asegurar que las cards de estados tengan el mismo comportamiento responsive
+@media (max-width: 480px) {
+  .estados-ordenes-grid {
+    gap: 6px;
+    
+    .estado-card {
+      padding: 12px; // Mismo padding que las cards principales en mobile
+      min-height: 100px; // Ajustar altura para mobile
+      
+      .estado-icon {
+        margin-bottom: 4px;
+        
+        ion-icon {
+          font-size: 16px; // Mismo tamaño que las cards principales en mobile
+        }
+      }
+      
+      .estado-number {
+        font-size: 18px; // Mismo tamaño que las cards principales en mobile
+        margin-bottom: 2px;
+      }
+      
+      .estado-label {
+        font-size: 9px; // Mismo tamaño que las cards principales en mobile
+      }
+    }
   }
 }

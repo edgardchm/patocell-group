@@ -95,6 +95,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard, AdminGuard],
   },
   
+  // Gestión de Productos (solo admin)
+  {
+    path: 'gestionar-productos',
+    loadComponent: () => import('./gestionar-productos/gestionar-productos.component').then((m) => m.GestionarProductosComponent),
+    canActivate: [AuthGuard, AdminGuard],
+  },
+  
   // Ingreso de Repuestos
   {
     path: 'ingreso-repuestos',

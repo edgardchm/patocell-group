@@ -34,6 +34,7 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   
   ordenId?: number;
   isEditMode = false;
+  modoSoloLectura = false;
   loading = false;
   error = '';
   
@@ -88,6 +89,7 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.detectarModoVisualizacion();
     this.cargarDatosMaestros();
     this.configurarFormulario();
     this.cargarOrdenSiEdicion();
@@ -96,6 +98,16 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  private detectarModoVisualizacion(): void {
+    // Verificar si estamos en modo de solo lectura
+    this.route.queryParams.subscribe(params => {
+      this.modoSoloLectura = params['modo'] === 'ver';
+      if (this.modoSoloLectura) {
+        console.log('👁️ Modo de solo lectura activado');
+      }
+    });
   }
 
   private configurarFormulario(): void {
@@ -112,6 +124,12 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
           fecha_ingreso: new Date().toISOString().split('T')[0]
         });
       }
+    }
+
+    // Si estamos en modo de solo lectura, deshabilitar todo el formulario
+    if (this.modoSoloLectura) {
+      this.ordenForm.disable();
+      console.log('🔒 Formulario deshabilitado en modo de solo lectura');
     }
 
     // Escuchar cambios en costo de reparación y anticipo para calcular total
@@ -163,6 +181,13 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
           next: (respuesta) => {
             console.log('✅ Respuesta completa de la API:', respuesta);
             this.cargarOrdenEnFormulario(respuesta);
+            
+            // Si estamos en modo de solo lectura, deshabilitar el formulario después de cargar
+            if (this.modoSoloLectura) {
+              this.ordenForm.disable();
+              console.log('🔒 Formulario deshabilitado después de cargar la orden');
+            }
+            
             this.loading = false;
           },
           error: (error) => {

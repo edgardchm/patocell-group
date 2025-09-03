@@ -1,0 +1,471 @@
+// Estadísticas
+.stat-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: #1f2937;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #374151;
+    border-color: #4b5563;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .stat-icon {
+    font-size: 2rem;
+    margin-right: 16px;
+    color: #10b981;
+  }
+
+  .stat-content {
+    h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    p {
+      margin: 4px 0 0 0;
+      color: #9ca3af;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+  }
+}
+
+// Tabla de productos
+.table-container {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid #3a3a3a;
+  background: #111827;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.productos-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111827;
+
+  th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #3a3a3a;
+  }
+
+  th {
+    background: #1f2937;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid #4b5563;
+
+    &:hover {
+      background: #374151;
+      color: #10b981;
+    }
+
+    ion-icon {
+      margin-left: 8px;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    &.orden-asc ion-icon {
+      color: #10b981;
+    }
+
+    &.orden-desc ion-icon {
+      color: #ef4444;
+    }
+  }
+
+  .producto-row {
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #1f2937;
+      transform: scale(1.01);
+    }
+
+    td {
+      vertical-align: middle;
+      color: white;
+    }
+  }
+
+  .producto-info {
+    strong {
+      display: block;
+      margin-bottom: 4px;
+      color: white;
+      font-weight: 600;
+    }
+
+    small {
+      color: #9ca3af;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+  }
+
+  .precios {
+    .precio-principal {
+      font-weight: 600;
+      color: #10b981;
+      font-size: 1.1rem;
+    }
+
+    .precio-mayor {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+  }
+
+  .acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+
+    ion-button {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      --min-height: 36px;
+      --border-radius: 8px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        transform: scale(1.1);
+        --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+
+      &[color="primary"] {
+        --background: #3b82f6;
+        --color: white;
+        
+        &:hover {
+          --background: #2563eb;
+        }
+      }
+
+      &[color="secondary"] {
+        --background: #8b5cf6;
+        --color: white;
+        
+        &:hover {
+          --background: #7c3aed;
+        }
+      }
+
+      &[color="danger"] {
+        --background: #ef4444;
+        --color: white;
+        
+        &:hover {
+          --background: #dc2626;
+        }
+      }
+    }
+  }
+}
+
+// Estados de carga y vacío
+.loading-container {
+  text-align: center;
+  padding: 40px 20px;
+
+  ion-spinner {
+    margin-bottom: 16px;
+    --color: #10b981;
+  }
+
+  p {
+    color: #9ca3af;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+
+  ion-icon {
+    color: #6b7280;
+    margin-bottom: 16px;
+    font-size: 4rem;
+  }
+
+  h3 {
+    color: white;
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    color: #9ca3af;
+    margin: 0 0 20px 0;
+    font-size: 16px;
+  }
+
+  ion-button {
+    --background: #10b981;
+    --color: white;
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    --font-weight: 600;
+    
+    &:hover {
+      --background: #059669;
+      --box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+  }
+}
+
+// Paginación
+.pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  .page-info {
+    color: #9ca3af;
+    font-weight: 500;
+    font-size: 14px;
+    background: #1f2937;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #3a3a3a;
+  }
+
+  ion-button {
+    --color: #10b981;
+    --border-color: #10b981;
+    --border-radius: 8px;
+    --font-weight: 500;
+    
+    &:hover {
+      --background: #10b981;
+      --color: white;
+      --box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    &:disabled {
+      --color: #6b7280;
+      --border-color: #6b7280;
+      --background: transparent;
+    }
+  }
+}
+
+// Estilos para el header - Aplicación directa del gradiente
+ion-header {
+  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+  --border-color: transparent !important;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+}
+
+ion-toolbar {
+  --background: transparent !important;
+  --color: white !important;
+  background: transparent !important;
+}
+
+ion-title {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+ion-button {
+  --color: white !important;
+  color: white !important;
+  
+  &:hover {
+    --color: #10b981 !important;
+    color: #10b981 !important;
+  }
+}
+
+// Estilos adicionales usando ::ng-deep para mayor especificidad
+::ng-deep {
+  app-gestionar-productos ion-header {
+    --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important;
+  }
+}
+
+ion-card {
+  margin: 16px;
+  border-radius: 16px;
+  background: #111827;
+  border: 1px solid #3a3a3a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  
+  ion-card-header {
+    background: #1f2937;
+    border-bottom: 1px solid #3a3a3a;
+    border-radius: 16px 16px 0 0;
+    
+    ion-card-title {
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+  
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .productos-table {
+    th, td {
+      padding: 8px;
+      font-size: 0.9rem;
+    }
+
+    .acciones {
+      flex-direction: column;
+      gap: 2px;
+
+      ion-button {
+        --min-height: 28px;
+        --padding-start: 4px;
+        --padding-end: 4px;
+      }
+    }
+  }
+
+  .stat-item {
+    padding: 12px;
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-right: 12px;
+    }
+
+    .stat-content h3 {
+      font-size: 1.2rem;
+    }
+  }
+
+  .pagination-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  ion-card {
+    margin: 12px;
+  }
+}
+
+// Estilos para el searchbar y filtros
+ion-searchbar {
+  --background: #1f2937;
+  --border-radius: 12px;
+  --border: 1px solid #3a3a3a;
+  --color: white;
+  --placeholder-color: #9ca3af;
+  --icon-color: #10b981;
+  
+  &:focus-within {
+    --border-color: #10b981;
+    --background: #374151;
+  }
+}
+
+// Botón de actualizar
+ion-button[fill="outline"] {
+  --border-color: #10b981;
+  --color: #10b981;
+  --border-radius: 12px;
+  --font-weight: 500;
+  
+  &:hover {
+    --background: #10b981;
+    --color: white;
+    --box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  }
+}
+
+// Animaciones
+.producto-row {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Estilos para el contenido principal
+ion-content {
+  --background: #0f172a;
+  --color: white;
+}
+
+// Mejoras para el grid de estadísticas
+ion-grid {
+  ion-row {
+    ion-col {
+      padding: 8px;
+    }
+  }
+}
+
+// Mejoras visuales para badges
+ion-badge {
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  
+  &[color="primary"] {
+    --background: #3b82f6;
+    --color: white;
+  }
+  
+  &[color="success"] {
+    --background: #10b981;
+    --color: white;
+  }
+  
+  &[color="warning"] {
+    --background: #f59e0b;
+    --color: white;
+  }
+  
+  &[color="danger"] {
+    --background: #ef4444;
+    --color: white;
+  }
+}
+
+// Hover effects para botones de acción
+.acciones ion-button:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}

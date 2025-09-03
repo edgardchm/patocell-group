@@ -5,9 +5,9 @@
   .search-card {
     margin: 0;
     border-radius: 16px;
-    background: #111827;
-    border: 1px solid #3a3a3a;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: #FFFFFF;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     
     ion-card-content {
       padding: 24px;
@@ -29,7 +29,7 @@
   }
   
   h2 {
-    color: white;
+    color: black;
     font-size: 18px;
     font-weight: 600;
     margin: 0;
@@ -71,18 +71,18 @@
     
     ion-label {
       display: block;
-      color: #d1d5db;
+      color: #000000;
       font-size: 14px;
       font-weight: 500;
       margin-bottom: 8px;
     }
     
     .sku-input {
-          --background: #1f2937;
+    --background: #FFFFFF;
     --border-radius: 12px;
-    --border: 1px solid #3a3a3a;
-    --color: white;
-    --placeholder-color: #FFFFFF;
+    --border: 1px solid #000000;
+    --color: black;
+    --placeholder-color: #000000;
     --padding-start: 16px;
     --padding-end: 16px;
     --padding-top: 16px;
@@ -102,27 +102,29 @@
     gap: 12px;
     
     .search-btn {
-      --background: #3b82f6;
+      --background: #1f2937;
+      --color: white;
       --border-radius: 12px;
       --padding-top: 16px;
       --padding-bottom: 16px;
       --font-size: 16px;
       --font-weight: 600;
-      --box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+      --box-shadow: 0 4px 16px rgba(31, 41, 55, 0.3);
       
       &:hover {
-        --background: #2563eb;
+        --background: #374151;
       }
       
       &:disabled {
-        --background: #6b7280;
+        --background: #9ca3af;
+        --color: #6b7280;
         --box-shadow: none;
       }
     }
     
     .clear-btn {
-      --border-color: #6b7280;
-      --color: #d1d5db;
+      --border-color: #d1d5db;
+      --color: #374151;
       --border-radius: 12px;
       --padding-top: 16px;
       --padding-bottom: 16px;
@@ -131,7 +133,8 @@
       
       &:hover {
         --border-color: #9ca3af;
-        --color: white;
+        --color: #1f2937;
+        --background: #f9fafb;
       }
     }
   }
@@ -152,7 +155,7 @@
   }
   
   p {
-    color: #666;
+    color: #374151;
     font-size: 16px;
     margin: 0;
   }
@@ -192,9 +195,9 @@
   .product-card {
     margin: 0;
     border-radius: 16px;
-    background: #111827;
-    border: 1px solid #3a3a3a;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: #FFFFFF;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     
     ion-card-content {
       padding: 20px; // Reducido de 24px a 20px
@@ -228,7 +231,7 @@
       }
       
       .header-text {
-        color: white;
+        color: #1f2937;
         font-size: 18px;
         font-weight: 600;
         line-height: 1.2;
@@ -249,7 +252,7 @@
       margin: 0 0 8px 0; // Reducido de 12px a 8px
       font-size: 14px; // Reducido de 20px a 18px
       font-weight: 600;
-      color: white;
+      color: #1f2937;
       line-height: 1.3;
     }
     
@@ -266,7 +269,7 @@
       margin-bottom: 12px;
       
       ion-label {
-        color: #9ca3af;
+        color: #6b7280;
         font-size: 13px;
         font-weight: 500;
         margin-bottom: 4px;
@@ -274,7 +277,7 @@
       }
       
       p {
-        color: white;
+        color: #1f2937;
         font-size: 15px;
         margin: 0;
         line-height: 1.4;
@@ -323,15 +326,15 @@
           }
           
           .quantity-display {
-            background: #374151;
-            border: 1px solid #4b5563;
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
             border-radius: 8px;
             padding: 6px 12px;
             min-width: 48px;
             text-align: center;
             
             span {
-              color: white;
+              color: #1f2937;
               font-size: 14px;
               font-weight: 500;
         }
@@ -595,19 +598,19 @@ ion-toast {
 }
 
 .cart-card {
-  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
-  border: 1px solid #4b5563;
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
   border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   margin-bottom: 16px;
   
   ion-card-header {
-    background: rgba(59, 130, 246, 0.1);
-    border-bottom: 1px solid #4b5563;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
     padding: 16px 20px;
     
     .cart-title {
-      color: white;
+      color: #1f2937;
       font-size: 18px;
       font-weight: 600;
       margin: 0;
@@ -632,8 +635,8 @@ ion-toast {
 }
 
 .cart-item {
-  background: rgba(55, 65, 81, 0.5);
-  border: 1px solid #4b5563;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 12px;
@@ -650,7 +653,7 @@ ion-toast {
       margin-bottom: 8px;
       
       h4 {
-        color: white;
+        color: #1f2937;
         font-size: 16px;
         font-weight: 600;
         margin: 0;
@@ -678,7 +681,7 @@ ion-toast {
       margin-bottom: 12px;
       
       .sku {
-        color: #9ca3af;
+        color: #6b7280;
         font-size: 13px;
         font-weight: 500;
       }
@@ -696,7 +699,7 @@ ion-toast {
       gap: 12px;
       
       ion-label {
-        color: #9ca3af;
+        color: #6b7280;
         font-size: 13px;
         font-weight: 500;
         margin: 0;
@@ -721,15 +724,15 @@ ion-toast {
         }
         
         .quantity-display {
-          background: #374151;
-          border: 1px solid #4b5563;
+          background: #ffffff;
+          border: 1px solid #d1d5db;
           border-radius: 6px;
           padding: 4px 8px;
           min-width: 40px;
           text-align: center;
           
           span {
-            color: white;
+            color: #1f2937;
             font-size: 13px;
             font-weight: 500;
           }
@@ -759,7 +762,7 @@ ion-toast {
     align-items: center;
     
     .total-label {
-      color: #9ca3af;
+      color: #6b7280;
       font-size: 16px;
       font-weight: 600;
     }
@@ -790,19 +793,19 @@ ion-toast {
 }
 
 .sale-card {
-  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
-  border: 1px solid #4b5563;
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
   border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   margin-bottom: 16px;
   
   ion-card-header {
-    background: rgba(16, 185, 129, 0.1);
-    border-bottom: 1px solid #4b5563;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
     padding: 16px 20px;
     
     .sale-title {
-      color: white;
+      color: #1f2937;
       font-size: 18px;
       font-weight: 600;
       margin: 0;
@@ -827,7 +830,7 @@ ion-toast {
     margin-bottom: 16px;
     
     ion-label {
-      color: #9ca3af;
+      color: #6b7280;
       font-size: 13px;
       font-weight: 500;
       margin-bottom: 6px;
@@ -835,10 +838,10 @@ ion-toast {
     }
     
     .sale-input {
-      --background: rgba(55, 65, 81, 0.5);
-      --border: 1px solid #4b5563;
+      --background: #ffffff;
+      --border: 1px solid #d1d5db;
       --border-radius: 8px;
-      --color: white;
+      --color: #1f2937;
       --placeholder-color: #9ca3af;
       --padding-start: 12px;
       --padding-end: 12px;
@@ -864,7 +867,7 @@ ion-toast {
   margin-bottom: 20px;
   
   .vuelto-label {
-    color: #9ca3af;
+    color: #6b7280;
     font-size: 14px;
     font-weight: 500;
   }
@@ -891,8 +894,8 @@ ion-toast {
     font-size: 16px;
     
     &:disabled {
-      --background: #6b7280;
-      --color: #9ca3af;
+      --background: #9ca3af;
+      --color: #6b7280;
     }
     
     ion-icon {
@@ -931,17 +934,17 @@ ion-content {
   .products-card {
     margin: 0;
     border-radius: 16px;
-    background: #111827;
-    border: 1px solid #3a3a3a;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: #FFFFFF;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     
     ion-card-header {
-      background: #1f2937;
-      border-bottom: 1px solid #3a3a3a;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
       border-radius: 16px 16px 0 0;
       
       ion-card-title {
-        color: white;
+        color: #1f2937;
         font-size: 18px;
         font-weight: 600;
         display: flex;
@@ -968,7 +971,7 @@ ion-content {
       align-items: center;
       justify-content: space-between;
       padding: 16px 20px;
-      border-bottom: 1px solid #3a3a3a;
+      border-bottom: 1px solid #e5e7eb;
       cursor: pointer;
       transition: all 0.2s ease;
       
@@ -977,11 +980,11 @@ ion-content {
       }
       
       &:hover {
-        background: #1f2937;
+        background: #f9fafb;
       }
       
       &.selected {
-        background: #1e40af;
+        background: #eff6ff;
         border-left: 4px solid #3b82f6;
       }
       
@@ -989,7 +992,7 @@ ion-content {
         flex: 1;
         
         .product-name {
-          color: white;
+          color: #1f2937;
           font-size: 16px;
           font-weight: 500;
           margin-bottom: 4px;
@@ -997,7 +1000,7 @@ ion-content {
         }
         
         .product-sku {
-          color: #9ca3af;
+          color: #6b7280;
           font-size: 14px;
           margin-bottom: 4px;
         }

@@ -1,0 +1,214 @@
+<ion-header style="--background: white; background: white;">
+  <ion-toolbar style="--background: white; background: white;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard" style="--color: black; color: black;"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: black; font-weight: 600;">Gestión de Productos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirFormulario()" fill="clear" style="--color: black; color: black;">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="false" class="ion-safe-area-top" style="--background: white; background: white;">
+  <!-- Estadísticas -->
+  <ion-card style="--background: white; background: white;">
+    <ion-card-header style="--background: white; background: white;">
+      <ion-card-title style="color: black; font-weight: bold; font-size: 18px;">Estadísticas del Inventario</ion-card-title>
+    </ion-card-header>
+    <ion-card-content style="--background: white; background: white;">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <div class="stat-item">
+                              <ion-icon name="cube" class="stat-icon" style="color: white;"></ion-icon>
+                <div class="stat-content">
+                  <h3 style="color: white; font-weight: bold; font-size: 20px;">{{ productos.length || 0 }}</h3>
+                  <p style="color: white; font-weight: 500; font-size: 14px;">En esta página</p>
+                </div>
+            </div>
+          </ion-col>
+          <ion-col size="6">
+            <div class="stat-item">
+                              <ion-icon name="trending-up" class="stat-icon" style="color: white;"></ion-icon>
+                <div class="stat-content">
+                  <h3 style="color: white; font-weight: bold; font-size: 20px;">{{ paginacion?.total || 0 }}</h3>
+                  <p style="color: white; font-weight: 500; font-size: 14px;">Total en BD</p>
+                </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Filtros y Búsqueda -->
+  <ion-card style="--background: white; background: white;">
+    <ion-card-content style="--background: white; background: white;">
+      <ion-grid>
+        <ion-row style="align-items: center;">
+          <ion-col size="12" size-md="6">
+            <ion-searchbar
+              [(ngModel)]="busqueda"
+              (ionInput)="onBusquedaChange($event)"
+              placeholder="Buscar por SKU o nombre..."
+              show-clear-button="focus"
+              debounce="500"
+              style="--background: white; --color: black; --placeholder-color: black; --icon-color: black; --border-radius: 8px; border-radius: 8px; height: 44px;">
+            </ion-searchbar>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-button expand="block" (click)="cargarProductos()" fill="solid" style="--color: white; --background: linear-gradient(135deg, #2c3e50, #34495e); background: linear-gradient(135deg, #2c3e50, #34495e); color: white; font-weight: 500; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); height: 44px; --border-radius: 8px; border-radius: 8px;">
+              <ion-icon name="refresh" slot="start"></ion-icon>
+              Actualizar
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Tabla de Productos -->
+  <ion-card style="--background: white; background: white;">
+    <ion-card-header style="--background: white; background: white;">
+      <ion-card-title style="color: black; font-weight: bold; font-size: 18px;">Lista de Productos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content style="--background: white; background: white;">
+      <div class="table-container" style="background: white;">
+        <table class="productos-table" style="background: white;">
+          <thead style="background: white;">
+            <tr style="background: white;">
+              <th (click)="cambiarOrden('nombre')" [class]="getClaseOrden('nombre')" style="background: white; color: black; font-weight: bold; font-size: 14px;">
+                Nombre
+                <ion-icon [name]="getIconoOrden('nombre')" style="color: black;"></ion-icon>
+              </th>
+              <th (click)="cambiarOrden('sku')" [class]="getClaseOrden('sku')" style="background: white; color: black; font-weight: bold; font-size: 14px;">
+                SKU
+                <ion-icon [name]="getIconoOrden('sku')" style="color: black;"></ion-icon>
+              </th>
+              <th (click)="cambiarOrden('precio_cliente')" [class]="getClaseOrden('precio_cliente')" style="background: white; color: black; font-weight: bold; font-size: 14px;">
+                Precio Cliente
+                <ion-icon [name]="getIconoOrden('precio_cliente')" style="color: black;"></ion-icon>
+              </th>
+              <th (click)="cambiarOrden('stock')" [class]="getClaseOrden('stock')" style="background: white; color: black; font-weight: bold; font-size: 14px;">
+                Stock
+                <ion-icon [name]="getIconoOrden('stock')" style="color: black;"></ion-icon>
+              </th>
+              <th style="background: white; color: black; font-weight: bold; font-size: 14px;">Marca</th>
+              <th style="background: white; color: black; font-weight: bold; font-size: 14px;">Tipo</th>
+              <th style="background: white; color: black; font-weight: bold; font-size: 14px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody style="background: white;">
+            <tr *ngFor="let producto of productos" class="producto-row" style="background: white;">
+              <td style="background: white; color: black;">
+                <div class="producto-info">
+                  <strong style="color: black; font-weight: bold; font-size: 14px;">{{ producto.nombre }}</strong>
+                </div>
+              </td>
+              <td style="background: white;">
+                <ion-badge color="primary" style="--background: black; --color: white;">{{ producto.sku }}</ion-badge>
+              </td>
+              <td style="background: white; color: black;">
+                <div class="precios">
+                  <div class="precio-principal" style="color: black; font-weight: bold; font-size: 14px;">${{ producto.precio_cliente | number:'1.2-2' }}</div>
+                  <div class="precio-mayor" *ngIf="producto.precio_mayorista" style="color: black; font-weight: 500; font-size: 12px;">
+                    Mayor: ${{ producto.precio_mayorista | number:'1.2-2' }}
+                  </div>
+                </div>
+              </td>
+              <td style="background: white;">
+                <ion-badge 
+                  [color]="(producto.stock || 0) > 10 ? 'success' : (producto.stock || 0) > 0 ? 'warning' : 'danger'"
+                  style="--background: black; --color: white;">
+                  {{ producto.stock || 0 }}
+                </ion-badge>
+              </td>
+              <td style="background: white; color: black; font-weight: 500; font-size: 14px;">{{ producto.marca_nombre || 'N/A' }}</td>
+              <td style="background: white; color: black; font-weight: 500; font-size: 14px;">{{ producto.tipo_nombre || 'N/A' }}</td>
+              <td style="background: white;">
+                <div class="acciones">
+                  <ion-button 
+                    fill="clear" 
+                    size="small" 
+                    (click)="abrirFormulario(producto)"
+                    color="primary"
+                    style="--color: black;">
+                    <ion-icon name="create" slot="icon-only"></ion-icon>
+                  </ion-button>
+                  <ion-button 
+                    fill="clear" 
+                    size="small" 
+                    (click)="abrirModalStock(producto)"
+                    color="secondary"
+                    style="--color: black;">
+                    <ion-icon name="trending-up" slot="icon-only"></ion-icon>
+                  </ion-button>
+                  <ion-button 
+                    fill="clear" 
+                    size="small" 
+                    (click)="confirmarEliminacion(producto)"
+                    color="danger"
+                    style="--color: black;">
+                    <ion-icon name="trash" slot="icon-only"></ion-icon>
+                  </ion-button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Estado de carga -->
+        <div *ngIf="cargando" class="loading-container">
+          <ion-spinner name="crescent" style="--color: black;"></ion-spinner>
+          <p style="color: black;">Cargando productos...</p>
+        </div>
+
+        <!-- Sin productos -->
+        <div *ngIf="!cargando && productos.length === 0" class="empty-state">
+          <ion-icon name="cube-outline" size="large" style="color: black;"></ion-icon>
+          <h3 style="color: black;">No hay productos</h3>
+          <p style="color: black;">Comienza agregando tu primer producto</p>
+          <ion-button (click)="abrirFormulario()" fill="solid" style="--background: linear-gradient(135deg, #2c3e50, #34495e); --color: white; background: linear-gradient(135deg, #2c3e50, #34495e); color: white; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); border-radius: 8px; font-weight: 500;">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Agregar Producto
+          </ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Paginación -->
+  <ion-card *ngIf="paginacion?.total_paginas > 1" style="--background: white; background: white;">
+    <ion-card-content style="--background: white; background: white;">
+      <div class="pagination-container" style="background: white; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; padding: 10px;">
+        <ion-button 
+          [disabled]="paginacion?.pagina === 1"
+          (click)="cambiarPagina(paginacion.pagina - 1)"
+          fill="solid"
+          style="--color: white; --background: linear-gradient(135deg, #2c3e50, #34495e); background: linear-gradient(135deg, #2c3e50, #34495e); color: white; --border-color: #2c3e50; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); border-radius: 8px; font-weight: 500; min-width: 120px; height: 44px;">
+          <ion-icon name="chevron-back" slot="start"></ion-icon>
+          Anterior
+        </ion-button>
+
+        <div class="page-info" style="color: white; font-weight: bold; font-size: 16px; background: linear-gradient(135deg, #2c3e50, #34495e); padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); text-align: center; min-width: 150px;">
+          Página {{ paginacion?.pagina }} de {{ paginacion?.total_paginas }}
+        </div>
+
+        <ion-button 
+          [disabled]="paginacion?.pagina === paginacion?.total_paginas"
+          (click)="cambiarPagina(paginacion.pagina + 1)"
+          fill="solid"
+          style="--color: white; --background: linear-gradient(135deg, #2c3e50, #34495e); background: linear-gradient(135deg, #2c3e50, #34495e); color: white; --border-color: #2c3e50; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); border-radius: 8px; font-weight: 500; min-width: 120px; height: 44px;">
+          Siguiente
+          <ion-icon name="chevron-forward" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Espaciado adicional para el footer -->
+  <div style="height: 100px;"></div>
+</ion-content>

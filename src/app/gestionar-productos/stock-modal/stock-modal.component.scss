@@ -1,0 +1,359 @@
+// Información del producto
+.stock-info {
+  padding: 16px;
+}
+
+.stock-current {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  ion-icon {
+    font-size: 2.5rem;
+    color: #10b981;
+  }
+
+  .stock-details {
+    h2 {
+      margin: 0 0 8px 0;
+      color: black;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      color: black;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+  }
+}
+
+// Formulario
+ion-list {
+  padding: 0;
+}
+
+ion-item-divider {
+  --background: white;
+  --color: black;
+  font-weight: 600;
+  margin-top: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --background: white;
+  
+  &:hover {
+    --background: #f3f4f6;
+  }
+}
+
+ion-label[position="stacked"] {
+  font-weight: 500;
+  color: black;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+ion-input, ion-select {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --background: white;
+  --border: 1px solid #e5e7eb;
+  --border-radius: 8px;
+  --color: black;
+  --placeholder-color: black;
+  --placeholder-opacity: 1;
+  margin-top: 8px;
+  
+  &:focus-within {
+    --border-color: #3b82f6;
+    --background: white;
+  }
+}
+
+ion-input.ion-invalid {
+  --border-color: #ef4444;
+}
+
+ion-note[color="danger"] {
+  font-size: 0.8rem;
+  margin: 4px 16px 0 16px;
+  display: block;
+  color: #ef4444;
+}
+
+// Vista previa del resultado
+.preview-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 16px;
+
+  .stock-before, .stock-after {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    flex: 1;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+      transform: translateY(-2px);
+    }
+
+    ion-icon {
+      font-size: 2rem;
+    }
+
+    span {
+      font-weight: 500;
+      color: black;
+      font-size: 0.9rem;
+    }
+  }
+
+  .stock-before {
+    ion-icon {
+      color: #6b7280;
+    }
+  }
+
+  .stock-after {
+    ion-icon {
+      color: #10b981;
+    }
+  }
+
+  .operation-arrow {
+    ion-icon {
+      font-size: 1.5rem;
+      color: #2c3e50;
+    }
+  }
+}
+
+// Botones de acción
+.form-actions {
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+
+  ion-button {
+    margin: 0;
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  ion-button[color="primary"] {
+    --background: linear-gradient(135deg, #2c3e50, #34495e);
+    --color: white;
+    
+    &:hover {
+      --background: linear-gradient(135deg, #1a252f, #2c3e50);
+    }
+  }
+
+  ion-button[fill="outline"] {
+    --border-color: #2c3e50;
+    --color: #2c3e50;
+    
+    &:hover {
+      --border-color: #1a252f;
+      --color: #1a252f;
+      --background: rgba(44, 62, 80, 0.1);
+    }
+  }
+}
+
+// Estilos para el header y tarjetas
+ion-header {
+  --background: white !important;
+  --border-color: #e5e7eb !important;
+  
+  ion-toolbar {
+    --background: white !important;
+    --color: black !important;
+    
+    ion-title {
+      color: black !important;
+      font-weight: 600;
+    }
+    
+    ion-button {
+      --color: black !important;
+      
+      &:hover {
+        --color: #374151 !important;
+      }
+    }
+  }
+}
+
+ion-card {
+  margin: 16px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  ion-card-header {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 16px 16px 0 0;
+    
+    ion-card-title {
+      color: black;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    ion-card-subtitle {
+      color: black;
+      font-size: 14px;
+    }
+  }
+  
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+// Estilos para el contenido principal
+ion-content {
+  --background: white;
+  --color: black;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .stock-info {
+    padding: 12px;
+  }
+
+  .stock-current {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+
+    ion-icon {
+      font-size: 2rem;
+    }
+  }
+
+  .preview-result {
+    flex-direction: column;
+    gap: 12px;
+
+    .operation-arrow {
+      transform: rotate(90deg);
+    }
+  }
+
+  ion-item {
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+
+  .form-actions {
+    padding: 16px 12px;
+  }
+  
+  ion-card {
+    margin: 12px;
+  }
+}
+
+// Animaciones
+.stock-current {
+  animation: slideInDown 0.3s ease-out;
+}
+
+.preview-result {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Estados de hover
+ion-item:hover {
+  --background: var(--ion-color-light-tint);
+  transition: background-color 0.2s ease;
+}
+
+// Mejoras para campos numéricos
+ion-input[type="number"] {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+// Estilos para selectores
+ion-select {
+  --placeholder-color: black !important;
+  --placeholder-opacity: 1 !important;
+  color: black !important;
+  
+  &::part(placeholder) {
+    color: black !important;
+    opacity: 1 !important;
+  }
+  
+  &::part(text) {
+    color: black !important;
+  }
+}
+
+// Validación visual
+ion-item.item-has-focus {
+  --background: var(--ion-color-light-tint);
+}
+
+ion-item.item-has-error {
+  --background: var(--ion-color-danger-tint);
+}

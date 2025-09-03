@@ -58,6 +58,46 @@ export class UsuarioAdminComponent implements OnInit {
     return this.filteredUsuarios.filter(u => u.rol === 'usuario').length;
   }
 
+  // Propiedades para detectar filtros activos
+  get isFilteredByAdmin(): boolean {
+    if (this.filteredUsuarios.length === 0 || this.filteredUsuarios.length === this.usuarios.length) {
+      return false;
+    }
+    return this.filteredUsuarios.every(u => u.rol === 'admin');
+  }
+
+  get isFilteredByVendedor(): boolean {
+    if (this.filteredUsuarios.length === 0 || this.filteredUsuarios.length === this.usuarios.length) {
+      return false;
+    }
+    return this.filteredUsuarios.every(u => u.rol === 'vendedor');
+  }
+
+  get isFilteredByTecnico(): boolean {
+    if (this.filteredUsuarios.length === 0 || this.filteredUsuarios.length === this.usuarios.length) {
+      return false;
+    }
+    return this.filteredUsuarios.every(u => u.rol === 'tecnico');
+  }
+
+  get isFilteredByVentas(): boolean {
+    if (this.filteredUsuarios.length === 0 || this.filteredUsuarios.length === this.usuarios.length) {
+      return false;
+    }
+    return this.filteredUsuarios.every(u => u.rol === 'ventas');
+  }
+
+  get isFilteredByUsuario(): boolean {
+    if (this.filteredUsuarios.length === 0 || this.filteredUsuarios.length === this.usuarios.length) {
+      return false;
+    }
+    return this.filteredUsuarios.every(u => u.rol === 'usuario');
+  }
+
+  get isShowingAll(): boolean {
+    return this.filteredUsuarios.length === this.usuarios.length;
+  }
+
   constructor(
     private usuariosService: UsuariosService,
     private formBuilder: FormBuilder,
@@ -82,6 +122,13 @@ export class UsuarioAdminComponent implements OnInit {
 
   ngOnInit() {
     this.loadUsuarios();
+  }
+
+  /**
+   * Selecciona un usuario
+   */
+  selectUsuario(usuario: Usuario) {
+    this.selectedUsuario = usuario;
   }
 
   /**
@@ -116,6 +163,41 @@ export class UsuarioAdminComponent implements OnInit {
         usuario.rol.toLowerCase().includes(this.searchTerm.toLowerCase())
       );
     }
+  }
+
+  /**
+   * Filtra usuarios por rol específico
+   */
+  filterByRol(rol: string) {
+    if (rol === 'todos') {
+      this.filteredUsuarios = this.usuarios;
+    } else {
+      this.filteredUsuarios = this.usuarios.filter(usuario => usuario.rol === rol);
+    }
+    this.searchTerm = ''; // Limpiar búsqueda cuando se filtra por rol
+  }
+
+  /**
+   * Obtiene el título de la lista según el filtro activo
+   */
+  getListTitle(): string {
+    if (this.filteredUsuarios.length === this.usuarios.length) {
+      return 'Todos los Usuarios';
+    }
+    
+    if (this.filteredUsuarios.length > 0) {
+      const rol = this.filteredUsuarios[0].rol;
+      switch (rol) {
+        case 'admin': return 'Administradores';
+        case 'vendedor': return 'Vendedores';
+        case 'tecnico': return 'Técnicos';
+        case 'ventas': return 'Usuarios de Ventas';
+        case 'usuario': return 'Usuarios Generales';
+        default: return 'Usuarios Filtrados';
+      }
+    }
+    
+    return 'Usuarios';
   }
 
   /**

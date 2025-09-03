@@ -33,11 +33,6 @@
           <ion-label>Dashboard</ion-label>
         </ion-item>
         
-        <ion-item routerLink="/ingreso-repuestos" routerLinkActive="selected" (click)="closeMenu()">
-          <ion-icon name="construct" slot="start"></ion-icon>
-          <ion-label>Agregar Tipo de Repuesto</ion-label>
-        </ion-item>
-        
         <ion-item routerLink="/ordenes-servicio" routerLinkActive="selected" (click)="closeMenu()">
           <ion-icon name="hardware-chip" slot="start"></ion-icon>
           <ion-label>Órdenes de Servicio</ion-label>
@@ -49,10 +44,35 @@
             <ion-label>Inventario</ion-label>
           </ion-item>
           
-          <ion-item routerLink="/gestionar-inventario-repuestos" routerLinkActive="selected" (click)="closeMenu()">
-            <ion-icon name="add-circle" slot="start"></ion-icon>
-            <ion-label>Registrar Repuesto</ion-label>
+          <!-- Sub-menú de Gestión de Inventario -->
+          <ion-item button (click)="toggleInventorySubmenu()" class="submenu-parent" detail="false">
+            <ion-icon name="settings" slot="start"></ion-icon>
+            <ion-label>Gestión de Inventario</ion-label>
+            <ion-icon 
+              name="arrow-down" 
+              slot="end"
+              class="submenu-arrow"
+              [class.rotated]="isInventorySubmenuOpen">
+            </ion-icon>
           </ion-item>
+          
+          <!-- Elementos del sub-menú -->
+          <div class="submenu-items" [class.submenu-open]="isInventorySubmenuOpen">
+            <ion-item routerLink="/ingreso-repuestos" routerLinkActive="selected" (click)="closeMenu()" class="submenu-item">
+              <ion-icon name="construct" slot="start"></ion-icon>
+              <ion-label>Agregar Tipo de Repuesto</ion-label>
+            </ion-item>
+            
+            <ion-item routerLink="/gestionar-inventario-repuestos" routerLinkActive="selected" (click)="closeMenu()" class="submenu-item">
+              <ion-icon name="add-circle" slot="start"></ion-icon>
+              <ion-label>Registrar Repuesto</ion-label>
+            </ion-item>
+
+            <ion-item routerLink="/gestionar-productos" routerLinkActive="selected" (click)="closeMenu()" class="submenu-item">
+              <ion-icon name="cube" slot="start"></ion-icon>
+              <ion-label>Administrar Productos</ion-label>
+            </ion-item>
+          </div>
         }
         
         <ion-item routerLink="/ventas/nueva" routerLinkActive="selected" (click)="closeMenu()">
@@ -60,19 +80,12 @@
           <ion-label>Nueva Venta</ion-label>
         </ion-item>
         
-
-        
         <ion-item routerLink="/ventas/historial" routerLinkActive="selected" (click)="closeMenu()">
           <ion-icon name="list" slot="start"></ion-icon>
           <ion-label>Historial Ventas</ion-label>
         </ion-item>
         
-        @if (authService.canViewReports()) {
-          <ion-item routerLink="/reportes/ventas" routerLinkActive="selected" (click)="closeMenu()">
-            <ion-icon name="bar-chart" slot="start"></ion-icon>
-            <ion-label>Reportes</ion-label>
-          </ion-item>
-        }
+
         
         @if (authService.canManageUsers()) {
           <ion-item routerLink="/usuarios" routerLinkActive="selected" (click)="closeMenu()">

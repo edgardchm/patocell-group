@@ -1,0 +1,123 @@
+<ion-header style="--background: white; background: white;">
+  <ion-toolbar style="--background: white; background: white;">
+    <ion-title style="color: black; font-weight: 600;">Gestionar Stock</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()" fill="clear" style="--color: black; color: black;">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="--background: white; background: white;">
+  <div class="stock-info" *ngIf="producto">
+    <ion-card style="--background: white; background: white;">
+      <ion-card-header style="--background: white; background: white;">
+        <ion-card-title style="color: black;">{{ producto.nombre }}</ion-card-title>
+        <ion-card-subtitle style="color: black;">SKU: {{ producto.sku }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content style="--background: white; background: white;">
+        <div class="stock-current">
+          <ion-icon name="cube" color="primary" style="color: black;"></ion-icon>
+          <div class="stock-details">
+            <h2 style="color: black;">Stock Actual: {{ stockActual }}</h2>
+            <p style="color: black;">{{ producto.tipo_nombre || 'Sin tipo' }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <form [formGroup]="stockForm" (ngSubmit)="actualizarStock()" style="background: white;">
+    <ion-list style="--background: white; background: white;">
+      <ion-item-divider style="--background: white; background: white;">
+        <ion-label style="color: black; font-weight: bold;">Operación de Stock</ion-label>
+      </ion-item-divider>
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">Tipo de Operación *</ion-label>
+        <ion-select 
+          formControlName="operacion" 
+          (ionChange)="onOperacionChange($event)"
+          placeholder="Seleccione la operación"
+          style="--color: black; --placeholder-color: black; --placeholder-opacity: 1; color: black !important;">
+          <ion-select-option value="agregar">Agregar Stock</ion-select-option>
+          <ion-select-option value="quitar">Quitar Stock</ion-select-option>
+          <ion-select-option value="setear">Establecer Stock</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item style="--background: white; background: white;">
+        <ion-label position="stacked" style="color: black;">Cantidad *</ion-label>
+        <ion-input 
+          type="number" 
+          formControlName="cantidad" 
+          placeholder="Ingrese la cantidad"
+          [class.ion-invalid]="esCampoInvalido('cantidad')"
+          style="--color: black; --placeholder-color: black;">
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="esCampoInvalido('cantidad')">
+        {{ getCampoError('cantidad') }}
+      </ion-note>
+
+      <!-- Información de la operación -->
+      <ion-item style="--background: white; background: white;">
+        <ion-label>
+          <h3 style="color: black;">{{ getOperacionDescripcion() }}</h3>
+          <p *ngIf="operacionSeleccionada === 'quitar'" style="color: black;">
+            Stock disponible: {{ stockActual }}
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <!-- Vista previa del resultado -->
+    <ion-card *ngIf="stockForm.get('cantidad')?.value > 0" style="--background: white; background: white;">
+      <ion-card-header style="--background: white; background: white;">
+        <ion-card-title style="color: black;">Vista Previa</ion-card-title>
+      </ion-card-header>
+      <ion-card-content style="--background: white; background: white;">
+        <div class="preview-result">
+          <div class="stock-before">
+            <ion-icon name="cube-outline" color="medium" style="color: black;"></ion-icon>
+            <span style="color: black;">Stock Actual: {{ stockActual }}</span>
+          </div>
+          
+          <div class="operation-arrow">
+            <ion-icon name="arrow-forward" color="primary" style="color: black;"></ion-icon>
+          </div>
+          
+          <div class="stock-after">
+            <ion-icon name="cube" color="success" style="color: black;"></ion-icon>
+            <span style="color: black;">Stock Resultante: {{ calcularStockResultante() }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botones de acción -->
+    <div class="form-actions" style="padding: 16px; background: white;">
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="cargando || stockForm.invalid"
+        fill="solid"
+        style="--color: white; --background: linear-gradient(135deg, #2c3e50, #34495e); background: linear-gradient(135deg, #2c3e50, #34495e); color: white; border-radius: 8px; font-weight: 500; box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3); height: 44px; margin-bottom: 12px;">
+        <ion-spinner *ngIf="cargando" name="crescent" style="--color: white;"></ion-spinner>
+        <ion-icon *ngIf="!cargando" name="checkmark" slot="start"></ion-icon>
+        {{ cargando ? 'Actualizando...' : 'Actualizar Stock' }}
+      </ion-button>
+
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        (click)="cancelar()"
+        [disabled]="cargando"
+        style="--color: #2c3e50; --border-color: #2c3e50; border-radius: 8px; font-weight: 500; box-shadow: 0 2px 4px rgba(44, 62, 80, 0.2); height: 44px;">
+        <ion-icon name="close" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

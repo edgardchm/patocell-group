@@ -142,3 +142,62 @@ ion-menu ion-item::part(native) {
 ion-menu ion-item:hover {
   --background: rgba(0, 0, 0, 0.05);
 }
+
+// Estilos para el sub-menú de gestión de inventario
+.submenu-parent {
+  --background: rgba(0, 0, 0, 0.03);
+  --color: #333;
+  font-weight: 600;
+}
+
+.submenu-parent ion-icon[slot="start"] {
+  color: #333 !important;
+}
+
+.submenu-arrow {
+  transition: transform 0.3s ease;
+  color: #1976d2;
+}
+
+.submenu-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.submenu-items {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: rgba(0, 0, 0, 0.02);
+  margin: 0 8px;
+  border-radius: 0 0 8px 8px;
+}
+
+.submenu-items.submenu-open {
+  max-height: 200px; // Altura suficiente para mostrar los elementos
+}
+
+.submenu-item {
+  --padding-start: 32px; // Indentación para mostrar jerarquía
+  --background: transparent;
+  margin: 0;
+  border-radius: 0;
+}
+
+.submenu-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+// Hover effect para elementos del sub-menú
+.submenu-item:hover {
+  --background: rgba(0, 0, 0, 0.05);
+}
+
+// Estilos para elementos seleccionados del sub-menú
+.submenu-item.selected {
+  --background: #e3f2fd !important;
+  --color: #1976d2 !important;
+}
+
+.submenu-item.selected ion-icon {
+  color: #1976d2 !important;
+}

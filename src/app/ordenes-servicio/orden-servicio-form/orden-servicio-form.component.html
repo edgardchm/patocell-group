@@ -1,4 +1,4 @@
-<app-header [title]="isEditMode ? 'Editar Orden de Servicio' : 'Nueva Orden de Servicio'"></app-header>
+<app-header [title]="modoSoloLectura ? 'Ver Orden de Servicio' : (isEditMode ? 'Editar Orden de Servicio' : 'Nueva Orden de Servicio')"></app-header>
 
 <ion-content [fullscreen]="false" class="ion-safe-area-top">
   
@@ -37,15 +37,6 @@
               <ion-label>Fecha de Ingreso *</ion-label>
               <ion-input 
                 formControlName="fecha_ingreso"
-                type="date"
-                class="form-input">
-              </ion-input>
-            </div>
-            
-            <div class="form-group">
-              <ion-label>Fecha de Entrega Estimada</ion-label>
-              <ion-input 
-                formControlName="fecha_entrega_estimada"
                 type="date"
                 class="form-input">
               </ion-input>
@@ -625,7 +616,7 @@
     </div>
 
     <!-- Acciones del formulario -->
-    <div class="form-actions">
+    <div class="form-actions" *ngIf="!modoSoloLectura">
       <ion-button 
         type="button"
         fill="outline"
@@ -641,6 +632,18 @@
         class="submit-btn">
         <ion-icon name="checkmark" slot="start"></ion-icon>
         {{ isEditMode ? 'Actualizar' : 'Crear' }} Orden
+      </ion-button>
+    </div>
+
+    <!-- Botón de volver en modo solo lectura -->
+    <div class="form-actions" *ngIf="modoSoloLectura">
+      <ion-button 
+        type="button"
+        fill="outline"
+        (click)="cancelar()"
+        class="back-btn">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        Volver
       </ion-button>
     </div>
   </form>

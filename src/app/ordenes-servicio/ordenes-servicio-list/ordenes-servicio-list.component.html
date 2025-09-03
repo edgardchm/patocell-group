@@ -1,7 +1,5 @@
 <app-header title="Órdenes de Servicio"></app-header>
 
-
-
 <ion-content [fullscreen]="false" class="ion-safe-area-top">
   <!-- Sección para crear nueva orden -->
   <div class="create-order-section">
@@ -15,10 +13,8 @@
               <p>Registra una nueva orden para un cliente y equipo</p>
             </div>
           </div>
-          
-          <ion-button 
-            (click)="navegarANuevaOrden()" 
-            class="create-order-btn">
+
+          <ion-button (click)="navegarANuevaOrden()" class="create-order-btn">
             <ion-icon name="add" slot="start"></ion-icon>
             Crear Nueva Orden
           </ion-button>
@@ -26,7 +22,7 @@
       </ion-card-content>
     </ion-card>
   </div>
-  
+
   <!-- Sección de búsqueda -->
   <!-- <div class="search-section">
     <ion-card class="search-card">
@@ -73,7 +69,7 @@
   </div> -->
 
   <!-- Sección de filtros -->
-  <div class="filters-section" *ngIf="!loading && ordenes.length > 0">
+  <!-- <div class="filters-section" *ngIf="!loading && ordenes.length > 0">
     <ion-card class="filters-card">
       <ion-card-header (click)="toggleFiltros()">
         <ion-card-title [class.expanded]="filtrosExpandidos">
@@ -82,88 +78,112 @@
           <ion-icon name="chevron-down" slot="end"></ion-icon>
         </ion-card-title>
       </ion-card-header>
-      
+
       <ion-card-content *ngIf="filtrosExpandidos">
         <div class="filters-form">
           <div class="filters-grid">
             <div class="form-group">
               <ion-label>Estado</ion-label>
-              <ion-select 
-                [(ngModel)]="filtros.estado" 
+              <ion-select
+                [(ngModel)]="filtros.estado"
                 placeholder="Seleccionar estado"
-                class="filter-input">
-                <ion-select-option value="">Todos los estados</ion-select-option>
-                <ion-select-option value="PENDIENTE">Pendiente</ion-select-option>
-                <ion-select-option value="EN_DIAGNOSTICO">En Diagnóstico</ion-select-option>
-                <ion-select-option value="EN_REPARACION">En Reparación</ion-select-option>
-                <ion-select-option value="ESPERANDO_REPUESTOS">Esperando Repuestos</ion-select-option>
-                <ion-select-option value="LISTO_PARA_ENTREGA">Listo para Entrega</ion-select-option>
-                <ion-select-option value="ENTREGADO">Entregado</ion-select-option>
-                <ion-select-option value="CANCELADO">Cancelado</ion-select-option>
+                class="filter-input"
+              >
+                <ion-select-option value=""
+                  >Todos los estados</ion-select-option
+                >
+                <ion-select-option value="PENDIENTE"
+                  >Pendiente</ion-select-option
+                >
+                <ion-select-option value="EN_DIAGNOSTICO"
+                  >En Diagnóstico</ion-select-option
+                >
+                <ion-select-option value="EN_REPARACION"
+                  >En Reparación</ion-select-option
+                >
+                <ion-select-option value="ESPERANDO_REPUESTOS"
+                  >Esperando Repuestos</ion-select-option
+                >
+                <ion-select-option value="LISTO_PARA_ENTREGA"
+                  >Listo para Entrega</ion-select-option
+                >
+                <ion-select-option value="ENTREGADO"
+                  >Entregado</ion-select-option
+                >
+                <ion-select-option value="CANCELADO"
+                  >Cancelado</ion-select-option
+                >
               </ion-select>
             </div>
-            
+
             <div class="form-group">
               <ion-label>Fecha Desde</ion-label>
-              <ion-input 
-                [(ngModel)]="filtros.fecha_desde" 
+              <ion-input
+                [(ngModel)]="filtros.fecha_desde"
                 type="date"
-                class="filter-input">
+                class="filter-input"
+              >
               </ion-input>
             </div>
-            
+
             <div class="form-group">
               <ion-label>Fecha Hasta</ion-label>
-              <ion-input 
-                [(ngModel)]="filtros.fecha_hasta" 
+              <ion-input
+                [(ngModel)]="filtros.fecha_hasta"
                 type="date"
-                class="filter-input">
+                class="filter-input"
+              >
               </ion-input>
             </div>
-            
+
             <div class="form-group">
               <ion-label>Técnico</ion-label>
-              <ion-select 
-                [(ngModel)]="filtros.tecnico_id" 
+              <ion-select
+                [(ngModel)]="filtros.tecnico_id"
                 placeholder="Seleccionar técnico"
-                class="filter-input">
-                <ion-select-option value="">Todos los técnicos</ion-select-option>
-                <ion-select-option 
-                  *ngFor="let tecnico of tecnicos" 
-                  [value]="tecnico.id">
+                class="filter-input"
+              >
+                <ion-select-option value=""
+                  >Todos los técnicos</ion-select-option
+                >
+                <ion-select-option
+                  *ngFor="let tecnico of tecnicos"
+                  [value]="tecnico.id"
+                >
                   {{ tecnico.nombre }}
                 </ion-select-option>
               </ion-select>
             </div>
-            
+
             <div class="form-group">
               <ion-label>Marca</ion-label>
-              <ion-select 
-                [(ngModel)]="filtros.marca" 
+              <ion-select
+                [(ngModel)]="filtros.marca"
                 placeholder="Seleccionar marca"
-                class="filter-input">
+                class="filter-input"
+              >
                 <ion-select-option value="">Todas las marcas</ion-select-option>
-                <ion-select-option 
-                  *ngFor="let marca of marcas" 
-                  [value]="marca.marca">
+                <ion-select-option
+                  *ngFor="let marca of marcas"
+                  [value]="marca.marca"
+                >
                   {{ marca.marca }}
                 </ion-select-option>
               </ion-select>
             </div>
           </div>
-          
+
           <div class="filter-actions">
-            <ion-button 
-              (click)="aplicarFiltros()" 
-              class="apply-filters-btn">
+            <ion-button (click)="aplicarFiltros()" class="apply-filters-btn">
               <ion-icon name="checkmark" slot="start"></ion-icon>
               Aplicar Filtros
             </ion-button>
-            
-            <ion-button 
-              (click)="limpiarFiltros()" 
+
+            <ion-button
+              (click)="limpiarFiltros()"
               fill="outline"
-              class="clear-filters-btn">
+              class="clear-filters-btn"
+            >
               <ion-icon name="refresh" slot="start"></ion-icon>
               Limpiar Filtros
             </ion-button>
@@ -171,16 +191,13 @@
         </div>
       </ion-card-content>
     </ion-card>
-  </div>
-
-  
+  </div> -->
 
   <!-- Indicador de carga -->
   <div class="loading-container" *ngIf="loading">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Cargando órdenes...</p>
   </div>
-
 
   <!-- Sección de órdenes -->
   <div class="orders-section" *ngIf="!loading && ordenes.length > 0">
@@ -191,16 +208,14 @@
             <ion-icon name="document-text" slot="start"></ion-icon>
             Órdenes de Servicio ({{ totalElementos || 0 }})
           </div>
-          
-          <ion-button 
-            (click)="navegarANuevaOrden()" 
-            class="new-order-btn">
+
+          <ion-button (click)="navegarANuevaOrden()" class="new-order-btn">
             <ion-icon name="add" slot="start"></ion-icon>
             Nueva Orden
           </ion-button>
         </div>
       </ion-card-header>
-      
+
       <ion-card-content>
         <div class="orders-table">
           <!-- Encabezado de la tabla -->
@@ -214,105 +229,154 @@
             <div class="header-actions">Acciones</div>
             <div class="header-estado">Estado</div>
           </div>
-          
-          <!-- Filas de órdenes -->
-          <div 
-            *ngFor="let orden of ordenes" 
-            class="order-row">
-            
-            <div class="order-code cell-code" (click)="navegarADetalleOrden(orden.id!)">
-              {{ orden.codigo_orden || 'Sin código' }}
-            </div>
-            
-            <div class="order-date cell-date">
-              {{ orden.fecha_ingreso ? formatearFecha(orden.fecha_ingreso) : 'Sin fecha' }}
-            </div>
-            
-            <div class="order-client cell-client">
-              {{ orden.cliente || orden.cliente_nombre || 'Sin nombre' }}
-            </div>
-            
-            <div class="order-phone cell-phone">
-              {{ orden.cliente_telefono || 'Sin teléfono' }}
-            </div>
-            
-            <div class="order-equipment cell-equipment">
-              {{ (orden.marca || '') + ' ' + (orden.modelo || '') || 'Sin equipo' }}
-            </div>
-            
 
-            
-            <div class="order-total cell-total">
-              {{ orden.total ? formatearMoneda(orden.total) : 'Sin total' }}
+          <!-- Filas de órdenes -->
+          <div *ngFor="let orden of ordenes" class="order-row">
+            <div
+              class="order-code cell-code"
+              (click)="navegarADetalleOrden(orden.id!)"
+            >
+              {{ orden.codigo_orden || "Sin código" }}
             </div>
-            
+
+            <div class="order-date cell-date">
+              {{
+                orden.fecha_ingreso
+                  ? formatearFecha(orden.fecha_ingreso)
+                  : "Sin fecha"
+              }}
+            </div>
+
+            <div class="order-client cell-client">
+              {{ orden.cliente || orden.cliente_nombre || "Sin nombre" }}
+            </div>
+
+            <div class="order-phone cell-phone">
+              {{ orden.cliente_telefono || "Sin teléfono" }}
+            </div>
+
+            <div class="order-equipment cell-equipment">
+              {{
+                (orden.marca || "") + " " + (orden.modelo || "") || "Sin equipo"
+              }}
+            </div>
+
+            <div class="order-total cell-total">
+              {{ orden.total ? formatearMoneda(orden.total) : "Sin total" }}
+            </div>
+
             <div class="order-actions cell-actions">
-              <ion-button 
-                (click)="navegarADetalleOrden(getOrdenId(orden))" 
-                fill="clear" 
+              <ion-button
+                (click)="navegarADetalleOrden(getOrdenId(orden))"
+                fill="clear"
                 size="small"
-                class="action-btn view-btn">
+                class="action-btn view-btn"
+              >
                 <ion-icon name="eye" slot="icon-only"></ion-icon>
               </ion-button>
-              
-              <ion-button 
-                (click)="abrirModalEstadoReparacion(orden)" 
-                fill="clear" 
+
+              <ion-button
+                (click)="abrirModalEstadoReparacion(orden)"
+                fill="clear"
                 size="small"
-                class="action-btn edit-btn">
+                class="action-btn edit-btn"
+              >
                 <ion-icon name="settings" slot="icon-only"></ion-icon>
               </ion-button>
-              
-              <ion-button 
-                (click)="confirmarEliminacion(orden)" 
-                fill="clear" 
+
+              <ion-button
+                (click)="confirmarEliminacion(orden)"
+                fill="clear"
                 size="small"
                 class="action-btn delete-btn"
-                [disabled]="orden.estado === 'ENTREGADO' || orden.estado === 'CANCELADO'"
-                [title]="orden.estado === 'ENTREGADO' ? 'No se puede eliminar una orden entregada' : 
-                         orden.estado === 'CANCELADO' ? 'No se puede eliminar una orden cancelada' : 
-                         'Eliminar orden'">
+                [disabled]="
+                  orden.estado === 'ENTREGADO' || orden.estado === 'CANCELADO'
+                "
+                [title]="
+                  orden.estado === 'ENTREGADO'
+                    ? 'No se puede eliminar una orden entregada'
+                    : orden.estado === 'CANCELADO'
+                    ? 'No se puede eliminar una orden cancelada'
+                    : 'Eliminar orden'
+                "
+              >
                 <ion-icon name="trash" slot="icon-only"></ion-icon>
               </ion-button>
-              
-              <ion-button 
-                (click)="contactarWhatsApp(orden)" 
-                fill="clear" 
+
+              <ion-button
+                (click)="contactarWhatsApp(orden)"
+                fill="clear"
                 size="small"
                 class="action-btn whatsapp-btn"
                 [disabled]="!orden.cliente_telefono"
-                [title]="orden.cliente_telefono ? 'Contactar por WhatsApp' : 'Sin teléfono disponible'">
+                [title]="
+                  orden.cliente_telefono
+                    ? 'Contactar por WhatsApp'
+                    : 'Sin teléfono disponible'
+                "
+              >
                 <ion-icon name="logo-whatsapp" slot="icon-only"></ion-icon>
               </ion-button>
             </div>
-            
+
             <div class="order-estado cell-estado">
-              <span class="estado-badge" [class]="'estado-' + (orden.estado_reparacion || '').toLowerCase().replace('_', '-')">
-                {{ orden.estado_reparacion || 'Sin estado' }}
+              <span
+                class="estado-badge"
+                [class]="
+                  'estado-' +
+                  (orden.estado_reparacion || '')
+                    .toLowerCase()
+                    .replace('_', '-')
+                "
+              >
+                {{ orden.estado_reparacion || "Sin estado" }}
               </span>
             </div>
-            
+
             <!-- Información adicional para móvil -->
             <div class="mobile-info">
               <div class="info-row">
                 <span class="info-label">Fecha:</span>
-                <span class="info-value">{{ orden.fecha_ingreso ? formatearFecha(orden.fecha_ingreso) : 'Sin fecha' }}</span>
+                <span class="info-value">{{
+                  orden.fecha_ingreso
+                    ? formatearFecha(orden.fecha_ingreso)
+                    : "Sin fecha"
+                }}</span>
               </div>
               <div class="info-row">
                 <span class="info-label">Teléfono:</span>
-                <span class="info-value">{{ orden.cliente_telefono || 'Sin teléfono' }}</span>
+                <span class="info-value">{{
+                  orden.cliente_telefono || "Sin teléfono"
+                }}</span>
               </div>
               <div class="info-row">
                 <span class="info-label">Equipo:</span>
-                <span class="info-value">{{ (orden.marca || '') + ' ' + (orden.modelo || '') || 'Sin equipo' }}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">Estado:</span>
-                <span class="info-value">{{ orden.estado ? obtenerNombreEstado(orden.estado) : 'Sin estado' }}</span>
+                <span class="info-value">{{
+                  (orden.marca || "") + " " + (orden.modelo || "") ||
+                    "Sin equipo"
+                }}</span>
               </div>
               <div class="info-row">
                 <span class="info-label">Total:</span>
-                <span class="info-value">{{ orden.total ? formatearMoneda(orden.total) : 'Sin total' }}</span>
+                <span class="info-value">{{
+                  orden.total ? formatearMoneda(orden.total) : "Sin total"
+                }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Estado:</span>
+                <span class="info-value">
+                  <span
+                    class="estado-reparacion-texto"
+                    [class]="
+                      'estado-' +
+                      (orden.estado_reparacion || '')
+                        .toLowerCase()
+                        .replace('_', '-')
+                    "
+                  >
+                    {{ obtenerNombreEstadoReparacion(orden.estado_reparacion) }}
+                  </span>
+                </span>
               </div>
             </div>
           </div>
@@ -321,13 +385,12 @@
     </ion-card>
   </div>
 
-
-
   <!-- Modal de confirmación para eliminar -->
-  <ion-modal 
-    [isOpen]="mostrarModalEliminacion" 
+  <ion-modal
+    [isOpen]="mostrarModalEliminacion"
     (didDismiss)="cancelarEliminacion()"
-    class="delete-confirmation-modal">
+    class="delete-confirmation-modal"
+  >
     <ng-template>
       <ion-header>
         <ion-toolbar class="modal-header">
@@ -336,16 +399,17 @@
             Confirmar Eliminación
           </ion-title>
           <ion-buttons slot="end">
-            <ion-button 
-              (click)="cancelarEliminacion()" 
+            <ion-button
+              (click)="cancelarEliminacion()"
               fill="clear"
-              class="close-btn">
+              class="close-btn"
+            >
               <ion-icon name="close" class="close-icon"></ion-icon>
             </ion-button>
           </ion-buttons>
         </ion-toolbar>
       </ion-header>
-      
+
       <ion-content class="ion-padding modal-content">
         <div class="delete-confirmation-content">
           <!-- Icono principal de advertencia -->
@@ -354,13 +418,13 @@
               <ion-icon name="warning" class="warning-icon"></ion-icon>
             </div>
           </div>
-          
+
           <!-- Título principal -->
           <div class="main-title">
             <h2>¿Eliminar Orden de Servicio?</h2>
             <p class="subtitle">Esta acción es irreversible</p>
           </div>
-          
+
           <!-- Código de la orden destacado -->
           <div class="order-code-section">
             <div class="order-code-badge">
@@ -368,11 +432,14 @@
               <span class="code-text">{{ ordenAEliminar?.codigo_orden }}</span>
             </div>
           </div>
-          
+
           <!-- Mensaje de advertencia principal -->
           <div class="main-warning-message">
             <ion-icon name="alert-triangle" class="warning-triangle"></ion-icon>
-            <p>Se eliminarán <strong>permanentemente</strong> todos los registros relacionados con esta orden, incluyendo:</p>
+            <p>
+              Se eliminarán <strong>permanentemente</strong> todos los registros
+              relacionados con esta orden, incluyendo:
+            </p>
             <ul class="warning-list">
               <li>Información del cliente y equipo</li>
               <li>Diagnósticos y verificaciones técnicas</li>
@@ -381,7 +448,7 @@
               <li>Historial de cambios de estado</li>
             </ul>
           </div>
-          
+
           <!-- Información de la orden -->
           <div class="order-info-card">
             <div class="info-header">
@@ -394,14 +461,24 @@
                   <ion-icon name="person" class="detail-icon"></ion-icon>
                   Cliente:
                 </span>
-                <span class="value">{{ ordenAEliminar?.cliente || ordenAEliminar?.cliente_nombre || 'Sin nombre' }}</span>
+                <span class="value">{{
+                  ordenAEliminar?.cliente ||
+                    ordenAEliminar?.cliente_nombre ||
+                    "Sin nombre"
+                }}</span>
               </div>
               <div class="detail-item">
                 <span class="label">
-                  <ion-icon name="phone-portrait" class="detail-icon"></ion-icon>
+                  <ion-icon
+                    name="phone-portrait"
+                    class="detail-icon"
+                  ></ion-icon>
                   Equipo:
                 </span>
-                <span class="value">{{ ordenAEliminar?.marca || 'Sin marca' }} {{ ordenAEliminar?.modelo || 'Sin modelo' }}</span>
+                <span class="value"
+                  >{{ ordenAEliminar?.marca || "Sin marca" }}
+                  {{ ordenAEliminar?.modelo || "Sin modelo" }}</span
+                >
               </div>
               <div class="detail-item">
                 <span class="label">
@@ -409,53 +486,71 @@
                   Estado:
                 </span>
                 <span class="value">
-                  <ion-chip 
-                    [color]="ordenAEliminar && ordenAEliminar.estado ? obtenerColorEstado(ordenAEliminar.estado) : 'medium'" 
+                  <ion-chip
+                    [color]="
+                      ordenAEliminar && ordenAEliminar.estado
+                        ? obtenerColorEstado(ordenAEliminar.estado)
+                        : 'medium'
+                    "
                     size="small"
-                    class="status-chip">
-                    {{ ordenAEliminar && ordenAEliminar.estado ? obtenerNombreEstado(ordenAEliminar.estado) : 'Sin estado' }}
+                    class="status-chip"
+                  >
+                    {{
+                      ordenAEliminar && ordenAEliminar.estado
+                        ? obtenerNombreEstado(ordenAEliminar.estado)
+                        : "Sin estado"
+                    }}
                   </ion-chip>
                 </span>
               </div>
             </div>
           </div>
-          
+
           <!-- Restricciones de eliminación -->
           <div class="restrictions-info">
             <ion-icon name="shield-checkmark" class="shield-icon"></ion-icon>
             <div class="restrictions-text">
-              <p><strong>Restricciones:</strong> Solo se pueden eliminar órdenes en estado:</p>
+              <p>
+                <strong>Restricciones:</strong> Solo se pueden eliminar órdenes
+                en estado:
+              </p>
               <div class="allowed-states">
                 <ion-chip color="success" size="small">PENDIENTE</ion-chip>
                 <ion-chip color="primary" size="small">EN_DIAGNOSTICO</ion-chip>
-                <ion-chip color="secondary" size="small">EN_REPARACION</ion-chip>
-                <ion-chip color="tertiary" size="small">ESPERANDO_REPUESTOS</ion-chip>
+                <ion-chip color="secondary" size="small"
+                  >EN_REPARACION</ion-chip
+                >
+                <ion-chip color="tertiary" size="small"
+                  >ESPERANDO_REPUESTOS</ion-chip
+                >
               </div>
             </div>
           </div>
         </div>
       </ion-content>
-      
+
       <ion-footer class="modal-footer">
         <ion-toolbar>
           <div class="modal-actions">
-            <ion-button 
-              (click)="cancelarEliminacion()" 
-              fill="outline" 
+            <ion-button
+              (click)="cancelarEliminacion()"
+              fill="outline"
               color="medium"
-              class="cancel-btn">
+              class="cancel-btn"
+            >
               <ion-icon name="close-circle" slot="start"></ion-icon>
               Cancelar
             </ion-button>
-            
-            <ion-button 
-              (click)="eliminarOrden()" 
+
+            <ion-button
+              (click)="eliminarOrden()"
               color="danger"
               [disabled]="eliminando"
-              class="delete-btn">
+              class="delete-btn"
+            >
               <ion-spinner name="crescent" *ngIf="eliminando"></ion-spinner>
               <ion-icon name="trash" *ngIf="!eliminando"></ion-icon>
-              {{ eliminando ? 'Eliminando...' : 'Eliminar Orden' }}
+              {{ eliminando ? "Eliminando..." : "Eliminar Orden" }}
             </ion-button>
           </div>
         </ion-toolbar>
@@ -473,10 +568,11 @@
           </div>
           <h3>No hay órdenes de servicio</h3>
           <p>Comienza creando tu primera orden de servicio</p>
-          <ion-button 
-            (click)="navegarANuevaOrden()" 
+          <ion-button
+            (click)="navegarANuevaOrden()"
             color="success"
-            class="create-first-order-btn">
+            class="create-first-order-btn"
+          >
             <ion-icon name="add" slot="start"></ion-icon>
             Crear Primera Orden
           </ion-button>
@@ -490,33 +586,38 @@
     <ion-card class="pagination-card">
       <ion-card-content>
         <div class="pagination-info">
-          Página {{ paginaActual }} de {{ totalPaginas }} 
-          ({{ totalElementos }} órdenes)
+          Página {{ paginaActual }} de {{ totalPaginas }} ({{
+            totalElementos
+          }}
+          órdenes)
         </div>
-        
+
         <div class="pagination-controls">
-          <ion-button 
-            (click)="cambiarPagina(paginaActual - 1)" 
+          <ion-button
+            (click)="cambiarPagina(paginaActual - 1)"
             [disabled]="paginaActual <= 1"
             fill="outline"
-            class="nav-btn">
+            class="nav-btn"
+          >
             <ion-icon name="chevron-back" slot="icon-only"></ion-icon>
           </ion-button>
-          
-          <ion-button 
-            *ngFor="let pagina of obtenerPaginas()" 
+
+          <ion-button
+            *ngFor="let pagina of obtenerPaginas()"
             (click)="cambiarPagina(pagina)"
             [class.active]="pagina === paginaActual"
             [class.page-btn]="true"
-            [class.nav-btn]="false">
+            [class.nav-btn]="false"
+          >
             {{ pagina }}
           </ion-button>
-          
-          <ion-button 
-            (click)="cambiarPagina(paginaActual + 1)" 
+
+          <ion-button
+            (click)="cambiarPagina(paginaActual + 1)"
             [disabled]="paginaActual >= totalPaginas"
             fill="outline"
-            class="nav-btn">
+            class="nav-btn"
+          >
             <ion-icon name="chevron-forward" slot="icon-only"></ion-icon>
           </ion-button>
         </div>
@@ -525,10 +626,11 @@
   </div>
 
   <!-- Modal para cambiar estado de reparación -->
-  <ion-modal 
-    [isOpen]="mostrarModalEstadoReparacion" 
+  <ion-modal
+    [isOpen]="mostrarModalEstadoReparacion"
     (didDismiss)="cerrarModalEstadoReparacion()"
-    class="estado-reparacion-modal">
+    class="estado-reparacion-modal"
+  >
     <ng-template>
       <ion-header>
         <ion-toolbar class="modal-header">
@@ -537,24 +639,28 @@
             Cambiar Estado de Reparación
           </ion-title>
           <ion-buttons slot="end">
-            <ion-button 
-              (click)="cerrarModalEstadoReparacion()" 
+            <ion-button
+              (click)="cerrarModalEstadoReparacion()"
               fill="clear"
-              class="close-btn">
+              class="close-btn"
+            >
               <ion-icon name="close" class="close-icon"></ion-icon>
             </ion-button>
           </ion-buttons>
         </ion-toolbar>
       </ion-header>
-      
+
       <ion-content class="ion-padding modal-content">
         <div class="estado-reparacion-content">
           <!-- Mensaje de ayuda -->
           <div class="help-message">
             <ion-icon name="information-circle" class="help-icon"></ion-icon>
-            <p>Selecciona el nuevo estado de reparación para esta orden. El cambio se aplicará inmediatamente.</p>
+            <p>
+              Selecciona el nuevo estado de reparación para esta orden. El
+              cambio se aplicará inmediatamente.
+            </p>
           </div>
-          
+
           <!-- Información de la orden -->
           <div class="order-info-card">
             <div class="info-header">
@@ -564,84 +670,128 @@
             <div class="order-details">
               <div class="detail-item">
                 <span class="label">Cliente:</span>
-                <span class="value">{{ ordenEstadoReparacion?.cliente || ordenEstadoReparacion?.cliente_nombre || 'Sin nombre' }}</span>
+                <span class="value">{{
+                  ordenEstadoReparacion?.cliente ||
+                    ordenEstadoReparacion?.cliente_nombre ||
+                    "Sin nombre"
+                }}</span>
               </div>
               <div class="detail-item">
                 <span class="label">Equipo:</span>
-                <span class="value">{{ (ordenEstadoReparacion?.marca || '') + ' ' + (ordenEstadoReparacion?.modelo || '') || 'Sin equipo' }}</span>
+                <span class="value">{{
+                  (ordenEstadoReparacion?.marca || "") +
+                    " " +
+                    (ordenEstadoReparacion?.modelo || "") || "Sin equipo"
+                }}</span>
               </div>
               <div class="detail-item">
                 <span class="label">Estado Actual:</span>
                 <span class="value">
-                  <ion-chip 
-                    [color]="obtenerColorEstadoReparacion(ordenEstadoReparacion?.estado_reparacion)" 
+                  <ion-chip
+                    [color]="
+                      obtenerColorEstadoReparacion(
+                        ordenEstadoReparacion?.estado_reparacion
+                      )
+                    "
                     size="small"
-                    class="status-chip">
-                    {{ ordenEstadoReparacion?.estado_reparacion || 'Sin estado' }}
+                    class="status-chip"
+                  >
+                    {{
+                      ordenEstadoReparacion?.estado_reparacion || "Sin estado"
+                    }}
                   </ion-chip>
                 </span>
               </div>
             </div>
           </div>
-          
+
           <!-- Selector de nuevo estado -->
           <div class="estado-selector">
-            <ion-label class="selector-label">Nuevo Estado de Reparación</ion-label>
+            <ion-label class="selector-label"
+              >Nuevo Estado de Reparación</ion-label
+            >
             <div class="estado-info">
               <ion-note color="medium">
-                Estado actual: <strong>{{ ordenEstadoReparacion?.estado_reparacion || 'Sin estado' }}</strong>
+                Estado actual:
+                <strong>{{
+                  ordenEstadoReparacion?.estado_reparacion || "Sin estado"
+                }}</strong>
               </ion-note>
             </div>
-            
-            <ion-select 
-              [(ngModel)]="nuevoEstadoReparacion" 
+
+            <ion-select
+              [(ngModel)]="nuevoEstadoReparacion"
               placeholder="Seleccionar nuevo estado"
               class="estado-select"
               interface="popover"
-              [compareWith]="compareEstados">
-              <ion-select-option 
-                *ngFor="let estado of estadosReparacionDisponibles" 
+              [compareWith]="compareEstados"
+            >
+              <ion-select-option
+                *ngFor="let estado of estadosReparacionDisponibles"
                 [value]="estado.valor"
-                [disabled]="estado.valor === ordenEstadoReparacion?.estado_reparacion">
+                [disabled]="
+                  estado.valor === ordenEstadoReparacion?.estado_reparacion
+                "
+              >
                 {{ estado.nombre }}
-                <span *ngIf="estado.valor === ordenEstadoReparacion?.estado_reparacion"> (Actual)</span>
+                <span
+                  *ngIf="
+                    estado.valor === ordenEstadoReparacion?.estado_reparacion
+                  "
+                >
+                  (Actual)</span
+                >
               </ion-select-option>
             </ion-select>
           </div>
-          
+
           <!-- Observaciones opcionales -->
           <div class="observaciones-section">
-            <ion-label class="observaciones-label">Observaciones (opcional)</ion-label>
-            <ion-textarea 
-              [(ngModel)]="observacionesEstado" 
+            <ion-label class="observaciones-label"
+              >Observaciones (opcional)</ion-label
+            >
+            <ion-textarea
+              [(ngModel)]="observacionesEstado"
               placeholder="Agregar observaciones sobre el cambio de estado..."
               rows="3"
-              class="observaciones-textarea">
+              class="observaciones-textarea"
+            >
             </ion-textarea>
           </div>
         </div>
       </ion-content>
-      
+
       <ion-footer class="modal-footer">
         <ion-toolbar>
           <div class="modal-actions">
-            <ion-button 
-              (click)="cerrarModalEstadoReparacion()" 
-              fill="outline" 
+            <ion-button
+              (click)="cerrarModalEstadoReparacion()"
+              fill="outline"
               color="medium"
-              class="cancel-btn">
+              class="cancel-btn"
+            >
               <ion-icon name="close-circle" slot="start"></ion-icon>
               Cancelar
             </ion-button>
-            
-            <ion-button 
-              (click)="cambiarEstadoReparacion()" 
+
+            <ion-button
+              (click)="cambiarEstadoReparacion()"
               color="primary"
               [disabled]="!nuevoEstadoReparacion || cambiandoEstado"
-              class="change-btn">
-              <ion-spinner name="crescent" *ngIf="cambiandoEstado"></ion-spinner>
+              class="change-btn"
+            >
+              <ion-spinner
+                name="crescent"
+                *ngIf="cambiandoEstado"
+              ></ion-spinner>
               <ion-icon name="checkmark" *ngIf="!cambiandoEstado"></ion-icon>
-              {{ cambiandoEstado ? 'Cambiando...' : (nuevoEstadoReparacion ? 'Cambiar a ' + nuevoEstadoReparacion : 'Cambiar Estado') }}
+              {{
+                cambiandoEstado
+                  ? "Cambiando..."
+                  : nuevoEstadoReparacion
+                  ? "Cambiar a " + nuevoEstadoReparacion
+                  : "Cambiar Estado"
+              }}
             </ion-button>
           </div>
         </ion-toolbar>
@@ -651,4 +801,4 @@
 
   <!-- Espacio adicional al final -->
   <div class="bottom-spacer"></div>
-
+</ion-content>

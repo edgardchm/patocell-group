@@ -19,6 +19,7 @@ export const environment = {
     MARCAS_POR_TIPO: `${BASE_URL}/marcas-por-tipo`,
     REPUESTOS_POR_MARCA_TIPO: `${BASE_URL}/repuestos`,
     VENTAS: `${BASE_URL}/ventas`,
+    VENTAS_HISTORIAL: `${BASE_URL}/ventas/historial`,
     PRODUCTOS: `${BASE_URL}/productos`,
     USUARIOS: `${BASE_URL}/usuarios`,
     
