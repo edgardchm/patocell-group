@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { IonContent, IonItem, IonLabel, IonInput, IonButton, IonIcon, IonToast, IonHeader, IonToolbar, IonTitle, IonSpinner } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,7 +11,7 @@ import { AuthService } from '../../../assets/marcas/services/auth.service';
   standalone: true,
   imports: [IonContent, IonItem, IonLabel, IonInput, IonButton, IonIcon, IonToast, IonHeader, IonToolbar, IonTitle, IonSpinner, FormsModule],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit, OnDestroy {
   credentials = {
     email: '',
     password: ''
@@ -29,25 +29,27 @@ export class LoginComponent {
     console.log('LoginComponent constructor ejecutado');
   }
 
-  // Se ejecuta cuando la vista está a punto de entrar
-  ionViewWillEnter() {
+  ngOnInit() {
     this.clearLoginData();
   }
 
-  // Se ejecuta cuando la vista está a punto de salir
-  ionViewWillLeave() {
-    this.clearLoginData();
+  ngOnDestroy() {
+    // No limpiar datos aquí para evitar problemas de navegación
   }
 
   // Método para limpiar los datos de ingreso
   private clearLoginData() {
-    this.credentials = {
-      email: '',
-      password: ''
-    };
-    this.showError = false;
-    this.errorMessage = '';
-    this.showPassword = false;
+    // Solo limpiar si no estamos en proceso de login
+    if (!this.isLoading) {
+      this.credentials = {
+        email: '',
+        password: ''
+      };
+      this.showError = false;
+      this.errorMessage = '';
+      this.showPassword = false;
+    }
+    // Siempre resetear el estado de carga
     this.isLoading = false;
   }
 
@@ -81,12 +83,23 @@ export class LoginComponent {
       return;
     }
 
+    // Validar formato de email básico
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(this.credentials.email)) {
+      this.showError = true;
+      this.errorMessage = 'Por favor, ingresa un email válido';
+      return;
+    }
+
     this.isLoading = true;
     this.showError = false;
+
+    console.log('Iniciando proceso de login...');
 
     // Usar fetch directamente ya que Angular HTTP tiene problemas de CORS
     this.authService.testLoginWithFetch(this.credentials.email, this.credentials.password)
       .then(response => {
+        console.log('Respuesta del servidor:', response);
         this.isLoading = false;
         
         // Procesar la respuesta exitosa
@@ -99,21 +112,39 @@ export class LoginComponent {
             rol: response.user.rol
           };
           
+          console.log('Usuario creado:', user);
+          
           // Guardar en localStorage y actualizar el estado
           localStorage.setItem('currentUser', JSON.stringify(user));
           this.authService['tokenService'].setToken(response.token);
           this.authService['currentUserSubject'].next(user);
           
-          this.router.navigate(['/dashboard']);
+          console.log('Navegando al dashboard...');
+          this.router.navigate(['/dashboard']).then(success => {
+            console.log('Navegación exitosa:', success);
+          }).catch(error => {
+            console.error('Error en navegación:', error);
+          });
         } else {
           this.showError = true;
           this.errorMessage = 'Error en la respuesta del servidor';
         }
       })
       .catch(error => {
+        console.error('Error en login:', error);
         this.isLoading = false;
         this.showError = true;
-        this.errorMessage = 'Error de conexión. Verifica tu conexión a internet';
+        
+        // Mensaje de error más específico
+        if (error.message && error.message.includes('401')) {
+          this.errorMessage = 'Credenciales incorrectas';
+        } else if (error.message && error.message.includes('404')) {
+          this.errorMessage = 'Servidor no encontrado';
+        } else if (error.message && error.message.includes('500')) {
+          this.errorMessage = 'Error interno del servidor';
+        } else {
+          this.errorMessage = 'Error de conexión. Verifica tu conexión a internet';
+        }
       });
   }
 }

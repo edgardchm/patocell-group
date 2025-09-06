@@ -11,7 +11,9 @@
         placeholder="Correo electrónico" 
         type="email"
         [(ngModel)]="credentials.email"
-        [disabled]="isLoading">
+        [disabled]="isLoading"
+        [clearInput]="true"
+        autocomplete="email">
       </ion-input>
     </ion-item>
 
@@ -21,14 +23,17 @@
         placeholder="Contraseña" 
         [type]="showPassword ? 'text' : 'password'"
         [(ngModel)]="credentials.password"
-        [disabled]="isLoading">
+        [disabled]="isLoading"
+        [clearInput]="true"
+        autocomplete="current-password">
       </ion-input>
       <ion-button 
         fill="clear" 
         slot="end" 
         class="password-toggle"
         (click)="togglePasswordVisibility()"
-        [disabled]="isLoading">
+        [disabled]="isLoading"
+        type="button">
         <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
       </ion-button>
     </ion-item>
@@ -37,15 +42,13 @@
       expand="block" 
       class="login-button" 
       (click)="onLogin()"
-      [disabled]="isLoading">
+      [disabled]="isLoading"
+      type="submit">
       @if (isLoading) {
         <ion-spinner name="crescent"></ion-spinner>
-      }
-      @if (!isLoading) {
-        <span>Iniciar sesión</span>
-      }
-      @if (isLoading) {
         <span>Iniciando sesión...</span>
+      } @else {
+        <span>Iniciar sesión</span>
       }
     </ion-button>
 

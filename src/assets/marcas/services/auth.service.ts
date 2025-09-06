@@ -42,10 +42,16 @@ export class AuthService {
     // Verificar si hay un usuario guardado en localStorage y token válido
     const savedUser = localStorage.getItem('currentUser');
     if (savedUser && this.tokenService.isTokenValid()) {
-      this.currentUserSubject.next(JSON.parse(savedUser));
+      try {
+        const user = JSON.parse(savedUser);
+        this.currentUserSubject.next(user);
+      } catch (error) {
+        console.error('Error al parsear usuario guardado:', error);
+        this.clearAuth();
+      }
     } else if (!this.tokenService.isTokenValid()) {
-      // Si no hay token válido, limpiar todo
-      this.logout();
+      // Si no hay token válido, limpiar todo sin navegar
+      this.clearAuth();
     }
   }
 
@@ -161,13 +167,13 @@ export class AuthService {
           return true;
         }
       } catch (error) {
-        localStorage.removeItem('currentUser');
-        this.tokenService.removeToken();
+        console.error('Error al restaurar usuario:', error);
+        this.clearAuth();
       }
     }
     
     // Si no hay token válido, limpiar todo pero NO llamar a logout() para evitar bucles
-    if (!isTokenValid) {
+    if (!isTokenValid && hasLocalStorage) {
       this.clearAuth();
     }
     
