@@ -6,6 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { HeaderComponent } from '../../components/header/header.component';
 import { OrdenesServicioService } from '../../services/ordenes-servicio.service';
+import { TokenService } from '../../services/token.service';
 import { 
   OrdenServicio, 
   Marca, 
@@ -60,11 +61,25 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
   // Fotos
   fotos: File[] = [];
   
+  // Nueva marca
+  mostrarInputNuevaMarca = false;
+  nuevaMarca = '';
+  
+  // Modelos dinámicos
+  modelosDisponibles: any[] = [];
+  mostrarInputNuevoModelo = false;
+  nuevoModelo = '';
+  cargandoModelos = false;
+  creandoModelo = false;
+  marcaSeleccionadaId: number | null = null;
+  tipoEquipoSeleccionado: string | null = null;
+  
   private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
     private ordenesService: OrdenesServicioService,
+    private tokenService: TokenService,
     private router: Router,
     private route: ActivatedRoute,
     private toastController: ToastController
@@ -418,7 +433,7 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
     this.error = '';
 
     try {
-      const ordenData = this.prepararDatosOrden();
+      const ordenData = await this.prepararDatosOrden();
       console.log('📦 Datos de orden preparados:', ordenData);
       
       if (this.isEditMode && this.ordenId) {
@@ -435,30 +450,75 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  private prepararDatosOrden(): OrdenServicio {
+  private async prepararDatosOrden(): Promise<any> {
     const formValue = this.ordenForm.value;
     
-    // Preparar datos de la orden
-    const ordenData: OrdenServicio = {
-      ...formValue,
-      estado: 'PENDIENTE' as EstadoOrden,
-      total: this.calcularTotalOrden()
+    // Obtener el nombre del modelo si se proporcionó un ID
+    let nombreModelo = formValue.modelo;
+    if (typeof formValue.modelo === 'number') {
+      try {
+        // Buscar el modelo en la lista local primero
+        const modeloEncontrado = this.modelosDisponibles.find(m => m.id === formValue.modelo);
+        if (modeloEncontrado) {
+          nombreModelo = modeloEncontrado.modelo;
+          console.log(`Modelo ID ${formValue.modelo} resuelto a: ${nombreModelo}`);
+        } else {
+          // Si no está en la lista local, hacer consulta a la API
+          const modeloData = await this.obtenerModeloPorId(formValue.modelo);
+          nombreModelo = modeloData.modelo;
+          console.log(`Modelo ID ${formValue.modelo} obtenido de API: ${nombreModelo}`);
+        }
+      } catch (error) {
+        console.error('Error al obtener nombre del modelo:', error);
+        throw new Error('No se pudo obtener el nombre del modelo');
+      }
+    }
+
+    // Preparar datos de la orden con estructura correcta
+    const ordenData: any = {
+      codigo_orden: formValue.codigo_orden,
+      cliente_nombre: formValue.cliente_nombre,
+      cliente_telefono: formValue.cliente_telefono,
+      cliente_correo: formValue.cliente_correo,
+      marca: formValue.marca,
+      modelo: nombreModelo, // Nombre del modelo, no ID
+      tipo_equipo: formValue.tipo_equipo,
+      estado_equipo: formValue.estado_equipo,
+      diagnostico: formValue.diagnostico,
+      costo_reparacion: formValue.costo_reparacion,
+      anticipo: formValue.anticipo,
+      tecnico_id: formValue.tecnico_id,
+      observaciones: formValue.observaciones,
+      // Eliminar campos no esperados: fecha_ingreso, fecha_entrega_estimada, estado
     };
 
-    // Agregar datos relacionados
+    // Agregar verificaciones con estructura correcta
     if (this.verificaciones.length > 0) {
-      ordenData.verificaciones = this.verificaciones;
+      ordenData.verificaciones = this.verificaciones.map(verif => ({
+        enciende: (verif as any).enciende || false,
+        bandeja_sim: (verif as any).bandeja_sim || false,
+        golpes: (verif as any).golpes || false,
+        humedad: (verif as any).humedad || false,
+        altavoz: (verif as any).altavoz || false,
+        microfono: (verif as any).microfono || false,
+        auricular: (verif as any).auricular || false,
+        otros: (verif as any).otros || false
+      }));
     }
     
+    // Agregar fallas con estructura correcta (solo descripcion)
     if (this.fallas.length > 0) {
-      ordenData.fallas = this.fallas;
+      ordenData.fallas = this.fallas.map(falla => ({
+        descripcion: falla.descripcion
+      }));
     }
     
+    // Agregar repuestos si existen
     if (this.repuestosUtilizados.length > 0) {
       ordenData.repuestos = this.repuestosUtilizados;
     }
 
-    console.log('📦 Datos de orden preparados:', ordenData);
+    console.log('📦 Datos de orden preparados con estructura correcta:', ordenData);
     return ordenData;
   }
 
@@ -598,5 +658,249 @@ export class OrdenServicioFormComponent implements OnInit, OnDestroy {
     if (fileInput) {
       fileInput.click();
     }
+  }
+
+  // Gestión de nueva marca
+  onMarcaChange(event: any): void {
+    const marcaSeleccionada = event.detail.value;
+    if (marcaSeleccionada === 'NUEVA_MARCA') {
+      this.mostrarInputNuevaMarca = true;
+      this.ordenForm.patchValue({ marca: '' });
+      this.limpiarModelo();
+    } else {
+      this.mostrarInputNuevaMarca = false;
+      this.nuevaMarca = '';
+      
+      // Buscar el ID de la marca seleccionada
+      const marca = this.marcas.find(m => m.marca === marcaSeleccionada);
+      if (marca) {
+        this.marcaSeleccionadaId = marca.id;
+        this.cargarModelosPorMarca(marca.id);
+      } else {
+        this.limpiarModelo();
+      }
+    }
+  }
+
+  // Gestión de tipo de equipo
+  onTipoEquipoChange(event: any): void {
+    this.tipoEquipoSeleccionado = event.detail.value;
+  }
+
+  agregarNuevaMarca(): void {
+    if (!this.nuevaMarca.trim()) {
+      return;
+    }
+
+    this.loading = true;
+    this.error = '';
+
+    this.ordenesService.crearMarca(this.nuevaMarca)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (marcaCreada) => {
+          console.log('Marca creada:', marcaCreada);
+          
+          // Recargar la lista completa de marcas desde el servicio
+          this.ordenesService.obtenerMarcas()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: (marcasActualizadas) => {
+                console.log('Marcas actualizadas:', marcasActualizadas);
+                console.log('Marca creada recibida:', marcaCreada);
+                console.log('Valor de marca a establecer:', marcaCreada.marca);
+                
+                this.marcas = marcasActualizadas;
+                
+                // Seleccionar la nueva marca en el formulario
+                this.ordenForm.patchValue({ marca: marcaCreada.marca });
+                
+                // Establecer el ID de la marca y cargar modelos
+                this.marcaSeleccionadaId = marcaCreada.id;
+                this.cargarModelosPorMarca(marcaCreada.id);
+                
+                // Verificar que el valor se estableció correctamente
+                console.log('Valor del formulario después de patchValue:', this.ordenForm.get('marca')?.value);
+                
+                // Forzar la detección de cambios
+                setTimeout(() => {
+                  this.ordenForm.patchValue({ marca: marcaCreada.marca });
+                  console.log('Valor del formulario después del timeout:', this.ordenForm.get('marca')?.value);
+                }, 100);
+                
+                // Ocultar el input de nueva marca
+                this.mostrarInputNuevaMarca = false;
+                this.nuevaMarca = '';
+                
+                this.loading = false;
+                this.mostrarMensajeExito(`Marca "${marcaCreada.marca}" agregada exitosamente`);
+              },
+              error: (error) => {
+                console.error('Error al recargar marcas:', error);
+                // Fallback: agregar solo la marca creada
+                this.marcas.push(marcaCreada);
+                this.ordenForm.patchValue({ marca: marcaCreada.marca });
+                this.mostrarInputNuevaMarca = false;
+                this.nuevaMarca = '';
+                this.loading = false;
+                this.mostrarMensajeExito(`Marca "${marcaCreada.marca}" agregada exitosamente`);
+              }
+            });
+        },
+        error: (error) => {
+          console.error('Error al crear marca:', error);
+          this.error = error.message || 'Error al crear la nueva marca';
+          this.loading = false;
+        }
+      });
+  }
+
+  cancelarNuevaMarca(): void {
+    this.mostrarInputNuevaMarca = false;
+    this.nuevaMarca = '';
+    this.ordenForm.patchValue({ marca: '' });
+  }
+
+  // Gestión de modelos dinámicos
+  private cargarModelosPorMarca(marcaId: number): void {
+    this.cargandoModelos = true;
+    this.modelosDisponibles = [];
+    this.mostrarInputNuevoModelo = false;
+    this.ordenForm.patchValue({ modelo: '' }); // Limpiar selección
+
+    console.log(`Cargando modelos para marca ID: ${marcaId}`);
+    console.log(`URL: https://backend-login-production-8683.up.railway.app/modelos/marca/${marcaId}`);
+
+    this.ordenesService.obtenerModelosPorMarca(marcaId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (respuesta: any) => {
+          console.log('Respuesta completa del endpoint:', respuesta);
+          // Extraer los modelos del array 'modelos' de la respuesta
+          this.modelosDisponibles = respuesta.modelos || [];
+          this.cargandoModelos = false;
+          console.log('Modelos cargados en el componente:', this.modelosDisponibles);
+          console.log('Total de modelos:', this.modelosDisponibles.length);
+        },
+        error: (error) => {
+          console.error('Error al cargar modelos:', error);
+          this.cargandoModelos = false;
+          this.error = 'Error al cargar modelos de la marca';
+        }
+      });
+  }
+
+  private limpiarModelo(): void {
+    this.modelosDisponibles = [];
+    this.mostrarInputNuevoModelo = false;
+    this.nuevoModelo = '';
+    this.marcaSeleccionadaId = null;
+    this.ordenForm.patchValue({ modelo: '' });
+  }
+
+  // Gestión de modelo con select
+  onModeloChange(event: any): void {
+    const modeloSeleccionado = event.detail.value;
+    if (modeloSeleccionado === 'CREAR_MODELO') {
+      this.mostrarInputNuevoModelo = true;
+      this.ordenForm.patchValue({ modelo: '' });
+    } else {
+      this.mostrarInputNuevoModelo = false;
+      this.nuevoModelo = '';
+    }
+  }
+
+  async crearNuevoModelo(): Promise<void> {
+    if (!this.nuevoModelo.trim()) {
+      return;
+    }
+
+    if (!this.marcaSeleccionadaId) {
+      this.error = 'Debe seleccionar una marca primero';
+      return;
+    }
+
+    this.creandoModelo = true;
+    this.error = '';
+
+    try {
+      // Crear el modelo con tipo de equipo si está disponible
+      const modeloData: any = {
+        marca_id: this.marcaSeleccionadaId,
+        modelo: this.nuevoModelo.trim()
+      };
+
+      // Agregar tipo de equipo si está seleccionado
+      if (this.tipoEquipoSeleccionado) {
+        modeloData.tipo_equipo_id = this.tipoEquipoSeleccionado;
+      }
+
+      const modeloCreado = await this.ordenesService.crearModelo(
+        this.marcaSeleccionadaId, 
+        this.nuevoModelo
+      ).pipe(takeUntil(this.destroy$)).toPromise();
+
+      // Recargar la lista de modelos para obtener el modelo creado con ID
+      await this.recargarModelos();
+      
+      // Buscar el modelo creado en la lista actualizada
+      const modeloEncontrado = this.modelosDisponibles.find(m => m.modelo === modeloCreado.modelo);
+      if (modeloEncontrado) {
+        this.ordenForm.patchValue({ modelo: modeloEncontrado.id });
+      }
+      
+      // Ocultar el input de nuevo modelo
+      this.mostrarInputNuevoModelo = false;
+      this.nuevoModelo = '';
+
+      this.creandoModelo = false;
+      this.mostrarMensajeExito(`Modelo "${modeloCreado.modelo}" agregado exitosamente`);
+      
+    } catch (error: any) {
+      console.error('Error al crear modelo:', error);
+      this.error = error.message || 'Error al crear el modelo';
+      this.creandoModelo = false;
+    }
+  }
+
+  private async recargarModelos(): Promise<void> {
+    if (!this.marcaSeleccionadaId) return;
+    
+    try {
+      const respuesta = await this.ordenesService.obtenerModelosPorMarca(this.marcaSeleccionadaId)
+        .pipe(takeUntil(this.destroy$)).toPromise();
+      this.modelosDisponibles = respuesta.modelos || [];
+    } catch (error) {
+      console.error('Error al recargar modelos:', error);
+    }
+  }
+
+  private async obtenerModeloPorId(modeloId: number): Promise<any> {
+    try {
+      // Hacer consulta GET a /modelos-tabla para obtener el modelo por ID
+      const response = await fetch(`https://backend-login-production-8683.up.railway.app/modelos-tabla/${modeloId}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${this.tokenService.getToken()}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`Error ${response.status}: ${response.statusText}`);
+      }
+
+      const modeloData = await response.json();
+      return modeloData;
+    } catch (error) {
+      console.error('Error al obtener modelo por ID:', error);
+      throw error;
+    }
+  }
+
+  cancelarNuevoModelo(): void {
+    this.mostrarInputNuevoModelo = false;
+    this.nuevoModelo = '';
+    this.ordenForm.patchValue({ modelo: '' });
   }
 }

@@ -255,7 +255,7 @@ export class AuthService {
   }
 
   canAccessOrdenesServicio(): boolean {
-    return this.isAdmin() || this.isUser() || this.isTecnico();
+    return this.isAdmin() || this.isUser() || this.isTecnico() || this.isVentas();
   }
 
   canAccessVentas(): boolean {
@@ -263,7 +263,11 @@ export class AuthService {
   }
 
   canCreateOrdenesServicio(): boolean {
-    return this.isAdmin() || this.isUser();
+    return this.isAdmin() || this.isUser() || this.isVentas();
+  }
+
+  canChangeEstadoOrdenesServicio(): boolean {
+    return this.isAdmin() || this.isUser() || this.isTecnico() || this.isVentas();
   }
 
   canViewStock(): boolean {

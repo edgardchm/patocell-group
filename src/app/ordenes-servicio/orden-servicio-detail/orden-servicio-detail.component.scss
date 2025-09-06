@@ -264,6 +264,8 @@ ion-card {
     background-color: #FFFFFF;
     
     .falla-content {
+      background-color: #FFFFFF;
+      
       .falla-descripcion {
         font-weight: 500;
         color: var(--dark-color);
@@ -814,6 +816,88 @@ ion-button[fill="outline"] {
     .observaciones-input {
       --border-color: var(--error-color);
       --border-width: 2px;
+    }
+  }
+}
+
+// Estilos para el formulario de cambio de estado
+.estado-form {
+  .estado-current {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    
+    .estado-label {
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    .estado-chip {
+      font-weight: 500;
+    }
+  }
+  
+  .estado-select {
+    margin-bottom: 20px;
+    
+    ion-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    ion-select {
+      --background: #ffffff;
+      --border-radius: 8px;
+      --border-color: #d1d5db;
+      --border-width: 1px;
+      --padding-start: 12px;
+      --padding-end: 12px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+    }
+  }
+  
+  .estado-observaciones {
+    margin-bottom: 20px;
+    
+    ion-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    ion-textarea {
+      --background: #ffffff;
+      --border-radius: 8px;
+      --border-color: #d1d5db;
+      --border-width: 1px;
+      --padding-start: 12px;
+      --padding-end: 12px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+    }
+  }
+  
+  .estado-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    
+    .change-state-btn {
+      --border-radius: 8px;
+      --padding-start: 20px;
+      --padding-end: 20px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      font-weight: 600;
     }
   }
 }

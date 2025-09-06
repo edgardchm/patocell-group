@@ -328,6 +328,65 @@
       </ion-card>
     </div>
 
+    <!-- Cambio de Estado -->
+    <div class="info-section" *ngIf="puedeCambiarEstado">
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title class="section-title">
+            <ion-icon name="settings" class="section-icon"></ion-icon>
+            Cambiar Estado de la Orden
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="estado-form">
+            <div class="estado-current">
+              <span class="estado-label">Estado Actual:</span>
+              <ion-chip [color]="obtenerColorEstado(orden.estado)" class="estado-chip">
+                <ion-label>{{ obtenerNombreEstado(orden.estado) }}</ion-label>
+              </ion-chip>
+            </div>
+            
+            <div class="estado-select">
+              <ion-label>Nuevo Estado:</ion-label>
+              <ion-select 
+                [(ngModel)]="nuevoEstado" 
+                placeholder="Selecciona un estado"
+                interface="popover">
+                <ion-select-option 
+                  *ngFor="let estado of estadosDisponibles" 
+                  [value]="estado"
+                  [disabled]="estado === orden.estado">
+                  {{ obtenerNombreEstado(estado) }}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            
+            <div class="estado-observaciones">
+              <ion-label>Observaciones (opcional):</ion-label>
+              <ion-textarea
+                [(ngModel)]="observacionesEstado"
+                placeholder="Agrega observaciones sobre el cambio de estado..."
+                rows="3"
+                maxlength="500">
+              </ion-textarea>
+            </div>
+            
+            <div class="estado-actions">
+              <ion-button 
+                (click)="cambiarEstado()"
+                [disabled]="!nuevoEstado || nuevoEstado === orden.estado || loading"
+                color="primary"
+                class="change-state-btn">
+                <ion-icon name="checkmark" slot="start"></ion-icon>
+                Cambiar Estado
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
     <!-- Observaciones -->
     <div class="info-section" *ngIf="orden.observaciones">
       <ion-card class="info-card">

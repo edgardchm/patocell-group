@@ -47,7 +47,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard, AdminGuard],
   },
   
-  // Órdenes de Servicio (admin, user y tecnico, no ventas)
+  // Órdenes de Servicio (admin, user, tecnico y ventas)
   {
     path: 'ordenes-servicio',
     loadComponent: () => import('./ordenes-servicio/ordenes-servicio-list/ordenes-servicio-list.component').then((m) => m.OrdenesServicioListComponent),
@@ -56,12 +56,12 @@ export const routes: Routes = [
   {
     path: 'ordenes-servicio/nueva',
     loadComponent: () => import('./ordenes-servicio/orden-servicio-form/orden-servicio-form.component').then((m) => m.OrdenServicioFormComponent),
-    canActivate: [AuthGuard, AdminGuard],
+    canActivate: [AuthGuard],
   },
   {
     path: 'ordenes-servicio/editar/:id',
     loadComponent: () => import('./ordenes-servicio/orden-servicio-form/orden-servicio-form.component').then((m) => m.OrdenServicioFormComponent),
-    canActivate: [AuthGuard, AdminGuard],
+    canActivate: [AuthGuard],
   },
   {
     path: 'ordenes-servicio/:id',

@@ -118,11 +118,15 @@
               <ion-select 
                 formControlName="marca"
                 placeholder="Seleccionar marca"
-                class="form-input">
+                class="form-input"
+                (ionChange)="onMarcaChange($event)">
                 <ion-select-option 
                   *ngFor="let marca of marcas" 
                   [value]="marca.marca">
                   {{ marca.marca }}
+                </ion-select-option>
+                <ion-select-option value="NUEVA_MARCA">
+                  + Agregar nueva marca
                 </ion-select-option>
               </ion-select>
               <div class="error-message" *ngIf="ordenForm.get('marca')?.invalid && ordenForm.get('marca')?.touched">
@@ -130,15 +134,95 @@
               </div>
             </div>
             
-            <div class="form-group">
-              <ion-label>Modelo *</ion-label>
+            <!-- Input para nueva marca -->
+            <div class="form-group" *ngIf="mostrarInputNuevaMarca">
+              <ion-label>Nombre de la Nueva Marca *</ion-label>
               <ion-input 
-                formControlName="modelo"
-                placeholder="Modelo del equipo"
+                [(ngModel)]="nuevaMarca"
+                [ngModelOptions]="{standalone: true}"
+                placeholder="Ingrese el nombre de la nueva marca"
                 class="form-input">
               </ion-input>
+              <div class="form-actions-inline">
+                <ion-button 
+                  (click)="agregarNuevaMarca()" 
+                  [disabled]="!nuevaMarca.trim()"
+                  color="success"
+                  size="small">
+                  <ion-icon name="add" slot="start"></ion-icon>
+                  Agregar Marca
+                </ion-button>
+                <ion-button 
+                  (click)="cancelarNuevaMarca()" 
+                  fill="outline"
+                  color="medium"
+                  size="small">
+                  <ion-icon name="close" slot="start"></ion-icon>
+                  Cancelar
+                </ion-button>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <ion-label>Modelo *</ion-label>
+              <ion-select 
+                formControlName="modelo"
+                [placeholder]="cargandoModelos ? 'Cargando modelos...' : 'Seleccione un modelo...'"
+                [disabled]="!marcaSeleccionadaId || cargandoModelos"
+                class="form-input"
+                (ionChange)="onModeloChange($event)">
+                
+                <!-- Opción por defecto -->
+                <ion-select-option value="" *ngIf="!cargandoModelos">
+                  {{ modelosDisponibles.length === 0 ? 'No hay modelos disponibles' : 'Seleccione un modelo...' }}
+                </ion-select-option>
+                
+                <!-- Modelos disponibles -->
+                <ion-select-option 
+                  *ngFor="let modelo of modelosDisponibles" 
+                  [value]="modelo.id">
+                  {{ modelo.tipo_equipo ? modelo.modelo + ' - ' + modelo.tipo_equipo : modelo.modelo }}
+                </ion-select-option>
+                
+                <!-- Opción para crear modelo nuevo -->
+                <ion-select-option value="CREAR_MODELO" *ngIf="!cargandoModelos">
+                  ➕ Crear modelo nuevo...
+                </ion-select-option>
+              </ion-select>
+              
               <div class="error-message" *ngIf="ordenForm.get('modelo')?.invalid && ordenForm.get('modelo')?.touched">
                 El modelo es requerido
+              </div>
+            </div>
+            
+            <!-- Input para crear nuevo modelo -->
+            <div class="form-group" *ngIf="mostrarInputNuevoModelo">
+              <ion-label>Crear Nuevo Modelo *</ion-label>
+              <ion-input 
+                [(ngModel)]="nuevoModelo"
+                [ngModelOptions]="{standalone: true}"
+                placeholder="Escriba el nombre del modelo"
+                class="form-input">
+              </ion-input>
+              <div class="form-actions-inline">
+                <ion-button 
+                  (click)="crearNuevoModelo()" 
+                  [disabled]="!nuevoModelo.trim() || creandoModelo"
+                  color="success"
+                  size="small">
+                  <ion-spinner name="crescent" size="small" *ngIf="creandoModelo"></ion-spinner>
+                  <ion-icon name="add" slot="start" *ngIf="!creandoModelo"></ion-icon>
+                  {{ creandoModelo ? 'Creando...' : 'Agregar' }}
+                </ion-button>
+                <ion-button 
+                  (click)="cancelarNuevoModelo()" 
+                  fill="outline"
+                  color="medium"
+                  size="small"
+                  [disabled]="creandoModelo">
+                  <ion-icon name="close" slot="start"></ion-icon>
+                  Cancelar
+                </ion-button>
               </div>
             </div>
             
@@ -147,7 +231,8 @@
               <ion-select 
                 formControlName="tipo_equipo"
                 placeholder="Seleccionar tipo"
-                class="form-input">
+                class="form-input"
+                (ionChange)="onTipoEquipoChange($event)">
                 <ion-select-option value="SMARTPHONE">Smartphone</ion-select-option>
                 <ion-select-option value="TABLET">Tablet</ion-select-option>
                 <ion-select-option value="LAPTOP">Laptop</ion-select-option>

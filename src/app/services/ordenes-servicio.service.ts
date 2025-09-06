@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { ApiService } from './api.service';
 import { UtilsService } from './utils.service';
 import { 
@@ -126,6 +127,23 @@ export class OrdenesServicioService {
   }
 
   /**
+   * Crea una nueva marca
+   */
+  crearMarca(nombreMarca: string): Observable<Marca> {
+    const nuevaMarca = {
+      marca: nombreMarca.trim(),
+      activa: true
+    };
+    return this.apiService.post<Marca>('/marcas', nuevaMarca).pipe(
+      tap((marcaCreada) => {
+        // Actualizar la lista local de marcas
+        const marcasActuales = this.marcasSubject.value;
+        this.marcasSubject.next([...marcasActuales, marcaCreada]);
+      })
+    );
+  }
+
+  /**
    * Obtiene todos los repuestos disponibles
    */
   obtenerRepuestos(): Observable<Repuesto[]> {
@@ -137,6 +155,35 @@ export class OrdenesServicioService {
    */
   obtenerTecnicos(): Observable<Usuario[]> {
     return this.apiService.get<Usuario[]>('usuarios');
+  }
+
+  /**
+   * Obtiene modelos por marca
+   */
+  obtenerModelosPorMarca(marcaId: number): Observable<any> {
+    return this.apiService.get<any>(`modelos/marca/${marcaId}`);
+  }
+
+  /**
+   * Crea un nuevo modelo
+   */
+  crearModelo(marcaId: number, nombreModelo: string): Observable<any> {
+    const nuevoModelo = {
+      marca_id: marcaId,
+      modelo: nombreModelo.trim()
+    };
+    return this.apiService.post<any>('modelos', nuevoModelo);
+  }
+
+  /**
+   * Upsert de marca (crear si no existe)
+   */
+  upsertMarca(nombreMarca: string): Observable<Marca> {
+    const marca = {
+      marca: nombreMarca.trim(),
+      activa: true
+    };
+    return this.apiService.post<Marca>('marcas/upsert', marca);
   }
 
   /**

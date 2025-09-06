@@ -279,14 +279,16 @@
                 <ion-icon name="eye" slot="icon-only"></ion-icon>
               </ion-button>
 
-              <ion-button
-                (click)="abrirModalEstadoReparacion(orden)"
-                fill="clear"
-                size="small"
-                class="action-btn edit-btn"
-              >
-                <ion-icon name="settings" slot="icon-only"></ion-icon>
-              </ion-button>
+              @if (authService.canChangeEstadoOrdenesServicio()) {
+                <ion-button
+                  (click)="abrirModalEstadoReparacion(orden)"
+                  fill="clear"
+                  size="small"
+                  class="action-btn edit-btn"
+                >
+                  <ion-icon name="settings" slot="icon-only"></ion-icon>
+                </ion-button>
+              }
 
               @if (authService.canDeleteOrdenesServicio()) {
                 <ion-button

@@ -195,6 +195,8 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
   // Getters para el template
   get puedeCambiarEstado(): boolean {
     if (!this.orden) return false;
+    // Verificar que el usuario tenga permisos para cambiar estado
+    if (!this.authService.canChangeEstadoOrdenesServicio()) return false;
     return this.orden.estado !== 'ENTREGADO' && this.orden.estado !== 'CANCELADO';
   }
 
