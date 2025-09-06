@@ -8,6 +8,7 @@ import { HeaderComponent } from '../../components/header/header.component';
 import { OrdenesServicioService } from '../../services/ordenes-servicio.service';
 import { ToastController } from '@ionic/angular';
 import { UtilsService } from '../../services/utils.service';
+import { AuthService } from '../../../assets/marcas/services/auth.service';
 import { 
   OrdenServicio, 
   FiltroOrdenes, 
@@ -69,7 +70,8 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
     private ordenesService: OrdenesServicioService,
     private router: Router,
     private toastController: ToastController,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    public authService: AuthService
   ) {
     // Configurar búsqueda con debounce
     this.searchSubject
@@ -298,7 +300,11 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
   }
 
   navegarANuevaOrden(): void {
-    this.router.navigate(['/ordenes-servicio/nueva']);
+    if (this.authService.canCreateOrdenesServicio()) {
+      this.router.navigate(['/ordenes-servicio/nueva']);
+    } else {
+      this.mostrarToast('No tienes permisos para crear nuevas órdenes', 'warning');
+    }
   }
 
   navegarAEditarOrden(id: number): void {
@@ -340,10 +346,8 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
 
   navegarADetalleOrden(id: number): void {
     if (id) {
-      // Navegar a la pantalla de editar pero en modo solo lectura
-      this.router.navigate(['/ordenes-servicio/editar', id], { 
-        queryParams: { modo: 'ver' } 
-      });
+      // Navegar a la pantalla de detalle (solo lectura)
+      this.router.navigate(['/ordenes-servicio', id]);
     } else {
       console.error('ID de orden no válido para ver detalle');
     }
@@ -353,6 +357,11 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
    * Abre el modal de confirmación para eliminar una orden
    */
   confirmarEliminacion(orden: OrdenServicio): void {
+    if (!this.authService.canDeleteOrdenesServicio()) {
+      this.mostrarToast('No tienes permisos para eliminar órdenes', 'warning');
+      return;
+    }
+
     // Validar si la orden se puede eliminar
     if (orden.estado === 'ENTREGADO') {
       this.mostrarError('No se puede eliminar una orden que ya ha sido entregada');
@@ -462,6 +471,25 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
       buttons: [
         {
           icon: 'alert-circle',
+          side: 'start'
+        }
+      ]
+    });
+    toast.present();
+  }
+
+  /**
+   * Muestra una notificación genérica
+   */
+  private async mostrarToast(mensaje: string, tipo: 'success' | 'warning' | 'danger' = 'warning'): Promise<void> {
+    const toast = await this.toastController.create({
+      message: mensaje,
+      duration: 4000,
+      color: tipo,
+      position: 'top',
+      buttons: [
+        {
+          icon: tipo === 'success' ? 'checkmark-circle' : tipo === 'warning' ? 'warning' : 'alert-circle',
           side: 'start'
         }
       ]
@@ -615,6 +643,11 @@ export class OrdenesServicioListComponent implements OnInit, OnDestroy {
    * Abre WhatsApp para contactar al cliente
    */
   contactarWhatsApp(orden: OrdenServicio): void {
+    if (!this.authService.canContactWhatsApp()) {
+      this.mostrarToast('No tienes permisos para contactar por WhatsApp', 'warning');
+      return;
+    }
+
     const telefono = orden.cliente_telefono;
     const nombreCliente = orden.cliente || orden.cliente_nombre || 'Cliente';
     

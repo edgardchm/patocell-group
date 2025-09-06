@@ -1,18 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonMenuToggle, IonItem, IonIcon, IonLabel, IonItemDivider, IonAvatar, IonButtons, IonButton, MenuController } from '@ionic/angular/standalone';
-import { AsyncPipe, TitleCasePipe } from '@angular/common';
+import { AsyncPipe, TitleCasePipe, CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../assets/marcas/services/auth.service';
 import { IconLoaderService } from '../assets/marcas/services/icon-loader.service';
+import { AppBlockingService } from './services/app-blocking.service';
 import { FooterMenuComponent } from './components/footer-menu/footer-menu.component';
+import { AppBlockedComponent } from './components/app-blocked/app-blocked.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true,
-  imports: [IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonMenuToggle, IonItem, IonIcon, IonLabel, IonItemDivider, IonAvatar, IonButtons, IonButton, AsyncPipe, TitleCasePipe, RouterLink, RouterLinkActive, FooterMenuComponent],
+  imports: [IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonMenuToggle, IonItem, IonIcon, IonLabel, IonItemDivider, IonAvatar, IonButtons, IonButton, AsyncPipe, TitleCasePipe, CommonModule, RouterLink, RouterLinkActive, FooterMenuComponent, AppBlockedComponent],
 })
 export class AppComponent implements OnInit {
   // Propiedad para controlar el estado del sub-menú
@@ -22,7 +24,8 @@ export class AppComponent implements OnInit {
     public authService: AuthService, 
     private menuController: MenuController,
     private router: Router,
-    private iconLoaderService: IconLoaderService
+    private iconLoaderService: IconLoaderService,
+    public appBlockingService: AppBlockingService
   ) {}
 
   async ngOnInit() {

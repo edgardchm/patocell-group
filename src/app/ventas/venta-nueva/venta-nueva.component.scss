@@ -1,5 +1,22 @@
-.search-section {
+// Layout principal de dos columnas
+.main-layout {
+  display: flex;
+  gap: 16px;
   padding: 16px;
+  min-height: calc(100vh - 200px); // Ajustar altura mínima
+  
+  .left-column {
+    flex: 0 0 50%; // 50% del ancho, no crece ni se encoge
+    max-width: 50%;
+  }
+  
+  .right-column {
+    flex: 0 0 50%; // 50% del ancho, no crece ni se encoge
+    max-width: 50%;
+  }
+}
+
+.search-section {
   margin-bottom: 16px; // Agregar margen inferior para separar secciones
   
   .search-card {
@@ -8,6 +25,7 @@
     background: #FFFFFF;
     border: 1px solid #e5e7eb;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    height: 100%; // Asegurar que ocupe toda la altura disponible
     
     ion-card-content {
       padding: 24px;
@@ -189,8 +207,7 @@
 }
 
 .product-container {
-  padding: 16px;
-  margin-bottom: 80px; // Espacio para el footer
+  margin-bottom: 16px; // Reducido para mejor espaciado en la columna
   
   .product-card {
     margin: 0;
@@ -364,10 +381,61 @@
 }
 
 // Responsive para pantallas pequeñas
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column; // Cambiar a columna en pantallas pequeñas
+    gap: 12px;
+    padding: 12px;
+    
+    .left-column,
+    .right-column {
+      flex: 1;
+      max-width: 100%;
+    }
+  }
+  
+  .search-section {
+    .search-card {
+      height: auto; // Altura automática en móviles
+    }
+  }
+  
+  .product-container {
+    .product-card {
+      height: auto; // Altura automática en móviles
+    }
+  }
+  
+  .cart-section {
+    .cart-card {
+      height: auto; // Altura automática en móviles
+    }
+  }
+  
+  .products-container {
+    .products-card {
+      height: auto; // Altura automática en móviles
+      
+      ion-card-content {
+        height: auto;
+      }
+    }
+    
+    .products-list {
+      max-height: 300px; // Altura máxima reducida en móviles
+    }
+  }
+}
+
 @media (max-width: 480px) {
+  .main-layout {
+    padding: 8px;
+    gap: 8px;
+  }
+  
   .search-section,
   .product-container {
-    padding: 12px;
+    padding: 8px;
   }
   
   .search-form .search-buttons {
@@ -383,20 +451,29 @@
   }
 }
 
+// Toast above footer (usando zona de seguridad)
+::ng-deep .toast-above-footer {
+  --ion-safe-area-bottom: 80px !important;
+  bottom: 80px !important;
+}
+
 // Estilos personalizados para el toast - enfoque más directo
 :host ::ng-deep ion-toast {
+  --ion-safe-area-bottom: 80px !important;
   bottom: 80px !important;
   position: fixed !important;
   z-index: 9999 !important;
 }
 
 :host ::ng-deep .toast-wrapper {
+  --ion-safe-area-bottom: 80px !important;
   bottom: 80px !important;
   position: fixed !important;
   z-index: 9999 !important;
 }
 
 :host ::ng-deep .toast-container {
+  --ion-safe-area-bottom: 80px !important;
   bottom: 80px !important;
   position: fixed !important;
   z-index: 9999 !important;
@@ -404,6 +481,7 @@
 
 // Estilos adicionales para el toast
 ion-toast {
+  --ion-safe-area-bottom: 80px !important;
   --bottom: 80px !important;
   --border-radius: 12px;
   --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
@@ -593,8 +671,7 @@ ion-toast {
 
 // Carrito de Compras
 .cart-section {
-  margin-bottom: 24px; // Aumentar el margen para mejor separación
-  padding: 0 16px; // Agregar padding horizontal consistente
+  margin-bottom: 16px; // Reducido para mejor espaciado en la columna
 }
 
 .cart-card {
@@ -928,7 +1005,6 @@ ion-content {
 
 // Estilos para la lista de productos encontrados
 .products-container {
-  padding: 16px;
   margin-bottom: 16px;
   
   .products-card {
@@ -937,6 +1013,7 @@ ion-content {
     background: #FFFFFF;
     border: 1px solid #e5e7eb;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    height: 100%; // Asegurar que ocupe toda la altura disponible
     
     ion-card-header {
       background: #f9fafb;
@@ -959,12 +1036,16 @@ ion-content {
     
     ion-card-content {
       padding: 0;
+      height: calc(100% - 60px); // Restar altura del header
+      display: flex;
+      flex-direction: column;
     }
   }
   
   .products-list {
-    max-height: 400px;
+    flex: 1;
     overflow-y: auto;
+    max-height: calc(100vh - 300px); // Ajustar altura máxima
     
     .product-item {
       display: flex;

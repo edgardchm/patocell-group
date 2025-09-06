@@ -18,11 +18,6 @@
           <div class="header-content">
             <div class="order-info">
               <h1 class="order-code">{{ orden.codigo_orden }}</h1>
-              <div class="order-status">
-                <ion-chip [color]="obtenerColorEstado(orden.estado)" class="status-chip">
-                  <ion-label>{{ obtenerNombreEstado(orden.estado) }}</ion-label>
-                </ion-chip>
-              </div>
             </div>
             
             <div class="header-actions">
@@ -345,58 +340,6 @@
         
         <ion-card-content>
           <p class="observaciones-text">{{ orden.observaciones }}</p>
-        </ion-card-content>
-      </ion-card>
-    </div>
-
-    <!-- Cambio de estado -->
-    <div class="info-section" *ngIf="puedeCambiarEstado">
-      <ion-card class="info-card">
-        <ion-card-header>
-          <ion-card-title class="section-title">
-            <ion-icon name="swap-horizontal" class="section-icon"></ion-icon>
-            Cambiar Estado
-          </ion-card-title>
-        </ion-card-header>
-        
-        <ion-card-content>
-          <div class="estado-form">
-            <div class="form-group">
-              <ion-label position="stacked">Nuevo Estado</ion-label>
-              <ion-select 
-                [(ngModel)]="nuevoEstado"
-                placeholder="Seleccionar nuevo estado"
-                class="estado-select">
-                <ion-select-option 
-                  *ngFor="let estado of estadosDisponibles" 
-                  [value]="estado"
-                  [disabled]="estado === orden.estado">
-                  {{ obtenerNombreEstado(estado) }}
-                </ion-select-option>
-              </ion-select>
-            </div>
-            
-            <div class="form-group">
-              <ion-label position="stacked">Observaciones (opcional)</ion-label>
-              <ion-textarea 
-                [(ngModel)]="observacionesEstado"
-                placeholder="Observaciones sobre el cambio de estado"
-                rows="3"
-                class="observaciones-input">
-              </ion-textarea>
-            </div>
-            
-            <div class="estado-actions">
-              <ion-button 
-                (click)="cambiarEstado()" 
-                [disabled]="!nuevoEstado || nuevoEstado === orden.estado || loading"
-                color="primary"
-                class="change-status-btn">
-                <ion-icon name="checkmark" slot="start"></ion-icon>
-                Cambiar Estado
-              </ion-button>
-            </div>
-          </div>
         </ion-card-content>
       </ion-card>
     </div>

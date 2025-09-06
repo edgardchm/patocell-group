@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 import { VentasService, HistorialVentasResponse, VentaBackend } from '../../services/ventas.service';
 import { AuthService } from '../../../assets/marcas/services/auth.service';
 import { UsuariosService, Usuario } from '../../services/usuarios.service';
+import { jsPDF } from 'jspdf';
 
 @Component({
   selector: 'app-venta-historial',
@@ -128,10 +129,8 @@ export class VentaHistorialComponent implements OnInit {
 
     // Filtro por fecha
     if (this.filtroFecha) {
-      const fechaFiltro = new Date(this.filtroFecha);
       ventasFiltradas = ventasFiltradas.filter(venta => {
-        const fechaVenta = new Date(venta.fecha);
-        return fechaVenta.toDateString() === fechaFiltro.toDateString();
+        return this.esMismoDia(venta.fecha, this.filtroFecha);
       });
     }
 
@@ -180,6 +179,37 @@ export class VentaHistorialComponent implements OnInit {
       hour: '2-digit',
       minute: '2-digit'
     });
+  }
+
+  /**
+   * Normaliza una fecha para comparación (solo año, mes, día)
+   */
+  private normalizarFecha(fecha: string | Date): Date {
+    const fechaObj = new Date(fecha);
+    return new Date(fechaObj.getFullYear(), fechaObj.getMonth(), fechaObj.getDate());
+  }
+
+  /**
+   * Verifica si dos fechas son del mismo día
+   */
+  private esMismoDia(fecha1: string | Date, fecha2: string | Date): boolean {
+    // Convertir ambas fechas a strings en formato YYYY-MM-DD para comparación
+    const fecha1Str = this.obtenerFechaString(fecha1);
+    const fecha2Str = this.obtenerFechaString(fecha2);
+    
+    return fecha1Str === fecha2Str;
+  }
+
+  /**
+   * Obtiene la fecha en formato YYYY-MM-DD
+   */
+  private obtenerFechaString(fecha: string | Date): string {
+    const fechaObj = new Date(fecha);
+    // Usar UTC para evitar problemas de zona horaria
+    const year = fechaObj.getUTCFullYear();
+    const month = String(fechaObj.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(fechaObj.getUTCDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
   /**
@@ -1259,6 +1289,163 @@ z"/>
       </body>
       </html>
     `;
+  }
+
+  /**
+   * Genera un reporte PDF con las ventas filtradas
+   */
+  generarReportePDF() {
+    if (!this.ventas.length) {
+      this.mostrarError('No hay ventas para generar el reporte');
+      return;
+    }
+
+    try {
+      const doc = new jsPDF();
+      let yPosition = 20;
+      const pageHeight = doc.internal.pageSize.height;
+      const margin = 20;
+      const maxWidth = doc.internal.pageSize.width - (margin * 2);
+
+      // Configurar fuente
+      doc.setFont('helvetica');
+
+      // Título del reporte
+      doc.setFontSize(20);
+      doc.setFont('helvetica', 'bold');
+      doc.text('REPORTE DE VENTAS', margin, yPosition);
+      yPosition += 15;
+
+      // Información del reporte
+      doc.setFontSize(12);
+      doc.setFont('helvetica', 'normal');
+      const fechaReporte = new Date().toLocaleDateString('es-CL');
+      const horaReporte = new Date().toLocaleTimeString('es-CL');
+      doc.text(`Fecha de generación: ${fechaReporte} ${horaReporte}`, margin, yPosition);
+      yPosition += 10;
+
+      // Información de filtros aplicados
+      if (this.filtroFecha || this.filtroVendedor || this.filtroFormaPago) {
+        doc.text('Filtros aplicados:', margin, yPosition);
+        yPosition += 8;
+        
+        if (this.filtroFecha) {
+          doc.text(`• Fecha: ${this.filtroFecha}`, margin + 10, yPosition);
+          yPosition += 6;
+        }
+        if (this.filtroVendedor) {
+          doc.text(`• Vendedor: ${this.filtroVendedor}`, margin + 10, yPosition);
+          yPosition += 6;
+        }
+        if (this.filtroFormaPago) {
+          doc.text(`• Forma de Pago: ${this.filtroFormaPago}`, margin + 10, yPosition);
+          yPosition += 6;
+        }
+        yPosition += 10;
+      }
+
+      // Estadísticas resumidas
+      if (this.estadisticas) {
+        doc.setFontSize(14);
+        doc.setFont('helvetica', 'bold');
+        doc.text('RESUMEN ESTADÍSTICO', margin, yPosition);
+        yPosition += 10;
+
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Total de ventas: ${this.estadisticas.total_ventas}`, margin, yPosition);
+        yPosition += 6;
+        doc.text(`Total ingresos: ${this.formatearMoneda(this.estadisticas.total_ingresos)}`, margin, yPosition);
+        yPosition += 6;
+        doc.text(`Promedio por venta: ${this.formatearMoneda(this.estadisticas.promedio_venta)}`, margin, yPosition);
+        yPosition += 6;
+        doc.text(`Venta mínima: ${this.formatearMoneda(this.estadisticas.venta_minima)}`, margin, yPosition);
+        yPosition += 6;
+        doc.text(`Venta máxima: ${this.formatearMoneda(this.estadisticas.venta_maxima)}`, margin, yPosition);
+        yPosition += 15;
+      }
+
+      // Encabezados de la tabla
+      doc.setFontSize(12);
+      doc.setFont('helvetica', 'bold');
+      doc.text('DETALLE DE VENTAS', margin, yPosition);
+      yPosition += 10;
+
+      // Configurar columnas
+      const colWidths = [25, 30, 25, 30, 25, 25, 20]; // Anchos de columnas
+      const colHeaders = ['Boleta', 'Fecha', 'Vendedor', 'Forma Pago', 'Total', 'Recibido', 'Vuelto'];
+      const colPositions = [margin];
+      
+      // Calcular posiciones de columnas
+      for (let i = 1; i < colWidths.length; i++) {
+        colPositions.push(colPositions[i - 1] + colWidths[i - 1]);
+      }
+
+      // Dibujar encabezados
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      colHeaders.forEach((header, index) => {
+        doc.text(header, colPositions[index], yPosition);
+      });
+      yPosition += 8;
+
+      // Línea separadora
+      doc.line(margin, yPosition, maxWidth + margin, yPosition);
+      yPosition += 5;
+
+      // Datos de ventas
+      doc.setFont('helvetica', 'normal');
+      this.ventas.forEach((venta, index) => {
+        // Verificar si necesitamos una nueva página
+        if (yPosition > pageHeight - 30) {
+          doc.addPage();
+          yPosition = 20;
+        }
+
+        const rowData = [
+          venta.numero_boleta.toString(),
+          this.formatearFecha(venta.fecha).split(' ')[0], // Solo fecha
+          venta.vendedor.length > 12 ? venta.vendedor.substring(0, 12) + '...' : venta.vendedor,
+          venta.forma_pago.length > 12 ? venta.forma_pago.substring(0, 12) + '...' : venta.forma_pago,
+          this.formatearMoneda(venta.total).replace('$', ''),
+          this.formatearMoneda(venta.monto_recibido).replace('$', ''),
+          this.formatearMoneda(venta.vuelto).replace('$', '')
+        ];
+
+        rowData.forEach((data, colIndex) => {
+          doc.text(data, colPositions[colIndex], yPosition);
+        });
+        yPosition += 6;
+      });
+
+      // Pie de página
+      yPosition += 10;
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'italic');
+      
+      // Obtener el nombre del usuario actual
+      let nombreUsuario = 'Sistema';
+      this.authService.currentUser$.subscribe(usuario => {
+        if (usuario) {
+          nombreUsuario = usuario.nombre;
+        }
+      }).unsubscribe();
+      
+      doc.text(`Reporte generado por: ${nombreUsuario}`, margin, yPosition);
+      yPosition += 5;
+      doc.text(`Total de registros: ${this.ventas.length}`, margin, yPosition);
+
+      // Generar nombre del archivo
+      const fechaArchivo = new Date().toISOString().split('T')[0];
+      const nombreArchivo = `reporte_ventas_${fechaArchivo}.pdf`;
+
+      // Descargar el PDF
+      doc.save(nombreArchivo);
+      this.mostrarExito('Reporte PDF generado exitosamente');
+    } catch (error) {
+      console.error('Error al generar reporte PDF:', error);
+      this.mostrarError('Error al generar el reporte PDF');
+    }
   }
 
   /**

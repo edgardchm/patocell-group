@@ -118,9 +118,37 @@ ion-input {
   color: #bbb;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links .clickable-link,
+.footer-links .password-link-button {
   color: #66e0ff;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-links a:hover,
+.footer-links .clickable-link:hover,
+.footer-links .password-link-button:hover {
+  color: #9beeff;
+}
+
+.password-link-button {
+  --color: #66e0ff;
+  --background: transparent;
+  --box-shadow: none;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: none;
+  height: auto;
+  min-height: auto;
+}
+
+.password-link-button:hover {
+  --color: #9beeff;
 }
 
 .password-toggle {

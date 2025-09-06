@@ -25,7 +25,9 @@ export class LoginComponent {
   constructor(
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) {
+    console.log('LoginComponent constructor ejecutado');
+  }
 
   // Se ejecuta cuando la vista está a punto de entrar
   ionViewWillEnter() {
@@ -51,6 +53,25 @@ export class LoginComponent {
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
+  }
+
+  goToChangePassword() {
+    console.log('Click detectado en span');
+    console.log('goToChangePassword() llamado');
+    console.log('Navegando a /change-password');
+    
+    // Verificar si el usuario está autenticado
+    const isAuthenticated = this.authService.isAuthenticated();
+    console.log('Usuario autenticado:', isAuthenticated);
+    
+    this.router.navigate(['/change-password']).then(
+      (success) => {
+        console.log('Navegación exitosa:', success);
+      },
+      (error) => {
+        console.error('Error en navegación:', error);
+      }
+    );
   }
 
   onLogin() {

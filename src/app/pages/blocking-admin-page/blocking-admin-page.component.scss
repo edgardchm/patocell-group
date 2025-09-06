@@ -1,0 +1,17 @@
+ion-header {
+  --background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  --color: white;
+  
+  ion-toolbar {
+    --background: transparent;
+    --color: white;
+  }
+  
+  ion-title {
+    font-weight: 600;
+  }
+  
+  ion-button {
+    --color: white;
+  }
+}

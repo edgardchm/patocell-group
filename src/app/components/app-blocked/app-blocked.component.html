@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true" class="blocked-content">
+  <div class="blocked-container">
+    <!-- Icono de bloqueo -->
+    <div class="blocked-icon">
+      <ion-icon name="lock-closed" size="large"></ion-icon>
+    </div>
+
+    <!-- Título -->
+    <h1 class="blocked-title">Aplicación Bloqueada</h1>
+
+    <!-- Mensaje de bloqueo -->
+    <div class="blocked-message">
+      <p>{{ blockingConfig?.message || 'La aplicación ha sido bloqueada temporalmente.' }}</p>
+    </div>
+
+    <!-- Información de contacto -->
+    <div class="contact-info" *ngIf="blockingConfig?.contactInfo">
+      <ion-icon name="call" size="small"></ion-icon>
+      <span>{{ blockingConfig.contactInfo }}</span>
+    </div>
+
+    <!-- Fecha de bloqueo -->
+    <div class="blocked-date" *ngIf="blockingConfig?.blockedAt">
+      <ion-icon name="time" size="small"></ion-icon>
+      <span>Bloqueado el: {{ formatBlockedDate(blockingConfig.blockedAt) }}</span>
+    </div>
+
+    <!-- Input de contraseña de emergencia -->
+    <div class="emergency-unlock" *ngIf="showPasswordInput">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Desbloqueo de Emergencia</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="stacked">Contraseña de Emergencia</ion-label>
+            <ion-input 
+              [(ngModel)]="emergencyPassword" 
+              type="password" 
+              placeholder="Ingresa la contraseña">
+            </ion-input>
+          </ion-item>
+          
+          <div class="emergency-actions">
+            <ion-button 
+              (click)="tryEmergencyUnlock()" 
+              color="success" 
+              expand="block">
+              <ion-icon name="unlock" slot="start"></ion-icon>
+              Desbloquear
+            </ion-button>
+            
+            <ion-button 
+              (click)="cancelUnlock()" 
+              fill="outline" 
+              expand="block">
+              <ion-icon name="close" slot="start"></ion-icon>
+              Cancelar
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Botón de emergencia -->
+    <div class="emergency-section" *ngIf="!showPasswordInput">
+      <ion-button 
+        (click)="showEmergencyUnlock()" 
+        fill="outline" 
+        color="warning">
+        <ion-icon name="key" slot="start"></ion-icon>
+        Desbloqueo de Emergencia
+      </ion-button>
+    </div>
+
+    <!-- Información adicional -->
+    <div class="additional-info">
+      <p>Si crees que esto es un error, contacta al administrador del sistema.</p>
+    </div>
+  </div>
+</ion-content>

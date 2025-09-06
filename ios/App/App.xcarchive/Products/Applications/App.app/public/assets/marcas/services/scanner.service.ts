@@ -2,14 +2,23 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
 import { API_CONFIG } from '../../../app/config/api.config';
+import { map } from 'rxjs/operators';
 
 export interface ProductoScanner {
+  id: number;
   sku: string;
   nombre: string;
-  marca_nombre: string;
-  tipo_nombre: string;
+  marca_id?: number | null;
+  tipo_id?: number | null;
   precio_cliente: string;
   precio_mayorista: string;
+  marca?: string | null;
+  tipo?: string | null;
+}
+
+export interface ProductosResponse {
+  total: number;
+  productos: ProductoScanner[];
 }
 
 export interface ScannerResponse {
@@ -30,8 +39,49 @@ export class ScannerService {
    * @param sku - El código SKU del producto
    * @returns Observable con la información del producto
    */
-  buscarProductoPorSKU(sku: string): Observable<ProductoScanner> {
-    return this.apiService.get<ProductoScanner>(`${API_CONFIG.DATA.PRODUCTOS_SKU}/${sku}`);
+  buscarProductoPorSKU(sku: string): Observable<ProductosResponse> {
+    return this.apiService.get<ProductoScanner>(`${API_CONFIG.DATA.PRODUCTOS_SKU}/${sku}`).pipe(
+      map(producto => ({
+        total: 1,
+        productos: [producto]
+      }))
+    );
+  }
+
+  /**
+   * Busca productos por SKU o nombre del producto
+   * @param termino - El término de búsqueda (SKU o nombre)
+   * @returns Observable con la lista de productos encontrados
+   */
+  buscarProductoPorSKUoNombre(termino: string): Observable<ProductosResponse> {
+    // Si el término parece ser un SKU (solo números y letras), buscar por SKU
+    if (this.esSKU(termino)) {
+      return this.buscarProductoPorSKU(termino);
+    } else {
+      // Si no parece ser un SKU, buscar por nombre
+      return this.buscarProductoPorNombre(termino);
+    }
+  }
+
+  /**
+   * Busca un producto por nombre
+   * @param nombre - El nombre del producto
+   * @returns Observable con la lista de productos encontrados
+   */
+  buscarProductoPorNombre(nombre: string): Observable<ProductosResponse> {
+    return this.apiService.get<ProductosResponse>(`${API_CONFIG.DATA.PRODUCTOS_SKU}/nombre?q=${encodeURIComponent(nombre)}`);
+  }
+
+  /**
+   * Determina si un término parece ser un SKU
+   * @param termino - El término a evaluar
+   * @returns true si parece ser un SKU
+   */
+  private esSKU(termino: string): boolean {
+    // Un SKU típicamente contiene solo letras, números y guiones
+    // y tiene una longitud específica
+    const skuPattern = /^[A-Za-z0-9\-_]+$/;
+    return skuPattern.test(termino) && termino.length >= 3;
   }
 
   /**

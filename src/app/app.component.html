@@ -1,7 +1,12 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <!-- Pantalla de bloqueo -->
+  <app-app-blocked *ngIf="appBlockingService.isAppBlocked()"></app-app-blocked>
   
-  <ion-menu content-id="main-content">
+  <!-- Contenido normal de la aplicación -->
+  <div *ngIf="!appBlockingService.isAppBlocked()">
+    <ion-router-outlet></ion-router-outlet>
+    
+    <ion-menu content-id="main-content">
     <!-- Sección superior con perfil y gradiente -->
     <div class="menu-header ion-safe-area-top">
       <div class="profile-section">
@@ -33,10 +38,13 @@
           <ion-label>Dashboard</ion-label>
         </ion-item>
         
-        <ion-item routerLink="/ordenes-servicio" routerLinkActive="selected" (click)="closeMenu()">
-          <ion-icon name="hardware-chip" slot="start"></ion-icon>
-          <ion-label>Órdenes de Servicio</ion-label>
-        </ion-item>
+        <!-- Solo mostrar órdenes de servicio si no es rol ventas -->
+        @if (authService.canAccessOrdenesServicio()) {
+          <ion-item routerLink="/ordenes-servicio" routerLinkActive="selected" (click)="closeMenu()">
+            <ion-icon name="hardware-chip" slot="start"></ion-icon>
+            <ion-label>Órdenes de Servicio</ion-label>
+          </ion-item>
+        }
         
         @if (authService.canManageInventory()) {
           <ion-item routerLink="/inventario" routerLinkActive="selected" (click)="closeMenu()">
@@ -75,15 +83,18 @@
           </div>
         }
         
-        <ion-item routerLink="/ventas/nueva" routerLinkActive="selected" (click)="closeMenu()">
-          <ion-icon name="cart" slot="start"></ion-icon>
-          <ion-label>Nueva Venta</ion-label>
-        </ion-item>
-        
-        <ion-item routerLink="/ventas/historial" routerLinkActive="selected" (click)="closeMenu()">
-          <ion-icon name="list" slot="start"></ion-icon>
-          <ion-label>Historial Ventas</ion-label>
-        </ion-item>
+        <!-- Solo mostrar ventas si no es rol tecnico -->
+        @if (authService.canAccessVentas()) {
+          <ion-item routerLink="/ventas/nueva" routerLinkActive="selected" (click)="closeMenu()">
+            <ion-icon name="cart" slot="start"></ion-icon>
+            <ion-label>Nueva Venta</ion-label>
+          </ion-item>
+          
+          <ion-item routerLink="/ventas/historial" routerLinkActive="selected" (click)="closeMenu()">
+            <ion-icon name="list" slot="start"></ion-icon>
+            <ion-label>Historial Ventas</ion-label>
+          </ion-item>
+        }
         
 
         
@@ -106,8 +117,9 @@
   
   <ion-router-outlet id="main-content"></ion-router-outlet>
   
-  <!-- Menú Footer - Solo se muestra cuando el usuario está autenticado -->
-  @if (authService.isAuthenticated()) {
-    <app-footer-menu></app-footer-menu>
-  }
+    <!-- Menú Footer - Solo se muestra cuando el usuario está autenticado -->
+    @if (authService.isAuthenticated()) {
+      <app-footer-menu></app-footer-menu>
+    }
+  </div>
 </ion-app>

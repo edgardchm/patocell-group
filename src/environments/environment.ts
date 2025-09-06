@@ -18,6 +18,8 @@ export const environment = {
     LOGIN: `${BASE_URL}/login`,
     REGISTER: `${BASE_URL}/register`,
     LOGOUT: `${BASE_URL}/logout`,
+    CHANGE_PASSWORD: `${BASE_URL}/usuarios`,
+    FORGOT_PASSWORD: `${BASE_URL}/usuarios/forgot-password`,
     
     // Datos principales
     REPUESTOS: `${BASE_URL}/repuestos`,

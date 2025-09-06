@@ -60,6 +60,7 @@ export class VentaNuevaComponent implements OnInit {
   showToast: boolean = false;
   toastMessage: string = '';
   toastColor: string = 'success';
+  ventaCompletada: boolean = false;
 
   // Propiedades para el scanner
   scanning = false;
@@ -184,10 +185,10 @@ export class VentaNuevaComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error buscando productos:', error);
-        this.error =
-          'No se pudo encontrar los productos. Verifica el SKU o nombre e inténtalo de nuevo.';
+        this.error = '';
         this.loading = false;
         this.productosEncontrados = [];
+        this.mostrarError('No se pudo encontrar los productos. Verifica el SKU o nombre e inténtalo de nuevo.');
       },
     });
   }
@@ -226,25 +227,22 @@ export class VentaNuevaComponent implements OnInit {
     this.toastMessage = mensaje;
     this.toastColor = 'success';
     this.showToast = true;
-
-    // Cerrar automáticamente después de 3 segundos
-    setTimeout(() => {
-      this.showToast = false;
-    }, 3000);
   }
 
   /**
    * Muestra un mensaje de error
    */
   mostrarError(mensaje: string) {
+    console.log('mostrarError llamado con mensaje:', mensaje);
     this.toastMessage = mensaje;
     this.toastColor = 'danger';
     this.showToast = true;
-
-    // Cerrar automáticamente después de 3 segundos
-    setTimeout(() => {
-      this.showToast = false;
-    }, 3000);
+    
+    console.log('Estado del toast:', {
+      showToast: this.showToast,
+      toastMessage: this.toastMessage,
+      toastColor: this.toastColor
+    });
   }
 
   /**
@@ -549,6 +547,9 @@ export class VentaNuevaComponent implements OnInit {
         // Generar e imprimir la boleta
         this.imprimirBoleta(boleta);
 
+        // Marcar venta como completada
+        this.ventaCompletada = true;
+
         // Limpiar el carrito después de la venta
         this.limpiarCarrito();
 
@@ -571,6 +572,9 @@ export class VentaNuevaComponent implements OnInit {
 
         // Generar e imprimir la boleta
         this.imprimirBoleta(boleta);
+
+        // Marcar venta como completada
+        this.ventaCompletada = true;
 
         // Limpiar el carrito después de la venta
         this.limpiarCarrito();

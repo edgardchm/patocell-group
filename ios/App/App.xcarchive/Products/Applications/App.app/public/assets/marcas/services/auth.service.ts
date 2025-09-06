@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { MenuController } from '@ionic/angular';
 import { HttpService } from './http.service';
 import { TokenService } from './token.service';
 import { ApiService } from './api.service';
-import { API_CONFIG } from '../../../app/config/api.config';
+import { API_CONFIG, BASE_URL } from '../../../app/config/api.config';
 
 export interface User {
   id: number;
@@ -35,7 +36,8 @@ export class AuthService {
     private router: Router,
     private httpService: HttpService,
     private tokenService: TokenService,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private menuController: MenuController
   ) {
     // Verificar si hay un usuario guardado en localStorage y token válido
     const savedUser = localStorage.getItem('currentUser');
@@ -58,7 +60,7 @@ export class AuthService {
    * Método de prueba usando fetch directamente
    */
   testLoginWithFetch(email: string, password: string): Promise<any> {
-    const url = `https://backend-login-production-8683.up.railway.app/login`;
+    const url = `${BASE_URL}/login`;
     const data = {
       email: email.trim().toLowerCase(),
       password: password
@@ -118,6 +120,9 @@ export class AuthService {
   }
 
   logout(): void {
+    // Cerrar el menú hamburguesa si está abierto
+    this.menuController.close();
+    
     localStorage.removeItem('currentUser');
     this.tokenService.removeToken();
     this.currentUserSubject.next(null);
@@ -128,6 +133,9 @@ export class AuthService {
    * Limpia la autenticación sin navegar (para evitar bucles)
    */
   clearAuth(): void {
+    // Cerrar el menú hamburguesa si está abierto
+    this.menuController.close();
+    
     localStorage.removeItem('currentUser');
     this.tokenService.removeToken();
     this.currentUserSubject.next(null);
@@ -185,6 +193,16 @@ export class AuthService {
     return user?.rol === 'user';
   }
 
+  isVentas(): boolean {
+    const user = this.getCurrentUser();
+    return user?.rol === 'ventas';
+  }
+
+  isTecnico(): boolean {
+    const user = this.getCurrentUser();
+    return user?.rol === 'tecnico';
+  }
+
   hasRole(role: string): boolean {
     const user = this.getCurrentUser();
     return user?.rol === role;
@@ -199,7 +217,7 @@ export class AuthService {
   }
 
   canViewReports(): boolean {
-    return this.isAdmin() || this.isUser();
+    return this.isAdmin() || this.isUser() || this.isVentas();
   }
 
   canManageInventory(): boolean {
@@ -207,11 +225,125 @@ export class AuthService {
   }
 
   canManageSales(): boolean {
+    return this.isAdmin() || this.isUser() || this.isVentas();
+  }
+
+  canAccessVentasOnly(): boolean {
+    return this.isVentas();
+  }
+
+  canAccessTecnicoOnly(): boolean {
+    return this.isTecnico();
+  }
+
+  canAccessInventory(): boolean {
+    return this.isAdmin();
+  }
+
+  canAccessClientes(): boolean {
     return this.isAdmin() || this.isUser();
+  }
+
+  canAccessEquipos(): boolean {
+    return this.isAdmin() || this.isUser() || this.isTecnico();
+  }
+
+  canAccessOrdenesServicio(): boolean {
+    return this.isAdmin() || this.isUser() || this.isTecnico();
+  }
+
+  canAccessVentas(): boolean {
+    return this.isAdmin() || this.isUser() || this.isVentas();
+  }
+
+  canCreateOrdenesServicio(): boolean {
+    return this.isAdmin() || this.isUser();
+  }
+
+  canViewStock(): boolean {
+    return this.isAdmin() || this.isUser() || this.isVentas();
+  }
+
+  canDeleteOrdenesServicio(): boolean {
+    return this.isAdmin() || this.isUser();
+  }
+
+  canContactWhatsApp(): boolean {
+    return this.isAdmin() || this.isUser() || this.isVentas();
   }
 
   // Método para obtener información de la plataforma
   getPlatformInfo(): string {
     return this.httpService.getPlatformInfo();
+  }
+
+  // Método para obtener el token (alias para getAuthToken)
+  getToken(): string | null {
+    return this.getAuthToken();
+  }
+
+  // Método para cambiar contraseña
+  changePassword(userId: number, nuevaPassword: string, confirmarPassword: string): Promise<any> {
+    const url = `${BASE_URL}/usuarios/${userId}/password`;
+    const token = this.getToken();
+
+    if (!token) {
+      return Promise.reject(new Error('No hay token de autenticación'));
+    }
+
+    const data = {
+      nueva_password: nuevaPassword,
+      confirmar_password: confirmarPassword
+    };
+
+    return fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+    .then(response => {
+      if (!response.ok) {
+        return response.json().then(errorData => {
+          throw new Error(errorData.message || 'Error al cambiar la contraseña');
+        });
+      }
+      return response.json();
+    })
+    .catch(error => {
+      throw error;
+    });
+  }
+
+  // Método para forgot password (no requiere autenticación)
+  forgotPassword(email: string, nuevaPassword: string, confirmarPassword: string): Promise<any> {
+    const url = `${BASE_URL}/usuarios/forgot-password`;
+
+    const data = {
+      email: email,
+      nueva_password: nuevaPassword,
+      confirmar_password: confirmarPassword
+    };
+
+    return fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+    .then(response => {
+      if (!response.ok) {
+        return response.json().then(errorData => {
+          throw new Error(errorData.message || 'Error al cambiar la contraseña');
+        });
+      }
+      return response.json();
+    })
+    .catch(error => {
+      throw error;
+    });
   }
 }

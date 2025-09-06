@@ -25,4 +25,29 @@ export class FooterMenuComponent {
   isAuthenticated(): boolean {
     return this.authService.isAuthenticated();
   }
+
+  // Verificar si el usuario puede acceder a repuestos/inventario
+  canAccessRepuestos(): boolean {
+    return this.authService.canAccessInventory();
+  }
+
+  // Verificar si el usuario puede acceder a reportes
+  canAccessReportes(): boolean {
+    return this.authService.canViewReports();
+  }
+
+  // Verificar si el usuario puede acceder a ventas
+  canAccessVentas(): boolean {
+    return this.authService.canAccessVentas();
+  }
+
+  // Verificar si es rol de ventas
+  isVentasRole(): boolean {
+    return this.authService.isVentas();
+  }
+
+  // Verificar si es rol técnico
+  isTecnicoRole(): boolean {
+    return this.authService.isTecnico();
+  }
 } 

@@ -211,15 +211,26 @@
               (click)="refrescarHistorial()" 
               fill="clear" 
               size="small"
-              class="refresh-btn">
+              class="refresh-btn"
+              title="Refrescar historial">
               <ion-icon name="refresh"></ion-icon>
+            </ion-button>
+            
+            <ion-button 
+              (click)="generarReportePDF()" 
+              fill="clear" 
+              size="small"
+              class="pdf-btn"
+              title="Generar reporte PDF">
+              <ion-icon name="document-text"></ion-icon>
             </ion-button>
             
             <ion-button 
               (click)="exportarCSV()" 
               fill="clear" 
               size="small"
-              class="export-btn">
+              class="export-btn"
+              title="Exportar a CSV">
               <ion-icon name="download"></ion-icon>
             </ion-button>
           </div>

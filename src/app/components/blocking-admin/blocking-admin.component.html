@@ -1,0 +1,156 @@
+<ion-content [fullscreen]="true" class="admin-content">
+  <div class="admin-container">
+    <ion-card class="main-card">
+      <ion-card-header>
+        <ion-card-title class="card-title">
+          <ion-icon name="shield-checkmark" class="title-icon"></ion-icon>
+          Control de Bloqueo de Aplicación
+        </ion-card-title>
+        <ion-card-subtitle>Gestiona el estado de bloqueo de la aplicación</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Estado actual -->
+        <div class="status-section">
+          <h3>Estado Actual</h3>
+          <div class="status-indicator" [class.blocked]="blockingConfig?.isBlocked">
+            <ion-icon [name]="blockingConfig?.isBlocked ? 'lock-closed' : 'lock-open'"></ion-icon>
+            <span>{{ blockingConfig?.isBlocked ? 'BLOQUEADA' : 'DESBLOQUEADA' }}</span>
+          </div>
+          
+          <div class="status-details" *ngIf="blockingConfig?.blockedAt">
+            <p><strong>Bloqueada el:</strong> {{ formatBlockedDate(blockingConfig.blockedAt) }}</p>
+          </div>
+        </div>
+
+        <!-- Acciones principales -->
+        <div class="actions-section">
+          <h3>Acciones</h3>
+          <div class="action-buttons">
+            <ion-button 
+              (click)="blockApp()" 
+              color="danger" 
+              expand="block"
+              [disabled]="blockingConfig?.isBlocked">
+              <ion-icon name="lock-closed" slot="start"></ion-icon>
+              Bloquear Aplicación
+            </ion-button>
+            
+            <ion-button 
+              (click)="unblockApp()" 
+              color="success" 
+              expand="block"
+              [disabled]="!blockingConfig?.isBlocked">
+              <ion-icon name="lock-open" slot="start"></ion-icon>
+              Desbloquear Aplicación
+            </ion-button>
+          </div>
+        </div>
+
+        <!-- Configuración -->
+        <div class="config-section">
+          <div class="config-header">
+            <h3>Configuración</h3>
+            <ion-button 
+              (click)="isEditing ? cancelEditing() : startEditing()" 
+              fill="outline" 
+              size="small">
+              <ion-icon [name]="isEditing ? 'close' : 'create'" slot="start"></ion-icon>
+              {{ isEditing ? 'Cancelar' : 'Editar' }}
+            </ion-button>
+          </div>
+
+          <!-- Vista de solo lectura -->
+          <div class="config-view" *ngIf="!isEditing">
+            <div class="config-item">
+              <label>Mensaje de Bloqueo:</label>
+              <p>{{ blockingConfig?.message }}</p>
+            </div>
+            
+            <div class="config-item">
+              <label>Información de Contacto:</label>
+              <p>{{ blockingConfig?.contactInfo }}</p>
+            </div>
+            
+            <div class="config-item">
+              <label>Contraseña de Emergencia:</label>
+              <p>{{ '•'.repeat(blockingConfig?.emergencyPassword?.length || 0) }}</p>
+            </div>
+          </div>
+
+          <!-- Formulario de edición -->
+          <div class="config-edit" *ngIf="isEditing">
+            <ion-item>
+              <ion-label position="stacked">Mensaje de Bloqueo</ion-label>
+              <ion-textarea 
+                [(ngModel)]="editForm.message" 
+                placeholder="Ingresa el mensaje que verán los usuarios">
+              </ion-textarea>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="stacked">Información de Contacto</ion-label>
+              <ion-input 
+                [(ngModel)]="editForm.contactInfo" 
+                placeholder="Teléfono, email, etc.">
+              </ion-input>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="stacked">Contraseña de Emergencia</ion-label>
+              <ion-input 
+                [(ngModel)]="editForm.emergencyPassword" 
+                type="password" 
+                placeholder="Nueva contraseña">
+              </ion-input>
+            </ion-item>
+            
+            <div class="edit-actions">
+              <ion-button 
+                (click)="saveChanges()" 
+                color="success" 
+                expand="block">
+                <ion-icon name="save" slot="start"></ion-icon>
+                Guardar Cambios
+              </ion-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acciones avanzadas -->
+        <div class="advanced-section">
+          <h3>Acciones Avanzadas</h3>
+          <ion-button 
+            (click)="resetConfig()" 
+            color="warning" 
+            fill="outline" 
+            expand="block">
+            <ion-icon name="refresh" slot="start"></ion-icon>
+            Resetear Configuración
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Información adicional -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>Información del Sistema</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="info-item">
+          <ion-icon name="information-circle" color="primary"></ion-icon>
+          <span>El bloqueo se almacena localmente y persiste entre sesiones</span>
+        </div>
+        <div class="info-item">
+          <ion-icon name="key" color="warning"></ion-icon>
+          <span>La contraseña de emergencia permite desbloquear sin acceso al panel</span>
+        </div>
+        <div class="info-item">
+          <ion-icon name="shield" color="success"></ion-icon>
+          <span>El sistema es seguro y solo tú puedes controlarlo</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

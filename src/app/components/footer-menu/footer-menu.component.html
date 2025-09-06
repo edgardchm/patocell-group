@@ -7,7 +7,9 @@
     <ion-label>Inicio</ion-label>
   </ion-tab-button>
 
+  <!-- Solo mostrar ventas si tiene permisos (no tecnico) -->
   <ion-tab-button 
+    *ngIf="canAccessVentas()"
     tab="ventas" 
     routerLink="/ventas/nueva" 
     routerLinkActive="active">
@@ -15,7 +17,9 @@
     <ion-label>Ventas</ion-label>
   </ion-tab-button>
 
+  <!-- Solo mostrar repuestos si no es rol ventas -->
   <ion-tab-button 
+    *ngIf="canAccessRepuestos()"
     tab="repuestos" 
     routerLink="/inventario" 
     routerLinkActive="active">
@@ -23,7 +27,9 @@
     <ion-label>Repuestos</ion-label>
   </ion-tab-button>
 
+  <!-- Solo mostrar reportes si tiene permisos -->
   <ion-tab-button 
+    *ngIf="canAccessReportes()"
     tab="reportes" 
     routerLink="/ventas/historial" 
     routerLinkActive="active">

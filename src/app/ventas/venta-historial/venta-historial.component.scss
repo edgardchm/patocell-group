@@ -424,6 +424,16 @@
             --color: #10b981;
           }
         }
+        
+        .pdf-btn {
+          --color: #6b7280;
+          --background: transparent;
+          
+          &:hover {
+            --color: #ef4444;
+            --background: rgba(239, 68, 68, 0.1);
+          }
+        }
       }
     }
     

@@ -1,27 +1,29 @@
 <app-header title="Órdenes de Servicio"></app-header>
 
 <ion-content [fullscreen]="false" class="ion-safe-area-top">
-  <!-- Sección para crear nueva orden -->
-  <div class="create-order-section">
-    <ion-card class="create-order-card">
-      <ion-card-content>
-        <div class="create-order-content">
-          <div class="create-order-info">
-            <ion-icon name="add-circle" class="create-order-icon"></ion-icon>
-            <div class="create-order-text">
-              <h3>¿Necesitas crear una nueva orden de servicio?</h3>
-              <p>Registra una nueva orden para un cliente y equipo</p>
+  <!-- Sección para crear nueva orden (solo para admin y user) -->
+  @if (authService.canCreateOrdenesServicio()) {
+    <div class="create-order-section">
+      <ion-card class="create-order-card">
+        <ion-card-content>
+          <div class="create-order-content">
+            <div class="create-order-info">
+              <ion-icon name="add-circle" class="create-order-icon"></ion-icon>
+              <div class="create-order-text">
+                <h3>¿Necesitas crear una nueva orden de servicio?</h3>
+                <p>Registra una nueva orden para un cliente y equipo</p>
+              </div>
             </div>
-          </div>
 
-          <ion-button (click)="navegarANuevaOrden()" class="create-order-btn">
-            <ion-icon name="add" slot="start"></ion-icon>
-            Crear Nueva Orden
-          </ion-button>
-        </div>
-      </ion-card-content>
-    </ion-card>
-  </div>
+            <ion-button (click)="navegarANuevaOrden()" class="create-order-btn">
+              <ion-icon name="add" slot="start"></ion-icon>
+              Crear Nueva Orden
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
 
   <!-- Sección de búsqueda -->
   <!-- <div class="search-section">
@@ -209,10 +211,12 @@
             Órdenes de Servicio ({{ totalElementos || 0 }})
           </div>
 
-          <ion-button (click)="navegarANuevaOrden()" class="new-order-btn">
-            <ion-icon name="add" slot="start"></ion-icon>
-            Nueva Orden
-          </ion-button>
+          @if (authService.canCreateOrdenesServicio()) {
+            <ion-button (click)="navegarANuevaOrden()" class="new-order-btn">
+              <ion-icon name="add" slot="start"></ion-icon>
+              Nueva Orden
+            </ion-button>
+          }
         </div>
       </ion-card-header>
 
@@ -284,39 +288,43 @@
                 <ion-icon name="settings" slot="icon-only"></ion-icon>
               </ion-button>
 
-              <ion-button
-                (click)="confirmarEliminacion(orden)"
-                fill="clear"
-                size="small"
-                class="action-btn delete-btn"
-                [disabled]="
-                  orden.estado === 'ENTREGADO' || orden.estado === 'CANCELADO'
-                "
-                [title]="
-                  orden.estado === 'ENTREGADO'
-                    ? 'No se puede eliminar una orden entregada'
-                    : orden.estado === 'CANCELADO'
-                    ? 'No se puede eliminar una orden cancelada'
-                    : 'Eliminar orden'
-                "
-              >
-                <ion-icon name="trash" slot="icon-only"></ion-icon>
-              </ion-button>
+              @if (authService.canDeleteOrdenesServicio()) {
+                <ion-button
+                  (click)="confirmarEliminacion(orden)"
+                  fill="clear"
+                  size="small"
+                  class="action-btn delete-btn"
+                  [disabled]="
+                    orden.estado === 'ENTREGADO' || orden.estado === 'CANCELADO'
+                  "
+                  [title]="
+                    orden.estado === 'ENTREGADO'
+                      ? 'No se puede eliminar una orden entregada'
+                      : orden.estado === 'CANCELADO'
+                      ? 'No se puede eliminar una orden cancelada'
+                      : 'Eliminar orden'
+                  "
+                >
+                  <ion-icon name="trash" slot="icon-only"></ion-icon>
+                </ion-button>
+              }
 
-              <ion-button
-                (click)="contactarWhatsApp(orden)"
-                fill="clear"
-                size="small"
-                class="action-btn whatsapp-btn"
-                [disabled]="!orden.cliente_telefono"
-                [title]="
-                  orden.cliente_telefono
-                    ? 'Contactar por WhatsApp'
-                    : 'Sin teléfono disponible'
-                "
-              >
-                <ion-icon name="logo-whatsapp" slot="icon-only"></ion-icon>
-              </ion-button>
+              @if (authService.canContactWhatsApp()) {
+                <ion-button
+                  (click)="contactarWhatsApp(orden)"
+                  fill="clear"
+                  size="small"
+                  class="action-btn whatsapp-btn"
+                  [disabled]="!orden.cliente_telefono"
+                  [title]="
+                    orden.cliente_telefono
+                      ? 'Contactar por WhatsApp'
+                      : 'Sin teléfono disponible'
+                  "
+                >
+                  <ion-icon name="logo-whatsapp" slot="icon-only"></ion-icon>
+                </ion-button>
+              }
             </div>
 
             <div class="order-estado cell-estado">
@@ -568,14 +576,16 @@
           </div>
           <h3>No hay órdenes de servicio</h3>
           <p>Comienza creando tu primera orden de servicio</p>
-          <ion-button
-            (click)="navegarANuevaOrden()"
-            color="success"
-            class="create-first-order-btn"
-          >
-            <ion-icon name="add" slot="start"></ion-icon>
-            Crear Primera Orden
-          </ion-button>
+          @if (authService.canCreateOrdenesServicio()) {
+            <ion-button
+              (click)="navegarANuevaOrden()"
+              color="success"
+              class="create-first-order-btn"
+            >
+              <ion-icon name="add" slot="start"></ion-icon>
+              Crear Primera Orden
+            </ion-button>
+          }
         </div>
       </ion-card-content>
     </ion-card>

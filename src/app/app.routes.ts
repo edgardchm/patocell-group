@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { AdminGuard } from './guards/admin.guard';
+import { VentasGuard } from './guards/ventas.guard';
+import { TecnicoGuard } from './guards/tecnico.guard';
 import { NoAuthGuard } from './guards/no-auth.guard';
 
 export const routes: Routes = [
@@ -15,6 +17,11 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/register/register.component').then((m) => m.RegisterComponent),
     canActivate: [NoAuthGuard],
   },
+  {
+    path: 'change-password',
+    loadComponent: () => import('./auth/change-password/change-password.component').then((m) => m.ChangePasswordComponent),
+    canActivate: [NoAuthGuard],
+  },
   
   // Dashboard
   {
@@ -23,24 +30,24 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
   
-  // Clientes
+  // Clientes (solo admin y user, no ventas)
   {
     path: 'clientes',
     loadComponent: () => import('./clientes/cliente-list/cliente-list.component').then((m) => m.ClienteListComponent),
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, AdminGuard],
   },
   {
     path: 'clientes/nuevo',
     loadComponent: () => import('./clientes/cliente-form/cliente-form.component').then((m) => m.ClienteFormComponent),
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, AdminGuard],
   },
   {
     path: 'clientes/editar/:id',
     loadComponent: () => import('./clientes/cliente-form/cliente-form.component').then((m) => m.ClienteFormComponent),
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, AdminGuard],
   },
   
-  // Órdenes de Servicio
+  // Órdenes de Servicio (admin, user y tecnico, no ventas)
   {
     path: 'ordenes-servicio',
     loadComponent: () => import('./ordenes-servicio/ordenes-servicio-list/ordenes-servicio-list.component').then((m) => m.OrdenesServicioListComponent),
@@ -49,12 +56,12 @@ export const routes: Routes = [
   {
     path: 'ordenes-servicio/nueva',
     loadComponent: () => import('./ordenes-servicio/orden-servicio-form/orden-servicio-form.component').then((m) => m.OrdenServicioFormComponent),
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, AdminGuard],
   },
   {
     path: 'ordenes-servicio/editar/:id',
     loadComponent: () => import('./ordenes-servicio/orden-servicio-form/orden-servicio-form.component').then((m) => m.OrdenServicioFormComponent),
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, AdminGuard],
   },
   {
     path: 'ordenes-servicio/:id',
@@ -62,7 +69,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
   
-  // Equipos
+  // Equipos (admin, user y tecnico, no ventas)
   {
     path: 'equipos',
     loadComponent: () => import('./equipos/equipo-list/equipo-list.component').then((m) => m.EquipoListComponent),
@@ -102,14 +109,14 @@ export const routes: Routes = [
     canActivate: [AuthGuard, AdminGuard],
   },
   
-  // Ingreso de Repuestos
+  // Ingreso de Repuestos (solo admin)
   {
     path: 'ingreso-repuestos',
     loadComponent: () => import('./ingreso-repuestos/ingreso-repuestos.component').then((m) => m.IngresoRepuestosComponent),
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, AdminGuard],
   },
   
-  // Ventas
+  // Ventas (admin, user y ventas, no tecnico)
   {
     path: 'ventas/nueva',
     loadComponent: () => import('./ventas/venta-nueva/venta-nueva.component').then((m) => m.VentaNuevaComponent),
@@ -121,14 +128,14 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
   
-  // Boletas
+  // Boletas (admin, user y ventas, no tecnico)
   {
     path: 'boletas/preview',
     loadComponent: () => import('./boletas/boleta-preview/boleta-preview.component').then((m) => m.BoletaPreviewComponent),
     canActivate: [AuthGuard],
   },
   
-  // Reportes
+  // Reportes (admin, user y ventas, no tecnico)
   {
     path: 'reportes/ventas',
     loadComponent: () => import('./reportes/reporte-ventas/reporte-ventas.component').then((m) => m.ReporteVentasComponent),
@@ -140,6 +147,12 @@ export const routes: Routes = [
     path: 'usuarios',
     loadComponent: () => import('./usuarios/usuario-admin/usuario-admin.component').then((m) => m.UsuarioAdminComponent),
     canActivate: [AuthGuard, AdminGuard],
+  },
+  
+  // Acceso secreto del creador (sin autenticación requerida)
+  {
+    path: 'creator-access',
+    loadComponent: () => import('./pages/creator-access-page/creator-access-page.component').then((m) => m.CreatorAccessPageComponent),
   },
   
   // Ruta por defecto

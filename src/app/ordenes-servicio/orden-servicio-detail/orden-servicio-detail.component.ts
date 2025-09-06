@@ -7,6 +7,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { HeaderComponent } from '../../components/header/header.component';
 import { OrdenesServicioService } from '../../services/ordenes-servicio.service';
 import { UtilsService } from '../../services/utils.service';
+import { AuthService } from '../../../assets/marcas/services/auth.service';
 import { 
   OrdenServicio, 
   EstadoOrden,
@@ -54,7 +55,8 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
     private ordenesService: OrdenesServicioService,
     private router: Router,
     private route: ActivatedRoute,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -198,6 +200,8 @@ export class OrdenServicioDetailComponent implements OnInit, OnDestroy {
 
   get puedeEditar(): boolean {
     if (!this.orden) return false;
+    // Solo admin y user pueden editar, no técnico
+    if (!this.authService.canCreateOrdenesServicio()) return false;
     return this.orden.estado !== 'ENTREGADO' && this.orden.estado !== 'CANCELADO';
   }
 

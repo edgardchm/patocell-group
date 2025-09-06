@@ -18,54 +18,87 @@
     }
 
     <div class="stats-grid">
-      <div class="stat-card stat-card-ventas stat-card-full-width">
-        <div class="stat-icon">
-          <ion-icon name="cash"></ion-icon>
+      @if (canViewVentas()) {
+        <div class="stat-card stat-card-ventas stat-card-full-width">
+          <div class="stat-icon">
+            <ion-icon name="cash"></ion-icon>
+          </div>
+          <div class="stat-number">
+            @if (loading) {
+              <ion-icon name="refresh" class="loading-icon"></ion-icon>
+            } @else {
+              ${{ formatearNumero(stats.ventasHoy) }}
+            }
+          </div>
+          <div class="stat-label">Ventas Hoy</div>
         </div>
-        <div class="stat-number">
-          @if (loading) {
-            <ion-icon name="refresh" class="loading-icon"></ion-icon>
-          } @else {
-            ${{ formatearNumero(stats.ventasHoy) }}
-          }
-        </div>
-        <div class="stat-label">Ventas Hoy</div>
-      </div>
+      }
 
-      <div class="stat-card stat-card-equipos" (click)="toggleDetalleOrdenes()">
-        <div class="stat-icon">
-          <ion-icon name="hardware-chip"></ion-icon>
+      @if (canViewEquipos()) {
+        <div class="stat-card stat-card-equipos" (click)="toggleDetalleOrdenes()">
+          <div class="stat-icon">
+            <ion-icon name="hardware-chip"></ion-icon>
+          </div>
+          <div class="stat-number">
+            @if (loadingEquipos) {
+              <ion-icon name="refresh" class="loading-icon"></ion-icon>
+            } @else {
+              {{ stats.equiposEnReparacion }}
+            }
+          </div>
+          <div class="stat-label">Equipos en Reparación</div>
+          <div class="click-hint">
+            <ion-icon name="chevron-down" [class.rotated]="mostrarDetalleOrdenes"></ion-icon>
+          </div>
         </div>
-        <div class="stat-number">
-          @if (loadingEquipos) {
-            <ion-icon name="refresh" class="loading-icon"></ion-icon>
-          } @else {
-            {{ stats.equiposEnReparacion }}
-          }
-        </div>
-        <div class="stat-label">Equipos en Reparación</div>
-        <div class="click-hint">
-          <ion-icon name="chevron-down" [class.rotated]="mostrarDetalleOrdenes"></ion-icon>
-        </div>
-      </div>
+      }
 
-      <div class="stat-card stat-card-productos">
-        <div class="stat-icon">
-          <ion-icon name="cube"></ion-icon>
+      @if (canViewProductos()) {
+        <div class="stat-card stat-card-productos">
+          <div class="stat-icon">
+            <ion-icon name="cube"></ion-icon>
+          </div>
+          <div class="stat-number">
+            @if (loadingProductos) {
+              <ion-icon name="refresh" class="loading-icon"></ion-icon>
+            } @else {
+              {{ stats.productosStock }}
+            }
+          </div>
+          <div class="stat-label">Productos en Stock</div>
         </div>
-        <div class="stat-number">
-          @if (loadingProductos) {
-            <ion-icon name="refresh" class="loading-icon"></ion-icon>
-          } @else {
-            {{ stats.productosStock }}
-          }
-        </div>
-        <div class="stat-label">Productos en Stock</div>
-      </div>
+      }
     </div>
 
-    <!-- Grilla de estados de órdenes -->
-    @if (mostrarDetalleOrdenes) {
+    <!-- Gráfico de ventas (solo para roles que no sean tecnico) -->
+    @if (canViewVentas()) {
+      <div class="chart-section">
+        <ion-card class="chart-card">
+          <ion-card-header>
+            <ion-card-title class="chart-title">
+              <ion-icon name="trending-up" slot="start"></ion-icon>
+              Ventas de los Últimos 7 Días
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <div class="chart-container">
+              @if (loadingGrafico) {
+                <div class="chart-loading">
+                  <ion-icon name="refresh" class="loading-icon"></ion-icon>
+                  <p>Cargando gráfico...</p>
+                </div>
+              } @else {
+                <canvas #ventasChart class="ventas-chart"></canvas>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    }
+
+    <!-- Grilla de estados de órdenes (solo para roles que no sean ventas) -->
+    @if (mostrarDetalleOrdenes && canViewEquipos()) {
       <div class="estados-ordenes-grid">
         <!-- Primera fila: Pendiente y En Proceso -->
         <div class="estado-card estado-pendiente">
