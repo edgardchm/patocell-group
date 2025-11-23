@@ -68,3 +68,40 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# iOS
+*.ipa
+*.xcarchive/
+/ios/App/App.xcarchive/
+/ios/App/ipa/
+/ios/App/Pods/
+/ios/DerivedData/
+/App.xcarchive/
+/build/
+*.xcuserstate
+*.xcuserdatad
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+Packaging.log
+DistributionSummary.plist
+exportOptions.plist
+archive.plist
+
+# Android
+/android/app/build/
+/android/build/
+/android/.gradle/
+/android/local.properties
+/android/captures/
+/android/app/release/
+*.apk
+*.aab
+*.ap_
+*.class
+*.dex
+
+# Temporary files
+temp-*.svg
+App*.ipa
